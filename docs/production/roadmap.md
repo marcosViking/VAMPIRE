@@ -2,16 +2,19 @@
 
 ## Organização por diretorias
 1. **Narrativa e Conteúdo:** universo, enredo, cânone, classes, clãs, personagens, ficha Storyteller, missões e continuidade.
-2. **Arte e Tecnologia Visual:** identidade visual, visuais de clãs, personagem/avatar, transformações, câmeras, gráficos e escolha da engine.
+2. **Arte e Tecnologia Visual:** identidade visual, visuais de clãs, personagem/avatar, transformações, câmeras, gráficos e engine.
 3. **Engenharia e Gameplay:** arquitetura, criação funcional de personagem, combate em tempo real, IA, mundo, recursos, progressão, persistência e multiplayer.
+
+## Engine oficial
+**Unreal Engine 5.9**, selecionada e aprovada em 2026-12-23, conforme ADR-0001. Os protótipos e a implementação do cliente VAMPIRE devem usar essa engine. Os protótipos futuros validam a viabilidade e a qualidade da implementação; não reabrem a competição entre engines sem uma decisão formal de arquitetura.
 
 ## PRs principais
 
 | PR | Diretoria / escopo | Entrega principal |
 |---|---|---|
 | **PR 01** | Narrativa e Conteúdo | Bíblia do universo, três classes, cânone/edição de referência, criação detalhada com ficha Storyteller, personagens, facções e narrativa. |
-| **PR 02** | Arte e Tecnologia Visual | Direção visual, identidade visual dos clãs, modelos e aparência das classes, duas câmeras e avaliação/seleção da engine por protótipos. |
-| **PR 03** | Engenharia e Gameplay | Arquitetura do jogo, contratos de domínio, criação funcional da ficha, sistemas compartilhados e fundação do runtime. |
+| **PR 02** | Arte e Tecnologia Visual | Direção visual, identidade visual dos clãs, modelos e aparência das classes, duas câmeras e seleção da Unreal Engine 5.9. |
+| **PR 03** | Engenharia e Gameplay | Arquitetura do jogo, contratos de domínio, criação funcional da ficha, fundação do projeto Unreal e runtime. |
 | PR 04 | Personagem jogável | Controle, locomoção, animação, colisão e interação. |
 | PR 05 | Personagens e criaturas | Modelos, rigs, animações e comportamentos visuais. |
 | PR 06 | Mundo e cenários | Ambientes, exploração, iluminação, navegação e conteúdo espacial. |
@@ -37,11 +40,12 @@
 - [ ] Fechar a Bíblia Narrativa e os catálogos de classe rastreáveis.
 - [ ] Fechar a ficha Storyteller conceitual e seus critérios de aceite.
 - [ ] Fechar direção visual inicial para clãs, classes e transformações.
-- [ ] Avaliar as duas perspectivas em protótipo comparável.
-- [ ] Selecionar engine por ADR com fontes atuais, protótipos e custos/licenças verificados.
+- [x] Selecionar Unreal Engine 5.9 e registrar decisão aprovada na ADR-0001.
 - [ ] Definir plataformas, requisitos mínimos e orçamento de desempenho.
+- [ ] Validar as duas perspectivas em protótipo na Unreal, no mesmo personagem.
 
 ## Fase 2 — Arquitetura e fatia vertical
+- [ ] Estrutura versionada do projeto Unreal e build reproduzível em CI.
 - [ ] Contratos de domínio independentes de engine para personagem, atributos, habilidades, poderes e recursos.
 - [ ] Criação funcional de uma ficha completa de cada classe.
 - [ ] Uma área representativa com movimento, colisões e interação.
