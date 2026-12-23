@@ -5,9 +5,11 @@
 Definir duas formas de apresentar e controlar o mesmo RPG de ação 3D:
 
 1. Câmera isométrica/aérea, inspirada na leitura de jogo de Diablo II.
-2. Câmera em primeira pessoa, inspirada no enquadramento de Counter-Strike.
+2. Câmera em primeira pessoa, inspirada somente no enquadramento de Counter-Strike.
 
 As referências descrevem perspectiva, enquadramento e leitura espacial. Não definem gênero, arsenal ou classe. A primeira pessoa não transforma o VAMPIRE em shooter.
+
+**Engine oficial:** Unreal Engine 5.9, conforme ADR-0001.
 
 ## Princípio de estado único
 
@@ -19,6 +21,16 @@ As duas perspectivas devem utilizar:
 - a mesma autoridade de regras para dano, custos, cooldowns e efeitos.
 
 Câmera não cria ficha, personagem, inventário, inimigos, missões ou regras paralelas.
+
+## Implementação-alvo na Unreal Engine 5.9
+
+- Um único Pawn/Character jogável e uma única fonte de estado de gameplay.
+- Componentes ou rigs de câmera independentes para perspectiva isométrica/aérea e primeira pessoa.
+- A troca de modo modifica apresentação, enquadramento e esquema de controle, mas não cria nem substitui a entidade lógica do personagem.
+- A projeção ortográfica será avaliada para o modo isométrico; a projeção em perspectiva também poderá ser usada se entregar melhor profundidade e leitura espacial.
+- A primeira pessoa poderá utilizar braços/mãos e meshes de apresentação próprios, mas eles devem permanecer vinculados ao mesmo personagem, animação, inventário, ações e autoridade de gameplay.
+- C++ mantém sistemas críticos e regras; Blueprints apoiam composição, configuração, apresentação, animação e iteração.
+- A interface recebe os mesmos dados do personagem, alterando somente o layout contextual por câmera.
 
 ## Modo isométrico/aéreo
 
@@ -72,7 +84,7 @@ A ficha Storyteller completa permanece disponível fora da ação. Durante a par
 
 Os nomes, valores e indicadores vêm do mesmo estado autoritativo. Efeitos visuais não podem ser a única forma de comunicar cooldown, recurso, dano ou condição.
 
-## Prova técnica exigida na PR 02
+## Prova técnica exigida
 
 - [ ] Cena representativa com personagem humano, vampiro e Lobisomem.
 - [ ] Mesmo ambiente e mesma entidade nas duas perspectivas.
@@ -83,9 +95,9 @@ Os nomes, valores e indicadores vêm do mesmo estado autoritativo. Efeitos visua
 - [ ] Troca de câmera sem duplicar ou resetar estado.
 - [ ] Animações e VFX legíveis nas duas perspectivas.
 - [ ] Benchmark de desempenho e leitura visual.
-- [ ] Registro dos limites técnicos de cada engine candidata.
+- [ ] Registro dos limites técnicos e dos custos de implementação na Unreal Engine 5.9.
 
-## Decisões pendentes
+## Decisões de produto ainda pendentes
 
 - A troca entre câmeras será permitida em qualquer momento ou em pontos seguros?
 - Quais plataformas e dispositivos de entrada serão suportados?
