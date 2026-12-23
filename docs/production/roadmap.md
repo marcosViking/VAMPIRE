@@ -1,26 +1,58 @@
 # Roadmap de produção
 
-## Fase 0 — Fundação do repositório
-- [x] Estrutura inicial, documentação, templates e CI mínima em PR 001.
-- [ ] Revisão do diff e CI remota verde.
+## Organização por diretorias
+1. **Narrativa e Conteúdo:** universo, enredo, cânone, classes, clãs, personagens, ficha Storyteller, missões e continuidade.
+2. **Arte e Tecnologia Visual:** identidade visual, visuais de clãs, personagem/avatar, transformações, câmeras, gráficos e escolha da engine.
+3. **Engenharia e Gameplay:** arquitetura, criação funcional de personagem, combate em tempo real, IA, mundo, recursos, progressão, persistência e multiplayer.
+
+## PRs principais
+
+| PR | Diretoria / escopo | Entrega principal |
+|---|---|---|
+| **PR 01** | Narrativa e Conteúdo | Bíblia do universo, três classes, cânone/edição de referência, criação detalhada com ficha Storyteller, personagens, facções e narrativa. |
+| **PR 02** | Arte e Tecnologia Visual | Direção visual, identidade visual dos clãs, modelos e aparência das classes, duas câmeras e avaliação/seleção da engine por protótipos. |
+| **PR 03** | Engenharia e Gameplay | Arquitetura do jogo, contratos de domínio, criação funcional da ficha, sistemas compartilhados e fundação do runtime. |
+| PR 04 | Personagem jogável | Controle, locomoção, animação, colisão e interação. |
+| PR 05 | Personagens e criaturas | Modelos, rigs, animações e comportamentos visuais. |
+| PR 06 | Mundo e cenários | Ambientes, exploração, iluminação, navegação e conteúdo espacial. |
+| PR 07 | Combate | Resolução em tempo real, armas humanas, defesa, dano, alvo e feedback. |
+| PR 08 | Sistemas sobrenaturais | Disciplinas vampíricas, dons/magia de Lobisomens, transformações e recursos específicos. |
+| PR 09 | Inteligência artificial | NPCs, percepção, decisões, memória e comportamento. |
+| PR 10 | Missões e interação | Objetivos, diálogos, escolhas e consequências. |
+| PR 11 | Interface | HUD, menus, ficha e experiência de criação. |
+| PR 12 | Progressão | Experiência, melhorias, especializações e desbloqueios. |
+| PR 13 | Áudio | Música, efeitos, voz e ambiência. |
+| PR 14 | Save e persistência | Salvamento, carregamento, versões e recuperação. |
+| PR 15 | Multiplayer | Sessões, sincronização e autoridade de servidor. |
+| PR 16 | Qualidade e desempenho | Testes, profiling, otimização e compatibilidade. |
+| PR 17 | Build e publicação | Pipeline, distribuição, release e operação. |
+
+## Fase 0 — Fundação
+- [x] Estrutura inicial do repositório, documentação, templates e CI mínima.
+- [ ] Revisão do diff e CI remota verde no HEAD.
 - [ ] Homologação e autorização explícita para merge.
 
-## Fase 1 — Decisões técnicas
-- [ ] Selecionar engine por ADR e protótipos comparáveis.
+## Fase 1 — Definição do produto
+- [ ] Fechar a edição/fonte principal de referência e política de compatibilidade.
+- [ ] Fechar a Bíblia Narrativa e os catálogos de classe rastreáveis.
+- [ ] Fechar a ficha Storyteller conceitual e seus critérios de aceite.
+- [ ] Fechar direção visual inicial para clãs, classes e transformações.
+- [ ] Avaliar as duas perspectivas em protótipo comparável.
+- [ ] Selecionar engine por ADR com fontes atuais, protótipos e custos/licenças verificados.
 - [ ] Definir plataformas, requisitos mínimos e orçamento de desempenho.
-- [ ] Definir arquitetura de backend, persistência, sessões e multiplayer.
-- [ ] Definir pipeline de arte, animação, áudio e builds.
 
-## Fase 2 — Fatia vertical
-- [ ] Câmera isométrica/aérea, movimento, colisões e exploração.
-- [ ] Interação e primeira área representativa.
-- [ ] Primeiro inimigo com IA e combate em tempo real.
-- [ ] Sangue como recurso e primeira habilidade sobrenatural.
+## Fase 2 — Arquitetura e fatia vertical
+- [ ] Contratos de domínio independentes de engine para personagem, atributos, habilidades, poderes e recursos.
+- [ ] Criação funcional de uma ficha completa de cada classe.
+- [ ] Uma área representativa com movimento, colisões e interação.
+- [ ] Primeiro inimigo/NPC e combate em tempo real.
+- [ ] Arsenal humano, primeiro Poder vampírico e primeiro poder de Lobisomem, conforme fontes aprovadas.
+- [ ] Provar a leitura/controle nas duas perspectivas, sem duplicar estado.
 - [ ] UI mínima, salvamento e recuperação de progresso.
 - [ ] Teste multiplayer inicial com autoridade do servidor, se aprovado no escopo técnico.
 
 ## Fase 3 — Produção
-Expandir conteúdo e sistemas após a fatia vertical cumprir critérios de qualidade. Planejar os cinco mapas como entregas independentes, sujeitas a escopo e validação.
+Expandir conteúdo, mapas, personagens, clãs, poderes e sistemas após a fatia vertical cumprir critérios de qualidade. O planejamento de cinco mapas permanece sujeito a validação e entrega independente.
 
 ## Regra de avanço
-Uma fase só é concluída com evidência verificável, critérios de aceite atendidos e decisão registrada. Itens planejados não devem ser reportados como implementados.
+Uma fase só é concluída com evidência verificável, critérios de aceite atendidos e decisão registrada. Documentação e protótipos não devem ser reportados como funcionalidades de jogo implementadas.
