@@ -6,15 +6,15 @@
 3. **Engenharia e Gameplay:** arquitetura, criação funcional de personagem, combate em tempo real, IA, mundo, recursos, progressão, persistência e multiplayer.
 
 ## Engine oficial
-**Unreal Engine 5.9**, selecionada e aprovada em 2026-12-23, conforme ADR-0001. Os protótipos e a implementação do cliente VAMPIRE devem usar essa engine. Os protótipos futuros validam a viabilidade e a qualidade da implementação; não reabrem a competição entre engines sem uma decisão formal de arquitetura.
+**Godot Engine 4.8**, selecionada e aprovada em 2026-12-23, conforme ADR-0001. Os protótipos e a implementação do cliente VAMPIRE devem usar essa versão como base. O protótipo começa com renderer Mobile e mede Compatibility para hardware mais antigo; Forward+ será considerado somente se houver necessidade visual comprovada.
 
 ## PRs principais
 
 | PR | Diretoria / escopo | Entrega principal |
 |---|---|---|
 | **PR 01** | Narrativa e Conteúdo | Bíblia do universo, três classes, cânone/edição de referência, criação detalhada com ficha Storyteller, personagens, facções e narrativa. |
-| **PR 02** | Arte e Tecnologia Visual | Direção visual, identidade visual dos clãs, modelos e aparência das classes, duas câmeras e seleção da Unreal Engine 5.9. |
-| **PR 03** | Engenharia e Gameplay | Arquitetura do jogo, contratos de domínio, criação funcional da ficha, fundação do projeto Unreal e runtime. |
+| **PR 02** | Arte e Tecnologia Visual | Direção visual, identidade visual dos clãs, modelos e aparência das classes, duas câmeras e seleção da Godot Engine 4.8. |
+| **PR 03** | Engenharia e Gameplay | Arquitetura do jogo, contratos de domínio, criação funcional da ficha, fundação do projeto Godot e runtime. |
 | PR 04 | Personagem jogável | Controle, locomoção, animação, colisão e interação. |
 | PR 05 | Personagens e criaturas | Modelos, rigs, animações e comportamentos visuais. |
 | PR 06 | Mundo e cenários | Ambientes, exploração, iluminação, navegação e conteúdo espacial. |
@@ -40,12 +40,12 @@
 - [ ] Fechar a Bíblia Narrativa e os catálogos de classe rastreáveis.
 - [ ] Fechar a ficha Storyteller conceitual e seus critérios de aceite.
 - [ ] Fechar direção visual inicial para clãs, classes e transformações.
-- [x] Selecionar Unreal Engine 5.9 e registrar decisão aprovada na ADR-0001.
+- [x] Selecionar Godot Engine 4.8 e registrar decisão aprovada na ADR-0001.
 - [ ] Definir plataformas, requisitos mínimos e orçamento de desempenho.
-- [ ] Validar as duas perspectivas em protótipo na Unreal, no mesmo personagem.
+- [ ] Validar as duas perspectivas em protótipo Godot no mesmo personagem.
 
 ## Fase 2 — Arquitetura e fatia vertical
-- [ ] Estrutura versionada do projeto Unreal e build reproduzível em CI.
+- [ ] Estrutura versionada do projeto Godot 4.8 e importação/build reproduzíveis em CI.
 - [ ] Contratos de domínio independentes de engine para personagem, atributos, habilidades, poderes e recursos.
 - [ ] Criação funcional de uma ficha completa de cada classe.
 - [ ] Uma área representativa com movimento, colisões e interação.
@@ -53,7 +53,7 @@
 - [ ] Arsenal humano, primeiro Poder vampírico e primeiro poder de Lobisomem, conforme fontes aprovadas.
 - [ ] Provar a leitura/controle nas duas perspectivas, sem duplicar estado.
 - [ ] UI mínima, salvamento e recuperação de progresso.
-- [ ] Teste multiplayer inicial com autoridade do servidor, se aprovado no escopo técnico.
+- [ ] Teste multiplayer inicial com autoridade do servidor e export headless.
 
 ## Fase 3 — Produção
 Expandir conteúdo, mapas, personagens, clãs, poderes e sistemas após a fatia vertical cumprir critérios de qualidade. O planejamento de cinco mapas permanece sujeito a validação e entrega independente.
