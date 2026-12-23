@@ -1,34 +1,58 @@
-# VAMPIRE — VAMPIRE: DARK WORLD
+# VAMPIRE — DARK WORLD
 
-Repositório de produção do **VAMPIRE – DARK WORLD**, um RPG de ação 3D com câmera isométrica/aérea, planejado para single-player e multiplayer.
+Repositório de produção do **VAMPIRE — DARK WORLD**, um RPG de ação e horror sobrenatural 3D baseado em **Vampiro: A Máscara / Mundo das Trevas**, sujeito à definição formal da edição de referência e à confirmação de licenciamento.
 
-> **Estado:** fundação do repositório submetida à revisão pela PR 001. A engine e a arquitetura final de runtime ainda estão em avaliação. Não existe build jogável declarado nesta etapa.
+> **Estado:** documentação de produto e fundação do repositório em revisão pela PR 01. A engine ainda não foi escolhida. Não existe build jogável declarada nesta etapa.
 
-## Visão do produto
-Construir um RPG de ação 3D sombrio, com exploração, combate em tempo real, personagens, capacidades sobrenaturais, progressão e um mundo persistente. O planejamento inicial considera cinco mapas, mas a produção de conteúdo em escala começa somente após validar uma fatia vertical.
+## Identidade do jogo
+
+O jogador poderá criar uma das três classes:
+
+- **Humanos:** combate com armas e equipamentos.
+- **Vampiros:** magia, Disciplinas e poderes sobrenaturais vampíricos.
+- **Lobisomens:** magia, dons, poderes sobrenaturais e transformações.
+
+O jogo terá duas perspectivas para o mesmo personagem e mundo:
+- Câmera isométrica/aérea, inspirada em Diablo II.
+- Câmera em primeira pessoa, inspirada no enquadramento de Counter-Strike.
+
+A referência de Counter-Strike é apenas a perspectiva. VAMPIRE não é definido como shooter. Classe e câmera são escolhas independentes.
+
+## Criação de personagem
+
+A criação será detalhada e usará uma ficha no formato Storyteller, com conceito, identidade, atributos, Talentos, Perícias, Conhecimentos, antecedentes, vantagens, defeitos, aparência, história e seções específicas de cada classe.
+
+Consulte:
+- docs/narrative/universe-and-classes.md
+- docs/narrative/character-creation-storyteller.md
 
 ## Princípios de engenharia
+
 - **Projeto independente:** VAMPIRE possui código, runtime, dados e ciclo de release próprios. Não é uma cópia do MestreRPG nem do PROJECT EARTH.
 - **Domínio separado do motor:** regras e contratos do jogo devem permanecer desacoplados da engine sempre que viável.
+- **Uma ficha, duas câmeras:** perspectiva não cria personagem, ficha, inventário ou progressão paralelos.
 - **Multiplayer seguro:** o servidor será autoridade para dano, recursos, inventário, progressão e estado persistente quando o multiplayer for implementado.
 - **PR como unidade de mudança:** alterações passam por branch, CI, revisão e homologação.
-- **Evidência antes de conclusão:** distinguir planejado, implementado, testado e homologado.
+- **Evidência antes de conclusão:** distinguir planejado, especificado, implementado, testado e homologado.
 
 ## Estrutura
+
 - .github/: CI, templates e governança.
 - assets/: fontes e contratos de arte, áudio e conteúdo.
 - backend/: serviços autoritativos e persistência, após ADR.
 - config/: configurações versionáveis sem segredos.
-- docs/: produto, arquitetura, decisões, produção e qualidade.
+- docs/: produto, narrativa, visual, arquitetura, decisões, produção e qualidade.
 - game/: cliente 3D e integração com a engine escolhida.
 - scripts/: automações e validações.
 - tests/: testes de fundação e futuros testes de domínio/integração.
 - tools/: ferramentas de desenvolvimento.
 
 ## Decisão de engine
-Ainda não tomada. Unity, Unreal Engine e Godot permanecem candidatas. Nenhum projeto específico de engine, cena ou dependência de runtime será criado antes da aprovação da ADR-0001.
+
+Ainda não tomada. Unity, Unreal Engine e Godot permanecem candidatas. A escolha será baseada em protótipos comparáveis que exercitem as duas câmeras, criação/personagem, animação, iluminação, desempenho, pipeline de assets, multiplayer, custos e licenças. Nenhum projeto específico de engine, cena ou dependência de runtime será criado antes da aprovação da ADR-0001.
 
 ## Desenvolvimento
+
 Requisitos atuais para validar esta fundação: Node.js 22 ou superior.
 
     npm test
@@ -36,4 +60,4 @@ Requisitos atuais para validar esta fundação: Node.js 22 ou superior.
 
 A CI executa esses comandos em Pull Requests para main e em pushes para main.
 
-Consulte docs/production/roadmap.md e CONTRIBUTING.md para o fluxo de produção.
+Consulte docs/production/roadmap.md, docs/production/PR-001.md e CONTRIBUTING.md para o fluxo de produção.
