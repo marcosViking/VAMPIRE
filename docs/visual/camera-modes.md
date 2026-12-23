@@ -9,7 +9,7 @@ Definir duas formas de apresentar e controlar o mesmo RPG de ação 3D:
 
 As referências descrevem perspectiva, enquadramento e leitura espacial. Não definem gênero, arsenal ou classe. A primeira pessoa não transforma o VAMPIRE em shooter.
 
-**Engine oficial:** Unreal Engine 5.9, conforme ADR-0001.
+**Engine oficial:** Godot Engine 4.8, conforme ADR-0001.
 
 ## Princípio de estado único
 
@@ -22,15 +22,24 @@ As duas perspectivas devem utilizar:
 
 Câmera não cria ficha, personagem, inventário, inimigos, missões ou regras paralelas.
 
-## Implementação-alvo na Unreal Engine 5.9
+## Implementação-alvo na Godot 4.8
 
-- Um único Pawn/Character jogável e uma única fonte de estado de gameplay.
-- Componentes ou rigs de câmera independentes para perspectiva isométrica/aérea e primeira pessoa.
+- Um único CharacterBody3D/entidade jogável e uma única fonte de estado de gameplay.
+- Componentes/rigs de câmera independentes com Camera3D para perspectiva isométrica/aérea e primeira pessoa.
+- A câmera isométrica usará projeção ortogonal como ponto de partida; a câmera em primeira pessoa usará projeção em perspectiva.
 - A troca de modo modifica apresentação, enquadramento e esquema de controle, mas não cria nem substitui a entidade lógica do personagem.
-- A projeção ortográfica será avaliada para o modo isométrico; a projeção em perspectiva também poderá ser usada se entregar melhor profundidade e leitura espacial.
 - A primeira pessoa poderá utilizar braços/mãos e meshes de apresentação próprios, mas eles devem permanecer vinculados ao mesmo personagem, animação, inventário, ações e autoridade de gameplay.
-- C++ mantém sistemas críticos e regras; Blueprints apoiam composição, configuração, apresentação, animação e iteração.
+- Skeleton3D e o sistema de animação da Godot serão avaliados para rig, corpo inteiro, roupas em camadas e transformações.
+- GDScript tipado será a linguagem inicial para gameplay e integração com cenas. C# não será dependência inicial; código nativo via GDExtension só será considerado após profiling ou necessidade técnica comprovada.
+- Resources tipados serão usados para catálogos e configurações versionáveis; cenas e nós serão organizados em componentes reutilizáveis.
 - A interface recebe os mesmos dados do personagem, alterando somente o layout contextual por câmera.
+
+## Estratégia inicial de renderização
+
+- Começar o protótipo com renderer Mobile.
+- Medir o renderer Compatibility no mesmo hardware/cena para ampliar compatibilidade com GPUs antigas.
+- Considerar Forward+ somente quando recursos visuais necessários justificarem seus requisitos.
+- Registrar FPS, frame time, CPU, GPU, memória e qualidade visual por perfil de hardware.
 
 ## Modo isométrico/aéreo
 
@@ -94,8 +103,9 @@ Os nomes, valores e indicadores vêm do mesmo estado autoritativo. Efeitos visua
 - [ ] Poder mágico/sobrenatural de Lobisomem e uma transformação.
 - [ ] Troca de câmera sem duplicar ou resetar estado.
 - [ ] Animações e VFX legíveis nas duas perspectivas.
-- [ ] Benchmark de desempenho e leitura visual.
-- [ ] Registro dos limites técnicos e dos custos de implementação na Unreal Engine 5.9.
+- [ ] Benchmark Mobile versus Compatibility e leitura visual.
+- [ ] Benchmark de memória, frame time e desempenho em hardware-alvo.
+- [ ] Validação de export headless para servidor dedicado.
 
 ## Decisões de produto ainda pendentes
 
