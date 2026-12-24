@@ -1,16 +1,17 @@
 # Universo e classes jogáveis
 
-**Estado:** direção de produto aprovada; cânone detalhado e edição de referência ainda precisam ser formalizados.
+**Estado:** direção de produto aprovada; referência V5 e política de conteúdo original registradas na ADR-0002.  
+**Limite:** a decisão editorial não representa licença, afiliação oficial ou autorização de uso de propriedade intelectual de terceiros.
 
 ## Identidade do jogo
 
-VAMPIRE — DARK WORLD é um RPG de ação 3D de horror sobrenatural baseado no universo de **Vampiro: A Máscara / Mundo das Trevas**. O jogador cria e desenvolve um personagem, explora um mundo reativo e participa de conflitos entre forças humanas e sobrenaturais.
+VAMPIRE — DARK WORLD é um RPG de ação 3D de horror sobrenatural. V5 é a referência canônica interna para pesquisa e consistência do domínio Vampiro. A narrativa, personagens, diálogos, missões, localidades, organizações, regras de ação em tempo real e assets produzidos pelo projeto devem ser originais.
 
 O jogo terá três classes jogáveis:
 
-1. **Humanos:** combate baseado em armas e equipamentos.
-2. **Vampiros:** combate baseado em magia, Disciplinas e poderes vampíricos.
-3. **Lobisomens:** combate baseado em magia, poderes sobrenaturais, dons espirituais e transformações.
+1. **Humanos:** combate baseado em armas, equipamentos, preparação e competências originais.
+2. **Vampiros:** combate baseado em poderes sobrenaturais; V5 é a referência interna do domínio vampírico, com adaptação de gameplay própria.
+3. **Lobisomens:** combate baseado em poderes e transformações de um sistema original do VAMPIRE; V5 não é fonte de regras de Lobisomens.
 
 As classes são identidades de personagem e gameplay. Não são modos de câmera.
 
@@ -18,75 +19,65 @@ As classes são identidades de personagem e gameplay. Não são modos de câmera
 
 **Identidade de combate:** armas e equipamentos.
 
-- Armas de fogo, armas brancas e equipamentos de apoio, conforme catálogo autorizado.
-- Atributos, talentos, habilidades e conhecimentos aplicáveis à ação em tempo real.
-- Preparação, posicionamento, investigação, sobrevivência e uso consciente de recursos.
-- Nenhum catálogo de Disciplinas vampíricas ou dons de Lobisomem pode ser concedido à classe Humano.
-- Acesso a equipamentos e armas deve depender de regras de personagem, inventário e disponibilidade do mundo, não de permissões arbitrárias da interface.
+- Armas, proteção e equipamentos pertencem a catálogos originais e versionados do VAMPIRE.
+- Atributos, habilidades, especializações e progressão humana serão especificados pelo sistema próprio.
+- Preparação, posicionamento, investigação, sobrevivência e uso consciente de recursos compõem sua identidade.
+- Nenhum catálogo sobrenatural pode ser concedido à classe Humano por seleção de interface ou requisição do cliente.
+- Acesso a itens depende de regras autoritativas de personagem, inventário e mundo.
 
-A classe Humano não será uma classe sem progressão: sua evolução deve vir de competências, especializações, equipamento, relações, conhecimento e escolhas narrativas aprovadas.
+A classe Humano terá progressão própria.
 
-## Vampiro — Disciplinas, sangue e linhagem
+## Vampiro — poderes, sangue e identidade
 
-**Identidade de combate:** magia e capacidades sobrenaturais vampíricas.
+**Identidade de combate:** capacidades sobrenaturais vampíricas, com V5 como baseline interna de pesquisa.
 
-- Disciplinas e poderes são selecionados de um catálogo específico de Vampiros e da edição/ruleset aprovado.
-- O Sangue é um recurso central de ativação e sustentação, com capacidade, custo, recuperação e consequências definidos pelo ruleset.
-- Clã, geração, linhagem e sire/progenitor devem ser registrados quando aplicáveis à edição escolhida.
-- Alimentação, fome, torpor, vulnerabilidades e morte definitiva são dimensões próprias do ciclo vampírico.
-- O visual do clã orienta paleta, silhueta, materiais e ornamentos, mas não deve funcionar como uniforme obrigatório.
+- V5 é a única edição usada para orientar a consistência editorial do domínio Vampiro nesta PR.
+- A adaptação para ação em tempo real terá especificação, dados, balanceamento e implementação próprios.
+- Conceitos como clã, Disciplinas, Fome, Sangue e linhagem só entram no catálogo final após verificação de fonte, adequação de design e avaliação de direitos.
+- Nenhum texto, tabela, lista extensa, ficha, arte, símbolo ou layout de material oficial será copiado.
+- Valores, progressão, custos e efeitos não serão inventados nem atribuídos à edição sem fonte verificada.
 
-A interface pode agrupar Disciplinas e outros efeitos sob a categoria de poderes sobrenaturais, mantendo os nomes e distinções do universo quando a edição de referência os exigir.
+A identidade visual, caso esses elementos sejam mantidos após revisão de direitos, deve ser criada originalmente e não copiar brasões, símbolos, roupas ou composições oficiais.
 
-## Lobisomem — magia, dons e transformação
+## Lobisomem — sistema original do VAMPIRE
 
-**Identidade de combate:** magia e poderes sobrenaturais próprios dos Lobisomens.
+**Identidade de combate:** poderes sobrenaturais e transformação, definidos pelo sistema original do projeto.
 
-- Dons, rituais, capacidades espirituais e transformações devem vir de catálogo próprio e de fonte/edição validada.
-- A transformação precisa alterar visual, animações, locomoção, alcance e leitura de combate sem trocar a identidade persistente do personagem.
-- Regeneração, resistência, recursos espirituais e estados especiais precisam ser definidos pelo ruleset aprovado.
-- Tribo, auspício, raça/nascimento, alcateia e vínculos espirituais só devem existir quando sustentados pela edição escolhida.
-- O catálogo de Lobisomens é independente do catálogo de Disciplinas vampíricas.
-
-A aparência e a transformação não devem reduzir todos os Lobisomens a um único modelo corporal; anatomia, proporções e detalhes devem admitir individualidade.
+- A classe terá catálogo, recursos, transformação, progressão e regras próprios.
+- Não importar automaticamente regras, termos, tribos, auspícios, formas, dons, rituais, personagens ou lore de Werewolf: The Apocalypse ou de outra linha.
+- Qualquer futura aproximação com outra linha editorial exige decisão específica, registro de fonte e avaliação de direitos.
+- A transformação altera apresentação, animação, locomoção e leitura de combate sem criar um personagem persistente separado.
+- A aparência deve permitir individualidade.
 
 ## As câmeras não definem a classe
 
-O mesmo personagem, progresso, missão, inventário, estado e mundo poderão ser apresentados em duas perspectivas planejadas:
+O mesmo personagem, progresso, missão, inventário, estado e mundo poderão ser apresentados em duas perspectivas:
 
-- Câmera isométrica/aérea, inspirada na leitura de jogo de Diablo II.
-- Primeira pessoa, inspirada no enquadramento e ponto de vista de Counter-Strike.
+- Câmera isométrica/aérea, com leitura ampla do cenário.
+- Primeira pessoa, com ponto de vista do personagem.
 
-A referência a Counter-Strike significa somente perspectiva/câmera. **VAMPIRE não passa a ser um jogo de tiro por causa dessa referência.** A classe Humano usa armas; Vampiros e Lobisomens usam magia e poderes sobrenaturais. A perspectiva não altera essa decisão.
+A alternância entre perspectivas deverá preservar o estado do personagem e do mundo. A perspectiva não altera a classe nem a identidade de combate. A viabilidade e os limites de cada câmera são homologados na PR 02.
 
-A alternância entre perspectivas deverá preservar o estado do personagem e do mundo. A viabilidade de troca instantânea e suas limitações serão validadas na PR 02 e na arquitetura da PR 03.
+## Regras de compatibilidade e integridade
 
-## Regras de compatibilidade
+- Um único personagem possui um único conjunto de atributos, ficha, progressão e estado persistente.
+- Catálogos de Humanos, Vampiros e Lobisomens têm namespaces e validações separados.
+- V5 é fonte de referência apenas para o domínio Vampiro; não é fonte normativa para as demais classes.
+- Revised não participa do cânone operacional desta PR.
+- Não transportar automaticamente matemática, economia de ações ou regras de mesa do MestreRPG para o combate em tempo real.
+- O servidor valida classe, recursos, poderes, inventário, progressão e resultados que afetem outros jogadores ou estado persistente.
+- Conteúdo e regras originais precisam de IDs, versão, proveniência e testes.
 
-- Um único personagem tem um único conjunto de atributos, progressão e estado persistente, independentemente da câmera.
-- Regras e recursos exclusivos de uma classe não podem vazar para outra.
-- Não adotar a classe Meta-humano do MestreRPG como quarta classe do VAMPIRE.
-- Não transportar automaticamente a matemática de turnos, testes D10, imunidades ou economia de ações do MestreRPG para o combate em tempo real.
-- Regras especiais como Sangue, Fúria, Gnose, Humanidade, Coragem, Vontade, geração, torpor, regeneração e resistências só entram após validar edição, fonte e adequação ao gameplay.
+## Decisão de edição e política de conteúdo
 
-## Edição e cânone — bloqueio explícito
+A direção aprovou V5 como referência canônica interna para o domínio Vampiro e determinou conteúdo original para o produto. Os limites de uso e os gates de direitos estão documentados em ADR-0002 e na governança de fontes.
 
-A edição principal de Vampiro: A Máscara ainda não foi selecionada. A política obrigatória de seleção, registro das fontes, compatibilidade entre edições e direitos de uso está em [Governança de edição, fontes e licenciamento](source-and-edition-governance.md).
-
-Até essa decisão:
-- Não fixar valores, pontos, custos, fórmulas ou listas de poderes.
-- Não misturar termos e regras de V5, Revised ou outras edições sem ADR aprovada.
-- Não declarar licença, autorização ou compatibilidade oficial sem evidência documental.
-- Manter a ficha configurável e os catálogos pendentes claramente identificados.
+- Não misturar V5 e Revised.
+- Não apresentar Humanos ou Lobisomens como implementações oficiais de regras V5.
+- Não importar regras de outras linhas para Lobisomens sem decisão própria.
+- Não reproduzir materiais protegidos; nomes, marcas e elementos identificadores permanecem sujeitos à avaliação de direitos.
+- Não declarar licença, autorização ou compatibilidade oficial sem evidência.
 
 ## Rastreabilidade das referências MestreRPG
 
-- PR #556: separação de catálogos de Poderes por natureza; a própria PR registra que nomes, níveis e custos exigem fonte oficial.
-- PR #260, #275 e #279: referência de engenharia para Sangue e ativação de Poderes; os fluxos de mesa não serão copiados como gameplay.
-- PR #557: referência de engenharia para geração, progenitor, caixão e torpor.
-- PR #538 e #565: referência de engenharia para regeneração e regras específicas de Lobisomem.
-- PR #531 e #534: referência de estrutura para armas, munição, defesa e resistência; regras de turno precisam ser redesenhadas.
-- PR #607: referência para facções ocultas, filiação, conhecimento e informação compartimentada.
-- PR #636: referência arquitetural para continuidade narrativa e IA; permanece Draft e não será tratada como implementação completa.
-
-Essas PRs são fontes de pesquisa. Nenhum código, texto de livro, asset ou runtime do MestreRPG é incorporado ao VAMPIRE.
+As PRs do MestreRPG listadas na matriz de adaptação são referências de engenharia e organização. Não são fontes de cânone V5 nem autorizam cópia de código, textos, dados, assets ou runtime.

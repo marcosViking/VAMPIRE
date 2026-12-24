@@ -1,172 +1,127 @@
-# Criação detalhada de personagem — ficha no formato Storyteller
+# Criação de personagem — ficha original em formato Storyteller
 
-**Estado:** especificação funcional inicial para PR 01.  
-**Formato:** ficha de personagem estruturada em grupos de atributos, habilidades, vantagens, antecedentes e elementos próprios da classe, inspirada na organização de fichas Storyteller.  
-**Importante:** esta especificação não reproduz a arte, o texto, o layout ou uma ficha oficial publicada. A interface final será original e a matemática será definida por uma edição/ruleset aprovado.
+**Estado:** especificação funcional da PR 01.  
+**Formato:** organização de ficha inspirada no formato Storyteller; interface, textos, layout, arte e implementação serão originais.  
+**Baseline editorial:** V5 para o domínio Vampiro; regras próprias para Humanos e Lobisomens.  
+**Importante:** não reproduzir ficha oficial, texto, arte, layout, tabela ou apresentação editorial publicada.
 
 ## 1. Objetivo
 
-A criação deve permitir montar um personagem detalhado, reconhecível dentro do universo, pronto para jogar nas duas perspectivas de câmera. A ficha é a fonte organizada de identidade, capacidades, história e progressão do personagem.
-
-A criação não será apenas um seletor de classe e aparência. O jogador deverá construir um conceito completo, com escolhas mecânicas e narrativas rastreáveis.
+A criação deve produzir um personagem completo, com identidade, história, capacidades, vínculos e progressão rastreáveis, pronto para jogar nas duas perspectivas. A ficha é a representação persistente do personagem, não uma reprodução de ficha oficial.
 
 ## 2. Fluxo de criação
 
-O assistente de criação deve ser dividido em etapas, permitir voltar sem perder dados e mostrar pendências antes da confirmação.
-
-1. **Conceito:** nome, conceito central, história curta, motivação, objetivo e estilo de interpretação.
-2. **Classe:** Humano, Vampiro ou Lobisomem. A escolha determina os grupos de campos disponíveis.
-3. **Origem e vínculos:** origem social, local, organização e relações. Vampiros recebem os campos de clã/linhagem; Lobisomens recebem os campos espirituais e de grupo que a edição suportar; Humanos recebem vínculos humanos.
-4. **Identidade e personalidade:** arquétipo, natureza, comportamento, valores, convicções ou campos equivalentes, quando habilitados pela edição.
-5. **Atributos:** distribuição nos grupos Físicos, Sociais e Mentais.
-6. **Habilidades:** distribuição entre Talentos, Perícias e Conhecimentos, respeitando o catálogo e a edição.
-7. **Vantagens e antecedentes:** antecedentes, qualidades, vantagens, méritos e defeitos disponíveis para a classe e o ruleset.
-8. **Capacidades da classe:** armas/equipamentos para Humanos; Disciplinas e recursos de Sangue para Vampiros; dons, poderes espirituais, transformação e recursos próprios para Lobisomens.
-9. **Aparência:** corpo-base, rosto, cabelo, pele, voz, roupas, acessórios e identidade visual de clã/grupo quando aplicável.
-10. **História e revisão:** biografia, relações, eventos marcantes, objetivos, escolhas pendentes e resumo final da ficha.
-11. **Confirmação:** validar orçamento de pontos, pré-requisitos, campos obrigatórios e coerência de classe; persistir versão inicial.
-
-A ordem poderá mudar por UX, mas as dependências e validações permanecem.
+1. **Conceito:** nome, conceito, motivação, objetivo e resumo original da história.
+2. **Classe:** Humano, Vampiro ou Lobisomem. A classe determina schema, campos e catálogos próprios.
+3. **Origem e vínculos:** origem social, local, organizações e relações originais; campos vampíricos só quando confirmados pelo baseline V5 e pela política de direitos.
+4. **Identidade e personalidade:** traços, convicções, comportamento e valores definidos pelo design original.
+5. **Atributos:** agrupamento de leitura Físico, Social e Mental, com campos efetivamente definidos pelo ruleset ativo.
+6. **Habilidades:** para Vampiros, organização interna alinhada ao baseline V5; para Humanos e Lobisomens, grupos e competências do sistema original do VAMPIRE.
+7. **Antecedentes e vantagens:** escolhas originais e versionadas, com pré-requisitos e aplicabilidade por classe.
+8. **Capacidades da classe:** arsenal/equipamento humano; poderes vampíricos adaptados; poderes e transformação de Lobisomem originais.
+9. **Aparência:** corpo-base, rosto, cabelo, pele, voz, roupas, acessórios e identidade visual original.
+10. **História e revisão:** biografia, relações, eventos marcantes, objetivos e pendências.
+11. **Confirmação:** validar orçamento, pré-requisitos e campos obrigatórios do schema; persistir versão inicial.
 
 ## 3. Estrutura da ficha
 
 | Grupo | Campos / conteúdo | Aplicação |
 |---|---|---|
-| Identificação | ID, nome, conceito, classe, status, versão da ficha | Todas as classes |
-| História | origem, biografia, motivação, objetivo, eventos marcantes | Todas |
-| Personalidade | natureza, comportamento, arquétipos e valores configuráveis | Conforme edição |
-| Atributos | Físicos, Sociais e Mentais | Todas |
-| Habilidades | Talentos, Perícias e Conhecimentos | Conforme catálogo |
-| Antecedentes | contatos, recursos, influência, mentores, aliados ou equivalentes | Conforme classe e edição |
-| Vantagens/defeitos | escolhas graduadas e pré-requisitos | Conforme classe e edição |
+| Identificação | ID, nome, conceito, classe, status e versão | Todas as classes |
+| História | origem, biografia, motivação, objetivo e eventos | Todas |
+| Personalidade | traços, convicções e comportamento | Todas, conforme schema |
+| Atributos | grupos Físico, Social e Mental | Todas; campos definidos por ruleset |
+| Habilidades | competências e especializações por domínio | Todas; catálogos separados |
+| Antecedentes | relações, contatos, recursos e vínculos originais | Conforme classe |
+| Vantagens/defeitos | escolhas, limites e pré-requisitos próprios | Conforme classe |
 | Aparência | corpo, rosto, cabelo, pele, roupas e acessórios | Todas |
-| Equipamento | armas, armaduras, ferramentas, itens e inventário | Conforme classe |
-| Recursos derivados | vida, vontade, recursos especiais, resistências e outros derivados | Conforme ruleset |
-| Poderes | Disciplinas, dons, poderes e transformações | Vampiros/Lobisomens |
-| Relações | sire, progenitor, alcateia, facção, aliados, rivais e vínculos | Conforme classe |
+| Equipamento | armas, proteção, ferramentas e inventário | Principalmente Humanos |
+| Recursos derivados | vida, vontade e recursos próprios do sistema | Conforme ruleset original/adaptado |
+| Poderes | capacidades sobrenaturais e transformações | Vampiros/Lobisomens, em catálogos separados |
+| Relações | vínculos, aliados, rivais e organizações | Todas |
 | Progressão | experiência, melhorias, histórico e custos | Todas |
 
-### Atributos
+### Atributos e habilidades
 
-Manter três grupos de leitura tradicionais:
+A camada de apresentação usa grupos Físico, Social e Mental. O schema declara campos concretos, tipos, limites e validação por classe e ruleset.
 
-- **Físicos:** capacidades corporais relevantes para movimento, resistência e ações físicas.
-- **Sociais:** interação, presença, persuasão e influência.
-- **Mentais:** percepção, raciocínio, conhecimento e autocontrole cognitivo.
+Para o domínio Vampiro, o modelo de habilidades será conferido contra a referência V5 autorizada. Não usar como baseline a divisão histórica de Talentos, Perícias e Conhecimentos de Revised. Não copiar listas completas ou descrições publicadas; nomes e dados destinados à distribuição exigem avaliação de direitos.
 
-Os nomes específicos, a quantidade de atributos, os níveis e as regras de alocação devem vir da edição/ruleset selecionado. A interface deve aceitar uma quantidade variável de atributos sem exigir alteração de código.
-
-### Habilidades
-
-Organizar em três famílias configuráveis:
-
-- **Talentos:** aptidões aprendidas e respostas práticas.
-- **Perícias:** técnicas, treinamento e execução.
-- **Conhecimentos:** estudo, investigação e saber especializado.
-
-Os elementos concretos vêm do catálogo licenciado/aprovado. Não copiar descrições extensas de livros; armazenar identificador, nome autorizado, fonte, edição e descrição original ou licenciada.
+Humanos e Lobisomens terão competências, nomes, limites e progressão originais do VAMPIRE. Não herdar seus catálogos do modelo vampírico.
 
 ### Antecedentes, vantagens e defeitos
 
-A ficha deve permitir:
-- Escolhas com níveis quando o ruleset assim definir.
-- Pré-requisitos e incompatibilidades.
-- Limites por classe, origem ou edição.
-- Texto de justificativa/narrativa quando exigido.
-- Histórico de aquisição e alteração.
-
-O sistema não deve presumir que toda qualidade ou antecedente é aplicável a todas as classes.
+A ficha permite escolhas versionadas, pré-requisitos, incompatibilidades, limites por classe e justificativa narrativa original. O sistema não presume que todo item se aplica a todas as classes.
 
 ## 4. Seções específicas por classe
 
 ### Humano
 
-**Combate e capacidade:** armas e equipamentos.
-
-A ficha Humana deve apresentar:
-- Proficiência, treinamento ou aptidão com famílias de armas, quando definido.
-- Armas de fogo e armas brancas disponíveis no catálogo aprovado.
-- Equipamento de proteção, ferramentas, consumíveis e recursos.
-- Especializações humanas, conhecimentos, contatos, investigação e preparação.
-- Estado de munição e equipamentos no inventário, não como valores livres editados pelo cliente.
-
-**Bloqueio:** nenhum Poder vampírico, Disciplina ou Dom de Lobisomem poderá ser selecionado para Humano. Se o universo/edição permitir exceções narrativas raras, elas exigem regra explícita, fonte e aprovação; não são padrão.
+- Proficiências e especializações do sistema original.
+- Armas, proteção, ferramentas e consumíveis de catálogos próprios.
+- Contatos, investigação, preparação e conhecimento.
+- Inventário e munição validados no servidor.
+- Nenhum poder vampírico ou de Lobisomem por seleção de interface ou chamada de API.
 
 ### Vampiro
 
-**Combate e capacidade:** magia, Disciplinas e poderes vampíricos.
-
-A ficha Vampírica deve apresentar, conforme a edição:
-- Clã e eventual linhagem.
-- Geração, sire/progenitor e relações de linhagem quando aplicáveis.
-- Disciplinas e níveis/graduações.
-- Recursos de Sangue: capacidade, saldo, custos, recuperação e histórico.
-- Fome, alimentação, torpor, vulnerabilidades e condições especiais.
-- Humanidade, caminho, convicções ou equivalente, apenas conforme a edição aprovada.
-- Antecedentes e defeitos próprios.
-
-O saldo de Sangue, os custos e os limites não podem ser informados como verdade pelo cliente. O servidor deve calculá-los a partir do ruleset e do estado autorizado.
+- Schema guiado pelo baseline V5, sujeito à verificação da fonte primária.
+- Campos de identidade vampírica e capacidades somente quando confirmados e pertinentes ao estágio do personagem.
+- Poderes organizados em catálogo próprio de implementação, com proveniência e versão.
+- Recursos, custos e efeitos de ação em tempo real definidos por especificação original do VAMPIRE; não inferir valores nem copiar progressão publicada.
+- A interface não reproduz ficha, texto, arte, ícones, diagramas ou layout oficial.
 
 ### Lobisomem
 
-**Combate e capacidade:** magia, dons, poderes espirituais e transformação.
+- Ficha, progressão, capacidades, recursos, transformação e relações definidos por sistema original.
+- Não importar catálogos, terminologia, personagens ou regras de Werewolf: The Apocalypse sem decisão e avaliação de direitos separadas.
+- A transformação altera apresentação e capacidades, preservando a identidade persistente do personagem.
 
-A ficha de Lobisomem deve apresentar, conforme a edição:
-- Tribo, auspício, raça/nascimento, alcateia e vínculos.
-- Dons, rituais, habilidades espirituais e níveis.
-- Formas e estados de transformação.
-- Recursos próprios, resistência, regeneração e condições.
-- Relações espirituais e elementos de história.
-- Defeitos, antecedentes e restrições específicas.
+## 5. Representação na interface
 
-Fúria, Gnose, Força de Vontade, formas, regeneração e outros nomes/valores são campos condicionais à edição e ao ruleset. Não fixar valores ou fórmulas por inferência.
-
-## 5. Representação Storyteller na interface
-
-- Atributos e habilidades podem ser apresentados em escala visual de pontos/pontos preenchidos, com rótulo textual e valor numérico acessível.
-- O valor mecânico deve existir como dado tipado; não depender de uma imagem de bolinhas.
-- Mostrar pontos disponíveis, gastos e restantes apenas quando o ruleset definir orçamento.
-- Exibir pré-requisitos, incompatibilidades, origem e motivo de bloqueio junto ao campo.
-- Oferecer resumo permanente da ficha durante a criação.
-- Salvar rascunhos automaticamente e permitir retomada.
-- Separar campos obrigatórios, opcionais, ocultos e exclusivos de classe.
-- Permitir acessibilidade por teclado, leitor de tela, contraste e redução de movimento.
-
-A ficha em jogo deve ter leitura rápida para ação 3D. A criação pode ser detalhada; o HUD não deve exibir a ficha inteira durante o combate.
+- Apresentação visual própria, com valores tipados e acessíveis.
+- Exibir orçamento, custos e pré-requisitos apenas quando definidos no ruleset ativo.
+- Mostrar origem e motivo de bloqueio junto ao campo.
+- Resumo permanente durante criação; ficha completa separada do HUD de combate.
+- Rascunho, retomada e edição sem perda de dados.
+- Acessibilidade por teclado, leitor de tela, contraste e redução de movimento.
 
 ## 6. Regras de dados e arquitetura
 
-- A estrutura da ficha deve ser schema-driven e versionada por edição/ruleset.
-- Cada campo deve declarar tipo, categoria, limite, origem, visibilidade, editabilidade, pré-requisitos e aplicabilidade por classe.
-- Catálogos de Humanos, Vampiros e Lobisomens precisam de namespace e validação próprios.
-- O servidor valida classe, origem, pré-requisitos, níveis, custos e alterações de ficha.
-- O cliente não concede Poderes, Sangue, equipamento, experiência ou recursos por conta própria.
-- Mudança de edição ou migração de ficha exige pré-validação, relatório de incompatibilidades e confirmação; nunca descartar campos silenciosamente.
-- O mesmo personagem e ficha são usados pelas duas câmeras. Alternar perspectiva não cria personagem, ficha ou inventário duplicado.
-- A persistência deve guardar versão do schema e identificador do ruleset aplicado à criação.
+- Schema-driven e versionado por classe e ruleset.
+- Cada campo declara tipo, categoria, limite, origem, visibilidade, editabilidade, pré-requisitos e aplicabilidade.
+- Catálogos de Humanos, Vampiros e Lobisomens têm namespaces e validações próprios.
+- O servidor valida classe, origem, pré-requisitos, custos, poderes e alterações de ficha.
+- O cliente não concede recursos, equipamentos, experiência ou capacidades.
+- Migração de schema gera relatório de incompatibilidades e nunca descarta campos silenciosamente.
+- As duas câmeras usam a mesma ficha, personagem, inventário e progressão.
+- Persistência registra versão do schema e identificador do ruleset.
 
 ## 7. Critérios de aceite
 
-- [ ] Criar um personagem de cada uma das três classes.
-- [ ] Os formulários apresentam campos exclusivos sem misturar catálogos.
-- [ ] Humano não recebe poderes sobrenaturais por seleção ou API.
-- [ ] Vampiro só recebe Disciplinas do catálogo vampírico permitido.
-- [ ] Lobisomem só recebe dons/poderes do catálogo próprio.
-- [ ] Atributos, habilidades, vantagens e antecedentes respeitam o ruleset ativo.
-- [ ] Orçamento de pontos e pré-requisitos são validados no servidor.
+- [ ] Criar personagem de cada classe usando schemas próprios.
+- [ ] Campos e catálogos não vazam entre classes.
+- [ ] Humano não recebe capacidades sobrenaturais por cliente/API.
+- [ ] Vampiro usa catálogo próprio alinhado à referência V5 aprovada.
+- [ ] Lobisomem usa sistema original do VAMPIRE.
+- [ ] Orçamentos, pré-requisitos e valores são validados no servidor.
 - [ ] Rascunho, retomada, edição e confirmação preservam escolhas.
-- [ ] A ficha persiste sua versão e a edição/ruleset de origem.
-- [ ] O resumo funciona nas duas perspectivas, sem duplicar estado.
-- [ ] Campos derivados e recursos não podem ser forjados pelo cliente.
-- [ ] A criação não reproduz arte, texto ou layout de ficha oficial sem licença.
+- [ ] A ficha registra versão e identificador de ruleset.
+- [ ] O mesmo personagem é usado nas duas perspectivas.
+- [ ] Recursos derivados não podem ser forjados pelo cliente.
+- [ ] Interface, textos, arte e layout são originais.
 
-## 8. Decisões ainda pendentes
+## 8. Decisões tomadas e pendências
 
-1. Edição oficial de referência e regra de convivência com materiais de outras edições.
-2. Lista definitiva de atributos, habilidades, antecedentes, vantagens e defeitos.
-3. Orçamentos de pontos, níveis iniciais, fórmulas e custos.
-4. Lista validada de clãs, linhagens, tribos, auspícios e demais escolhas.
-5. Política de criação de personagem para single-player e multiplayer.
-6. Quais campos aparecem no HUD e quais ficam somente na ficha completa.
+**Decisões tomadas:**
+1. V5 é baseline canônica interna somente para o domínio Vampiro.
+2. Humanos e Lobisomens usam sistemas originais.
+3. Conteúdo e apresentação são originais; não copiar fichas ou materiais publicados.
 
-Esses itens exigem fonte/decisão registrada. A estrutura da ficha pode avançar sem inventar valores.
+**Pendências de implementação/homologação:**
+1. Inventariar e validar a fonte V5 autorizada, edição/errata e localizadores.
+2. Definir schemas e campos finais sem reproduzir listas protegidas.
+3. Especificar valores, fórmulas, custos e balanceamento próprios do VAMPIRE.
+4. Construir catálogos originais de Humanos e Lobisomens.
+5. Homologar criação, persistência, migração e validação de servidor.
+6. Concluir avaliação de direitos para elementos identificadores de terceiros antes de distribuir o produto.

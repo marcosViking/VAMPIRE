@@ -11,9 +11,11 @@ const requiredFiles = [
   "docs/product/vision.md",
   "docs/architecture/system-overview.md",
   "docs/decisions/ADR-0001-engine-selection.md",
+  "docs/decisions/ADR-0002-narrative-baseline.md",
   "docs/production/roadmap.md",
   "docs/quality/definition-of-done.md",
   "docs/narrative/source-and-edition-governance.md",
+  "tests/narrative-governance.test.mjs",
   "tests/repository-foundation.test.mjs"
 ];
 
@@ -53,9 +55,9 @@ for (const directory of requiredDirectories) {
 
 if (missingFiles.length || missingDirectories.length) {
   console.error("Falha na validação da fundação.");
-  for (const item of missingFiles) console.error(`Arquivo ausente: ${item}`);
-  for (const item of missingDirectories) console.error(`Diretório ausente: ${item}`);
+  for (const item of missingFiles) console.error("Arquivo ausente: " + item);
+  for (const item of missingDirectories) console.error("Diretório ausente: " + item);
   process.exitCode = 1;
 } else {
-  console.log(`Validação concluída: ${requiredDirectories.length} diretórios e ${await countFiles(".")} arquivos.`);
+  console.log("Validação concluída: " + requiredDirectories.length + " diretórios e " + await countFiles(".") + " arquivos.");
 }

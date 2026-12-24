@@ -3,30 +3,33 @@
 **Produto:** VAMPIRE — DARK WORLD  
 **Diretoria:** Narrativa e Conteúdo  
 **PR de referência:** PR 01 — Enredo e Conteúdo  
-**Estado:** especificação inicial em elaboração; não representa conteúdo implementado no jogo.
+**Estado:** baseline editorial aprovada; especificação e homologação de conteúdo original em evolução.
 
-## Objetivo
+## Decisão editorial
 
-Definir o universo, a continuidade narrativa, as três classes jogáveis, seus conflitos e a criação de personagens. A experiência toma **Vampiro: A Máscara / Mundo das Trevas** como referência de universo, sujeita à definição formal da edição de referência e à confirmação dos direitos de uso.
+A direção definiu V5 como referência canônica interna para o domínio Vampiro e determinou conteúdo original para o jogo. Humanos e Lobisomens usam sistemas próprios do VAMPIRE; V5 não é fonte de regras dessas classes. A decisão está registrada em ADR-0002 — Referência V5 e política de conteúdo original.
+
+Essa escolha não concede licença, autorização, parceria ou afiliação oficial. Elementos identificadores do universo de terceiros permanecem sujeitos a avaliação de direitos antes de distribuição.
 
 ## Documentos
 
-- [Universo e classes](universe-and-classes.md): premissa, classes, diferenças de identidade e regras de adaptação.
-- [Criação de personagem — ficha Storyteller](character-creation-storyteller.md): fluxo detalhado, grupos de campos, ficha, validações e requisitos de experiência.
-- [Governança de edição, fontes e licenciamento](source-and-edition-governance.md): registro de proveniência, estados de autorização e bloqueios de aceite.
+- Universo e classes: premissa, classes, limites editoriais e identidade de gameplay.
+- Criação de personagem — ficha original em formato Storyteller: fluxo, schema, grupos de campos e validações.
+- Governança de edição, fontes e conteúdo original: proveniência, limites de uso, estados e bloqueios.
+- ADR-0002: decisão registrada pela direção.
 
 ## Princípios editoriais
 
-1. A fonte, edição, página/identificador e versão de cada regra devem ser rastreáveis.
-2. Não misturar regras de edições diferentes sem registrar a compatibilidade e a decisão editorial.
-3. Separar fato canônico, interpretação, adaptação de gameplay e conteúdo original do VAMPIRE.
-4. Não preencher lacunas de fonte inventando regras e atribuindo-as ao cânone.
-5. O MestreRPG é referência de pesquisa e engenharia; VAMPIRE mantém narrativa, código, dados e runtime próprios.
-6. Textos, ilustrações, símbolos, logotipos, fichas oficiais e outros materiais protegidos só podem ser incorporados com licença ou autorização comprovada.
-7. A edição canônica permanece não selecionada até decisão explícita da direção; V5 e Revised não podem ser combinadas silenciosamente.
+1. V5 é referência apenas para o domínio Vampiro.
+2. Não misturar V5 e Revised no cânone operacional.
+3. Humanos e Lobisomens têm sistemas, regras e catálogos originais do VAMPIRE.
+4. Narrativa, personagens, diálogos, missões, lugares, organizações, textos de interface e assets devem ser originais.
+5. A ficha segue organização funcional inspirada no formato Storyteller, mas interface, layout, textos e elementos gráficos são próprios.
+6. Fontes devem ser rastreáveis; não inventar regras, valores ou atribuições.
+7. A escolha editorial não substitui análise de marcas, direitos autorais, cenário protegido ou licenciamento.
 
 ## Dependências de outras diretorias
 
-- PR 02 define direção visual, identidade de clãs, câmera e engine.
-- PR 03 define arquitetura de gameplay e representação dos dados da ficha no runtime.
-- A equipe de conteúdo fornece conceitos e fontes; a equipe de engenharia determina como cada conceito será expresso em ação 3D.
+- PR 02 define direção visual, câmeras e engine.
+- PR 03 define arquitetura de gameplay e representação dos dados de ficha no runtime.
+- Narrativa fornece conteúdo original e contratos; engenharia transforma esses conceitos em regras e sistemas de ação 3D.
