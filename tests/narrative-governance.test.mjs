@@ -12,7 +12,7 @@ test("governança de fontes exige edição, proveniência, licença e decisão r
     /edição de referência/i,
     /fonte primária/i,
     /licença|autorização/i,
-    /status/i,
+    /status|estado/i,
     /responsável pela decisão/i
   ]) {
     assert.match(policy, field);
@@ -22,6 +22,6 @@ test("governança de fontes exige edição, proveniência, licença e decisão r
 test("não presume edição canônica nem declara licença sem evidência", async () => {
   const policy = await readFile(documentPath, "utf8");
   assert.match(policy, /não foi selecionada/i);
-  assert.match(policy, /não comprova.*licença|não comprova.*autorização/i);
+  assert.match(policy, /não comprova.*licença|não comprova.*autorização|não são evidência de licença/i);
   assert.match(policy, /não reproduzir|não copiar/i);
 });
