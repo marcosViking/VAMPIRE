@@ -15,6 +15,29 @@ func _run() -> void:
 	root.add_child(player)
 	await process_frame
 
+	var visual_root := player.get_node("VisualRoot") as Node3D
+	if not _expect(visual_root.has_node("HumanTorso"), "A classe Humano deve gerar uma silhueta própria."):
+		return
+
+	player.call("set_character_class", &"vampire")
+	await process_frame
+	if not _expect(visual_root.has_node("VampireCoatLeft"), "A classe Vampiro deve gerar casaco e silhueta próprios."):
+		return
+	if not _expect(not visual_root.has_node("HumanTorso"), "A apresentação Humana anterior deve ser removida ao trocar de classe."):
+		return
+
+	player.call("set_character_class", &"werewolf")
+	await process_frame
+	if not _expect(visual_root.has_node("WerewolfMuzzle"), "A classe Lobisomem deve gerar focinho e silhueta bestial."):
+		return
+	if not _expect(visual_root.has_node("WerewolfEarLeft"), "A classe Lobisomem deve gerar orelhas próprias."):
+		return
+
+	player.call("set_character_class", &"human")
+	await process_frame
+	if not _expect(visual_root.has_node("HumanTorso"), "A apresentação Humana deve ser restaurada."):
+		return
+
 	var isometric_camera := player.get_node_or_null("IsometricPivot/IsometricCamera") as Camera3D
 	var first_person_camera := player.get_node_or_null("FirstPersonPivot/FirstPersonCamera") as Camera3D
 	if not _expect(isometric_camera != null, "Câmera isométrica ausente."):
