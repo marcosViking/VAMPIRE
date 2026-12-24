@@ -50,7 +50,7 @@ Consulte:
 
 ## Engine e versão
 
-A engine oficial é **Godot Engine 4.8**. A decisão está registrada em `docs/decisions/ADR-0001-engine-selection.md`. O projeto executável, os protótipos das câmeras, os benchmarks e a validação multiplayer ainda precisam ser entregues e homologados; a seleção da engine não significa que esses sistemas estejam implementados.
+A engine oficial é **Godot Engine 4.8**. A decisão está registrada em `docs/decisions/ADR-0001-engine-selection.md`. O projeto Godot e o protótipo inicial de duas câmeras já estão versionados e cobertos por testes headless na CI. Benchmark, conteúdo de gameplay, animações e validação multiplayer ainda precisam ser entregues e homologados.
 
 ## Desenvolvimento
 
