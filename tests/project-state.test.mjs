@@ -91,6 +91,6 @@ test("PR 02 consome a baseline V5 e a política de conteúdo original da PR 01",
   assert.match(policy, /Humanos e Lobisomens usam conteúdo e regras originais/i);
   assert.match(decision, /V5 é a única edição de referência interna/i);
   assert.match(vision, /V5 como baseline canônica interna/i);
-  assert.match(vision, /conteúdo[\\s\\S]*originais/i);
+  assert.match(vision, /conteúdo[\s\S]*originais/i);
   assert.doesNotMatch(vision, /sujeita à definição formal da edição/i);
 });
