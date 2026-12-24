@@ -47,4 +47,4 @@ As duas câmeras devem compartilhar personagem, atributos, ficha, inventário, r
 Um jogador consegue criar um personagem de uma das classes, entrar em uma área pequena, controlar o mesmo personagem em uma perspectiva validada, mover-se e interagir, enfrentar uma ameaça, usar a mecânica característica da classe, salvar e retomar o progresso. O caminho para a segunda câmera e para o multiplayer deve estar demonstrado sem permitir que o cliente seja autoridade sobre resultados críticos.
 
 ## Estado de produção
-Esta visão e os documentos narrativos/visuais iniciais são especificações, não funcionalidades implementadas. A engine ainda não foi escolhida e não existe build jogável declarada nesta etapa.
+Esta visão e os documentos narrativos/visuais são especificações de produto; o protótipo técnico inicial de duas câmeras e movimento está versionado na Godot Engine 4.8. A engine oficial é Godot 4.8, conforme ADR-0001. Ainda não existe uma fatia vertical completa nem build de produção homologada.
