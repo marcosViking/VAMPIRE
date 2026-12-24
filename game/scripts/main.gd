@@ -139,6 +139,19 @@ func _build_hud() -> void:
 	help_label.add_theme_color_override("font_color", Color(0.76, 0.79, 0.87, 1.0))
 	help_label.text = (
 		"WASD: mover  |  ESPAÇO: pular  |  V: alternar câmera  |  "
+		+ "1: Humano  2: Vampiro  3: Lobisomem  |  "
 		+ "Mouse: olhar na primeira pessoa  |  ESC: liberar cursor"
 	)
 	canvas.add_child(help_label)
+
+
+func _class_display_name(player_class: StringName) -> String:
+	match player_class:
+		&"human":
+			return "Humano"
+		&"vampire":
+			return "Vampiro"
+		&"werewolf":
+			return "Lobisomem"
+		_:
+			return "Desconhecida"
