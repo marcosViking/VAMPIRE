@@ -68,10 +68,30 @@
 - [x] **Step 1: Add failing test** — cobertura adicionada para visão/roadmap, SHA/run antigo e diferença entre protótipo e homologação.
 - [x] **Step 2: Verify RED** — testes reproduziram as inconsistências de engine, evidência antiga e linguagem de homologação antes das correções.
 - [x] **Step 3: Update documents** — alinhar visão e roadmap à ADR; substituir referência histórica `e49958a`/run fixo por referência ao check associado ao HEAD exato da PR.
-- [ ] **Step 4: Verify GREEN** — rodar `npm test`, `npm run validate` e CI da PR #2; inspecionar jobs Node e Godot.
+- [x] **Step 4: Verify GREEN** — CI #41 no HEAD `50e94e9cada0f5d96aa562f4f73beb49ad330465` aprovou validação, Node, importação Godot 4.8, smoke test de câmeras, boot e round-trip ENet.
 - [x] **Step 5: Commit** — commits na branch existente `feat/pr-002-visual-engine`.
 
-### Task 3: Auditoria final dos limites de homologação
+### Task 3: Prova de conceito multiplayer autoritativa na PR #2
+
+**Files:**
+- Create: `game/tests/network_harness.gd`
+- Create: `game/tests/network_smoke_test.gd`
+- Create: `game/tests/run_network_smoke.sh`
+- Modify: `.github/workflows/ci.yml`
+- Modify: `tests/project-state.test.mjs`
+- Modify: `docs/decisions/ADR-0001-engine-selection.md`
+- Modify: `docs/production/PR-002.md`
+- Modify: `docs/production/roadmap.md`
+- Modify: `game/README.md`
+
+- [x] Teste Node exige harness, RPC cliente, RPC de autoridade e execução na CI.
+- [x] Servidor ENet e cliente executados em processos separados.
+- [x] Entrada inválida rejeitada no servidor por limite de vetor.
+- [x] Servidor calcula estado e replica apenas o resultado autoritativo ao cliente.
+- [x] CI #41 executou os passos Node, Godot 4.8, câmeras, boot e rede com sucesso.
+- [x] Limites da prova documentados: não é servidor exportado nem valida autenticação, persistência, matchmaking, reconexão, perda de pacotes ou escala.
+
+### Task 4: Auditoria final dos limites de homologação
 
 **Files:**
 - Review: PR #1 e PR #2 diffs, corpos, comentários, revisões, threads, branches, checks e commits.
@@ -90,16 +110,14 @@
 ## Execution status — 2026-12-24
 
 - [x] Task 1 — PR #1: governança de fonte, links, validador obrigatório e checklist narrativo concluídos; novos testes também cobrem a ficha Storyteller e a separação de classes. CI run #33 no HEAD `ca6f6494c676701df2ef04deb059daca2a83d67a` concluída com sucesso.
-- [x] Task 2, Steps 1–3 and 5 — PR #2: regression tests were authored first; old product-vision state and fixed historical Actions references were corrected; changes committed to `feat/pr-002-visual-engine`.
-- [x] PR dependency sync — PR #2 branch received a two-parent integration commit `25cbfc84cc326d4efa0f2bfbfaa729c85b1de13a` whose second parent is PR #1 HEAD `ca6f6494c676701df2ef04deb059daca2a83d67a`. Tree overlay preserves PR #2 work and imports the updated PR #1 acceptance evidence. PR #2 base remains `chore/repository-foundation`.
-- [ ] Task 2, Step 4 — final CI for the new post-sync PR #2 HEAD, after the latest PR #1 tests/checklist were imported.
-- [ ] Task 3 — repeat final diff/review/PR-state audit after the current post-sync CI.
-
-PR #2 run #30 passed on HEAD `37a1764ff02cb0df7ba05694b266ba3f33356267`, before the latest PR #1 acceptance-test update was synchronized. It is historical evidence only; final acceptance requires the check for the current PR #2 HEAD.
+- [x] Task 2 — PR #2: regressões documentais corrigidas e CI #41 no HEAD `50e94e9cada0f5d96aa562f4f73beb49ad330465` aprovada.
+- [x] PR dependency sync — PR #2 branch received a two-parent integration commit `25cbfc84cc326d4efa0f2bfbfaa729c85b1de13a` whose second parent is PR #1 HEAD `ca6f6494c676701df2ef04deb059daca2a83d67a`. PR #2 base remains `chore/repository-foundation`.
+- [x] Task 3 — ENet proof-of-concept completed; CI #41 passed on HEAD `50e94e9cada0f5d96aa562f4f73beb49ad330465`.
+- [ ] Task 4 — repeat final diff/review/PR-state audit after README update.
 
 ## Self-review
 
-- Spec coverage: governança de conteúdo e consistência documental cobertas; homologações externas continuam explicitamente bloqueadas.
+- Spec coverage: governança de conteúdo, consistência documental e prova de rede cliente-servidor cobertas; homologações externas continuam explicitamente bloqueadas.
 - Steps: cada tarefa tem teste/alteração/validação separados.
 - Type consistency: sem novas APIs de runtime.
 - Review focus: falhas de metadados e rastreabilidade cobertas por testes; validação visual/rede depende de execução não headless.
