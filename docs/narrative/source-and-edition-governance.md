@@ -7,6 +7,8 @@
 
 ## 1. Decisão aprovada
 
+**Edição de referência: V5.**
+
 Em 2026-12-24, a direção definiu:
 
 - **V5 é a referência canônica interna para o domínio Vampiro.**
