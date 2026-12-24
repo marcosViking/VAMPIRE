@@ -25,3 +25,30 @@ test("não presume edição canônica nem declara licença sem evidência", asyn
   assert.match(policy, /não comprova.*licença|não comprova.*autorização|não são evidência de licença/i);
   assert.match(policy, /não reproduzir|não copiar/i);
 });
+
+test("a ficha Storyteller documenta o fluxo completo e os grupos essenciais", async () => {
+  const sheet = await readFile("docs/narrative/character-creation-storyteller.md", "utf8");
+  for (const field of [
+    /conceito/i,
+    /classe/i,
+    /atributos/i,
+    /habilidades/i,
+    /antecedentes/i,
+    /vantagens\/defeitos/i,
+    /aparência/i,
+    /história e revisão/i,
+    /confirmação/i,
+    /recursos derivados/i
+  ]) {
+    assert.match(sheet, field);
+  }
+});
+
+test("a especificação mantém Humanos, Vampiros e Lobisomens em catálogos separados", async () => {
+  const universe = await readFile("docs/narrative/universe-and-classes.md", "utf8");
+  const sheet = await readFile("docs/narrative/character-creation-storyteller.md", "utf8");
+  assert.match(universe, /## Humano/i);
+  assert.match(universe, /## Vampiro/i);
+  assert.match(universe, /## Lobisomem/i);
+  assert.match(sheet, /catálogos de Humanos, Vampiros e Lobisomens precisam de namespace e validação próprios/i);
+});
