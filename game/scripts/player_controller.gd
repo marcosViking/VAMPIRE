@@ -2,9 +2,13 @@ extends CharacterBody3D
 class_name VampirePlayerController
 
 signal camera_mode_changed(mode: StringName)
+signal character_class_changed(character_class: StringName)
 
 const MODE_ISOMETRIC: StringName = &"isometric"
 const MODE_FIRST_PERSON: StringName = &"first_person"
+const CLASS_HUMAN: StringName = &"human"
+const CLASS_VAMPIRE: StringName = &"vampire"
+const CLASS_WEREWOLF: StringName = &"werewolf"
 
 @export var movement_speed: float = 5.0
 @export var ground_acceleration: float = 22.0
@@ -20,11 +24,13 @@ const MODE_FIRST_PERSON: StringName = &"first_person"
 @onready var first_person_camera: Camera3D = $FirstPersonPivot/FirstPersonCamera
 
 var camera_mode: StringName = MODE_ISOMETRIC
+var character_class: StringName = CLASS_HUMAN
 var _look_pitch: float = 0.0
 
 
 func _ready() -> void:
 	_register_default_inputs()
+	visual_root.call("set_archetype", character_class)
 	isometric_pivot.global_position = global_position + Vector3(0.0, 1.45, 0.0)
 	_apply_camera_mode()
 
@@ -35,6 +41,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_V:
 				var next_mode := MODE_FIRST_PERSON if camera_mode == MODE_ISOMETRIC else MODE_ISOMETRIC
 				set_camera_mode(next_mode)
+			KEY_1:
+				set_character_class(CLASS_HUMAN)
+			KEY_2:
+				set_character_class(CLASS_VAMPIRE)
+			KEY_3:
+				set_character_class(CLASS_WEREWOLF)
 			KEY_ESCAPE:
 				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
@@ -96,6 +108,24 @@ func set_camera_mode(mode: StringName) -> void:
 	camera_mode = mode
 	_apply_camera_mode()
 	camera_mode_changed.emit(camera_mode)
+
+
+func set_character_class(selected_class: StringName) -> void:
+	if (
+		selected_class != CLASS_HUMAN
+		and selected_class != CLASS_VAMPIRE
+		and selected_class != CLASS_WEREWOLF
+	):
+		push_warning("Classe visual desconhecida: %s" % String(selected_class))
+		return
+
+	if character_class == selected_class:
+		visual_root.call("set_archetype", selected_class)
+		return
+
+	character_class = selected_class
+	visual_root.call("set_archetype", character_class)
+	character_class_changed.emit(character_class)
 
 
 func _apply_camera_mode() -> void:
