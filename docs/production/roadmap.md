@@ -43,6 +43,7 @@
 - [x] Selecionar Godot Engine 4.8 e registrar decisão aprovada na ADR-0001.
 - [ ] Definir plataformas, requisitos mínimos e orçamento de desempenho.
 - [x] Implementar e validar tecnicamente as duas perspectivas em protótipo Godot no mesmo personagem.
+- [x] Criar silhuetas procedurais placeholder para as três classes e validar alternância automatizada.
 - [ ] Homologar visualmente enquadramento, legibilidade, animações e controles nas duas perspectivas.
 
 ## Protótipo técnico Godot 4.8 — PR 02
