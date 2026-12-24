@@ -44,7 +44,7 @@ test("a ficha detalha fluxo, dados e apresentação original", async () => {
     /atributos/i,
     /habilidades/i,
     /antecedentes/i,
-    /vantagens/defeitos/i,
+    /vantagens[/]defeitos/i,
     /aparência/i,
     /história e revisão/i,
     /confirmação/i,
