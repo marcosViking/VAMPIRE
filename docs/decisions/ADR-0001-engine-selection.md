@@ -118,7 +118,7 @@ Godot Engine é software livre e open source sob licença MIT, permitindo uso co
 - [ ] Benchmark de cenário, câmera, locomoção, iluminação e desempenho.
 - [ ] Teste inicial de replicação e servidor dedicado headless.
 - [ ] Plataformas, hardware mínimo e orçamento de desempenho aprovados.
-- [x] CI verde no HEAD `e49958a` (run `51576870458`).
+- [x] Workflow de validação Node.js/Godot definido para cada atualização da PR; a aprovação corrente deve ser conferida nos checks vinculados ao HEAD atual, sem reutilizar evidência histórica.
 - [ ] Revisão independente e homologação do HEAD exato da PR 02.
 
 ## Fontes oficiais consultadas
