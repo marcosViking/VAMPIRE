@@ -48,3 +48,5 @@ jobs:
         run: godot --headless --path game --script res://tests/dual_camera_smoke_test.gd
       - name: Boot main scene in headless mode
         run: godot --headless --path game --quit-after 8
+      - name: Run server-authoritative ENet multiplayer smoke test
+        run: bash game/tests/run_network_smoke.sh
