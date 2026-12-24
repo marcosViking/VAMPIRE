@@ -68,7 +68,7 @@
 - [x] **Step 1: Add failing test** — cobertura adicionada para visão/roadmap, SHA/run antigo e diferença entre protótipo e homologação.
 - [x] **Step 2: Verify RED** — testes reproduziram as inconsistências de engine, evidência antiga e linguagem de homologação antes das correções.
 - [x] **Step 3: Update documents** — alinhar visão e roadmap à ADR; substituir referência histórica `e49958a`/run fixo por referência ao check associado ao HEAD exato da PR.
-- [x] **Step 4: Verify GREEN** — CI #41 no HEAD `50e94e9cada0f5d96aa562f4f73beb49ad330465` aprovou validação, Node, importação Godot 4.8, smoke test de câmeras, boot e round-trip ENet.
+- [x] **Step 4: Verify GREEN** — CI #52 no HEAD `0a8960320de5702649c6e514784fe358da22b975` aprovou validação, Node, importação Godot 4.8, smoke test de câmeras/classes, boot e round-trip ENet.
 - [x] **Step 5: Commit** — commits na branch existente `feat/pr-002-visual-engine`.
 
 ### Task 3: Prova de conceito multiplayer autoritativa na PR #2
@@ -88,16 +88,38 @@
 - [x] Servidor ENet e cliente executados em processos separados.
 - [x] Entrada inválida rejeitada no servidor por limite de vetor.
 - [x] Servidor calcula estado e replica apenas o resultado autoritativo ao cliente.
-- [x] CI #41 executou os passos Node, Godot 4.8, câmeras, boot e rede com sucesso.
+- [x] CI #52 executou Node, Godot 4.8, câmeras, boot e rede com sucesso no HEAD atual.
 - [x] Limites da prova documentados: não é servidor exportado nem valida autenticação, persistência, matchmaking, reconexão, perda de pacotes ou escala.
 
-### Task 4: Auditoria final dos limites de homologação
+### Task 4: Protótipos visuais procedurais das três classes
+
+**Files:**
+- Create: `game/scripts/character_visual.gd`
+- Modify: `game/scripts/player_controller.gd`
+- Modify: `game/scenes/player.tscn`
+- Modify: `game/scripts/main.gd`
+- Modify: `game/tests/dual_camera_smoke_test.gd`
+- Modify: `tests/project-state.test.mjs`
+- Modify: `game/README.md`
+- Modify: `docs/visual/art-direction.md`
+- Modify: `docs/production/PR-002.md`
+- Modify: `docs/production/roadmap.md`
+- Modify: `docs/decisions/ADR-0001-engine-selection.md`
+
+- [x] Construir silhueta geométrica placeholder para Humano, Vampiro e Lobisomem sem assets de terceiros.
+- [x] Permitir alternância pelas teclas 1, 2 e 3 sem trocar o CharacterBody3D nem duplicar o estado.
+- [x] Atualizar HUD para exibir a classe selecionada.
+- [x] Ampliar o smoke test para validar meshes/partes de cada classe e remoção da apresentação anterior.
+- [x] Marcar os placeholders como protótipo; manter modelos, rigs, animações e VFX finais como pendentes.
+- [x] CI #52 validou a importação, a troca entre as três classes, câmeras, boot e ENet.
+
+### Task 5: Auditoria final dos limites de homologação
 
 **Files:**
 - Review: PR #1 e PR #2 diffs, corpos, comentários, revisões, threads, branches, checks e commits.
 
 **Interfaces:**
-- Consumes: HEADs finais produzidos por Tasks 1 e 2.
+- Consumes: HEADs finais produzidos por Tasks 1 a 4.
 - Produces: relatório de aceite por requisito, com evidência e bloqueios não solucionáveis sem decisão, hardware, assets ou licença.
 
 - [ ] **Step 1: Run fresh checks** — obter workflow runs e jobs dos SHAs finais.
@@ -110,15 +132,16 @@
 ## Execution status — 2026-12-24
 
 - [x] Task 1 — PR #1: governança de fonte, links, validador obrigatório e checklist narrativo concluídos; novos testes também cobrem a ficha Storyteller e a separação de classes. CI run #33 no HEAD `ca6f6494c676701df2ef04deb059daca2a83d67a` concluída com sucesso.
-- [x] Task 2 — PR #2: regressões documentais corrigidas e CI #41 no HEAD `50e94e9cada0f5d96aa562f4f73beb49ad330465` aprovada.
+- [x] Task 2 — PR #2: regressões documentais corrigidas; CI #52 no HEAD `0a8960320de5702649c6e514784fe358da22b975` aprovada.
 - [x] PR dependency sync — PR #2 branch received a two-parent integration commit `25cbfc84cc326d4efa0f2bfbfaa729c85b1de13a` whose second parent is PR #1 HEAD `ca6f6494c676701df2ef04deb059daca2a83d67a`. PR #2 base remains `chore/repository-foundation`.
-- [x] Task 3 — ENet proof-of-concept completed; CI #41 passed on HEAD `50e94e9cada0f5d96aa562f4f73beb49ad330465`.
-- [ ] Task 4 — repeat final diff/review/PR-state audit after README update.
+- [x] Task 3 — prova ENet autorizativa entre dois processos concluída; CI #52 verde no HEAD `0a8960320de5702649c6e514784fe358da22b975`.
+- [x] Task 4 — silhuetas procedurais placeholder das três classes, alternância e regressão automatizada concluídas.
+- [ ] Task 5 — auditoria final depois de atualizar a descrição da PR.
 
 ## Self-review
 
-- Spec coverage: governança de conteúdo, consistência documental e prova de rede cliente-servidor cobertas; homologações externas continuam explicitamente bloqueadas.
+- Spec coverage: governança de conteúdo, consistência documental, prova de rede e protótipos de silhueta das classes cobertos; homologações externas continuam explicitamente bloqueadas.
 - Steps: cada tarefa tem teste/alteração/validação separados.
 - Type consistency: sem novas APIs de runtime.
-- Review focus: falhas de metadados e rastreabilidade cobertas por testes; validação visual/rede depende de execução não headless.
+- Review focus: falhas de metadados, rastreabilidade, alternância das classes e round-trip ENet cobertos por testes; homologação visual, benchmark e multiplayer de produção continuam exigindo evidência apropriada.
 - Proportion: plano restrito às duas PRs existentes e aos controles solicitados.
