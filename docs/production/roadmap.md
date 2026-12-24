@@ -42,19 +42,21 @@
 - [ ] Fechar direção visual inicial para clãs, classes e transformações.
 - [x] Selecionar Godot Engine 4.8 e registrar decisão aprovada na ADR-0001.
 - [ ] Definir plataformas, requisitos mínimos e orçamento de desempenho.
-- [ ] Validar as duas perspectivas em protótipo Godot no mesmo personagem.
+- [x] Implementar e validar tecnicamente as duas perspectivas em protótipo Godot no mesmo personagem.
+- [ ] Homologar visualmente enquadramento, legibilidade, animações e controles nas duas perspectivas.
 
 ## Protótipo técnico Godot 4.8 — PR 02
 
 - [x] Versionar projeto Godot 4.8 e fixar a versão de validação.
 - [x] Implementar uma entidade CharacterBody3D com câmera isométrica ortogonal e câmera em primeira pessoa.
 - [x] Implementar alternância de perspectiva e movimento básico sem duplicar o personagem.
-- [x] Adicionar smoke test headless e inicialização da cena ao CI.
+- [x] Adicionar smoke test headless e inicialização da cena ao CI; pipeline aprovado no HEAD `e49958a` (run `51576870458`).
 - [ ] Fazer inspeção visual em ambiente gráfico e homologar enquadramento/controles.
 - [ ] Benchmark Mobile versus Compatibility em hardware-alvo.
 
 ## Fase 2 — Arquitetura e fatia vertical
-- [ ] Estrutura versionada do projeto Godot 4.8 e importação/build reproduzíveis em CI.
+- [x] Estrutura versionada do projeto Godot 4.8 e importação headless reproduzível em CI.
+- [ ] Pipeline de export/build distribuível e templates de exportação homologados.
 - [ ] Contratos de domínio independentes de engine para personagem, atributos, habilidades, poderes e recursos.
 - [ ] Criação funcional de uma ficha completa de cada classe.
 - [ ] Uma área representativa com movimento, colisões e interação.

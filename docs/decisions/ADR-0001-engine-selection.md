@@ -110,7 +110,7 @@ Godot Engine é software livre e open source sob licença MIT, permitindo uso co
 - [x] Versão 4.8 confirmada como estável em fonte oficial.
 - [x] Licença MIT e requisitos gerais documentados.
 - [x] Princípios arquiteturais de estado único e duas câmeras registrados.
-- [x] Projeto Godot 4.8 versionado e importação headless integrada à CI.
+- [x] Projeto Godot 4.8 versionado e importação headless integrada e aprovada na CI do HEAD atual.
 - [ ] Benchmark Mobile versus Compatibility no mesmo cenário.
 - [x] Protótipo inicial das duas câmeras no mesmo CharacterBody3D, com smoke test headless.
 - [ ] Teste de personagem modular, roupas, rig e animações.
@@ -118,7 +118,8 @@ Godot Engine é software livre e open source sob licença MIT, permitindo uso co
 - [ ] Benchmark de cenário, câmera, locomoção, iluminação e desempenho.
 - [ ] Teste inicial de replicação e servidor dedicado headless.
 - [ ] Plataformas, hardware mínimo e orçamento de desempenho aprovados.
-- [ ] CI, revisão e homologação do HEAD exato da PR 02 concluídas.
+- [x] CI verde no HEAD `e49958a` (run `51576870458`).
+- [ ] Revisão independente e homologação do HEAD exato da PR 02.
 
 ## Fontes oficiais consultadas
 

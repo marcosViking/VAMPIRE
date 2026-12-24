@@ -36,9 +36,9 @@ Câmera não cria ficha, personagem, inventário, inimigos, missões ou regras p
 
 ## Estado do protótipo técnico
 
-O projeto executável da PR 02 contém um primeiro protótipo em `game/scenes/player.tscn` e `game/scripts/player_controller.gd`: um único CharacterBody3D, uma câmera ortogonal para o modo isométrico/aéreo e uma câmera em perspectiva para primeira pessoa. A tecla V alterna entre elas sem criar uma segunda entidade. O movimento WASD usa a orientação da câmera ativa.
+O projeto executável da PR 02 contém um protótipo em `game/scenes/player.tscn` e `game/scripts/player_controller.gd`: um único CharacterBody3D, uma câmera ortogonal para o modo isométrico/aéreo e uma câmera em perspectiva para primeira pessoa. A tecla V alterna entre elas sem criar uma segunda entidade. O movimento WASD usa a orientação da câmera ativa. O pivô da câmera isométrica é top-level: acompanha a posição do personagem sem herdar seu yaw, evitando girar a visão aérea quando o corpo muda de orientação.
 
-O teste `game/tests/dual_camera_smoke_test.gd` valida a presença das duas câmeras, suas projeções, a exclusividade da câmera ativa, a permanência de uma única entidade lógica e o deslocamento do personagem. Essa validação técnica não substitui inspeção visual nem homologação de animação, combate ou acessibilidade.
+O teste `game/tests/dual_camera_smoke_test.gd` valida a presença das duas câmeras, suas projeções, a exclusividade da câmera ativa, a permanência de uma única entidade lógica, o deslocamento do personagem e o desacoplamento entre yaw do personagem e orientação da câmera isométrica. O pipeline completo passou no HEAD `e49958a` (Actions run `51576870458`). Essa validação técnica não substitui inspeção visual nem homologação de animação, combate ou acessibilidade.
 
 ## Estratégia inicial de renderização
 
@@ -108,6 +108,7 @@ Os nomes, valores e indicadores vêm do mesmo estado autoritativo. Efeitos visua
 - [ ] Poder sobrenatural vampírico.
 - [ ] Poder mágico/sobrenatural de Lobisomem e uma transformação.
 - [x] Troca de câmera sem duplicar a entidade lógica, verificada por smoke test.
+- [x] Pivô isométrico acompanha a posição sem herdar o yaw do personagem, verificado por teste de regressão.
 - [ ] Animações e VFX legíveis nas duas perspectivas.
 - [ ] Benchmark Mobile versus Compatibility e leitura visual.
 - [ ] Benchmark de memória, frame time e desempenho em hardware-alvo.
