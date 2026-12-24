@@ -13,7 +13,7 @@ Esta pasta contém o primeiro projeto executável do cliente 3D oficial do **VAM
 - Pivô isométrico desacoplado do yaw do personagem e reposicionado para acompanhar seu deslocamento.
 - Movimento WASD e salto, usando a mesma entidade física nas duas perspectivas.
 - Teste headless que verifica as duas câmeras, a entidade única, a alternância, o deslocamento e a independência da rotação da câmera isométrica.
-- Pipeline Godot aprovado no HEAD `e49958a` (Actions run `51576870458`).
+- Pipeline Godot executa importação, smoke test e boot headless no SHA exato de cada atualização da PR; consulte os checks do HEAD atual para o resultado vigente.
 
 ## Executar localmente
 
