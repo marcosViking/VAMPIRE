@@ -35,6 +35,15 @@ Esta é uma direção inicial para prototipagem. Materiais, paleta final, densid
 - Efeitos espirituais e mágicos precisam de linguagem visual própria, diferente das Disciplinas vampíricas.
 - Não reduzir todos os Lobisomens a um mesmo modelo ou apenas a uma criatura genérica.
 
+## Protótipo procedural de silhuetas
+
+O projeto Godot contém uma primeira representação geométrica e original para validar leitura básica das três classes:
+- Humano: proporções humanas com vestuário e peças de equipamento genéricas.
+- Vampiro: silhueta mais estreita com casaco longo, gola e acento vinho.
+- Lobisomem: torso ampliado, cabeça bestial, orelhas, focinho e garras geométricas.
+
+A troca é feita no mesmo personagem por teclas de protótipo e remove a composição anterior antes de criar a seguinte. Essas formas são primitivas low-poly para validar proporção, escala e legibilidade inicial; não são modelos, rigs, roupas, animações ou VFX de produção. Não representam um clã específico nem fixam a aparência canônica de uma classe.
+
 ## Personagem e avatar em camadas
 
 A construção visual deverá separar:
