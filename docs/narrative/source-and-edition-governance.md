@@ -65,7 +65,11 @@ As referências acima não são evidência de licença para uso comercial ou dis
 7. Todo conteúdo original deve receber identificador próprio, proveniência “VAMPIRE original” e revisão narrativa.
 8. O runtime deve consumir catálogos versionados e aprovados; nunca preencher números ou fórmulas por inferência do cliente.
 
-## 6. Bloqueios de aceite da PR 01
+## 6. Responsável pela decisão
+
+A decisão de edição de referência, escopo de compatibilidade e bloqueios de conteúdo deve ser registrada pela Direção do Projeto VAMPIRE. O registro deve identificar explicitamente o responsável pela decisão, a data, a edição aprovada, as fontes primárias e a evidência documental dos direitos de uso. A validação jurídica deve ser feita por pessoa qualificada; não é substituída por aprovação editorial.
+
+## 7. Bloqueios de aceite da PR 01
 
 A Bíblia pode avançar como especificação genérica, mas a homologação final de conteúdo dependente de edição fica bloqueada até registrar:
 
@@ -77,10 +81,10 @@ A Bíblia pode avançar como especificação genérica, mas a homologação fina
 - [ ] Aprovação editorial da matriz de adaptação e dos elementos originais.
 - [ ] Decisão registrada pela direção do projeto com responsável e data.
 
-## 7. Critério de desbloqueio
+## 8. Critério de desbloqueio
 
 O bloqueio só pode ser removido quando a direção aprovar explicitamente a edição e a proveniência e quando a autorização para o uso pretendido estiver documentada. Até lá, a equipe pode validar estrutura da ficha, fluxo de criação, separação de classes, UX, schema e testes com dados sintéticos originais, mas não pode declarar o cânone, os catálogos numéricos ou a compatibilidade oficial concluídos.
 
-## 8. Revisão
+## 9. Revisão
 
 Qualquer nova fonte, material ou licença deve atualizar este documento e a matriz de adaptação na mesma PR que introduzir o conteúdo dependente dela. Revisar o registro a cada mudança de edição, política de direitos ou escopo de distribuição.
