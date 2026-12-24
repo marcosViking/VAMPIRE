@@ -14,6 +14,8 @@
 - Ligada a política ao README narrativo, ao documento de universo/classes e ao validador estrutural.
 - Atualizados os critérios da PR #1 para separar governança entregue de decisão de edição/licenciamento ainda pendente.
 - Adicionados testes para exigir edição, fonte primária, direitos, estado e responsável pela decisão.
+- Adicionados testes para a presença das etapas da ficha Storyteller, grupos essenciais e separação dos catálogos por classe.
+- Marcados como atendidos os critérios documentais já cobertos; edição e direitos continuam bloqueados.
 
 ### PR #2 — Direção Visual e Godot 4.8
 
@@ -28,10 +30,10 @@
 
 | Verificação | HEAD | Execução | Resultado |
 |---|---|---:|---|
-| PR #1 — Node, validação estrutural e testes | `5ca58967acc6faca804b22d0ab5cec21caf7f0fb` | #27 | Aprovado |
-| PR #2 — Node, validação estrutural e testes Godot | `37a1764ff02cb0df7ba05694b266ba3f33356267` | #30 | Aprovado |
+| PR #1 — Node, validação estrutural e testes narrativos | `ca6f6494c676701df2ef04deb059daca2a83d67a` | #33 | Aprovado |
+| PR #2 — Node, validação estrutural e testes Godot | `37a1764ff02cb0df7ba05694b266ba3f33356267` | #30 | Aprovado antes da última sincronização da PR #1; não é evidência do HEAD mais recente |
 
-A execução #30 concluiu:
+A execução #30 (no HEAD anterior à sincronização adicional da PR #1) concluiu:
 - `npm run validate`;
 - `npm test`;
 - instalação/verificação Godot 4.8.0;
@@ -64,7 +66,7 @@ Nenhum defeito importante remanescente foi encontrado nas mudanças documentais/
 ## Parecer
 
 - As duas PRs continuam abertas e em Draft.
-- A PR #2 está baseada no HEAD atual da PR #1, com zero commits atrás.
+- A PR #2 recebeu nova sincronização com o HEAD `ca6f6494c676701df2ef04deb059daca2a83d67a` da PR #1 por commit de integração `25cbfc84cc326d4efa0f2bfbfaa729c85b1de13a`; a CI dessa nova árvore precisa ser consultada no check ligado ao HEAD mais recente.
 - Ambas estão mergeable segundo a API do GitHub.
 - Não há comentários, revisões ou threads de revisão registrados.
 - Nenhuma aprovação, fechamento ou merge de PR foi realizado.
