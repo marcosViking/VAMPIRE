@@ -37,9 +37,12 @@ jobs:
           version: 4.8.0
           use-dotnet: false
           include-templates: false
-      - name: Verify Godot version and import project
+      - name: Verify pinned Godot version and import project
         run: |
-          godot --version
+          test "$(cat game/.godot-version)" = "4.8.0"
+          GODOT_VERSION="$(godot --version)"
+          printf '%s\\n' "$GODOT_VERSION"
+          case "$GODOT_VERSION" in 4.8.*) ;; *) echo "Expected Godot 4.8, got $GODOT_VERSION"; exit 1 ;; esac
           godot --headless --editor --path game --quit
       - name: Run dual-camera and movement smoke test
         run: godot --headless --path game --script res://tests/dual_camera_smoke_test.gd
