@@ -87,6 +87,16 @@
 
 ---
 
+## Execution status — 2026-12-24
+
+- [x] Task 1 — PR #1: test-first governance document, narrative links, validator requirement and PR-001 acceptance gate committed to `chore/repository-foundation`. Current CI evidence: run #27 on HEAD `5ca58967acc6faca804b22d0ab5cec21caf7f0fb` succeeded.
+- [x] Task 2, Steps 1–3 and 5 — PR #2: regression tests were authored first; old product-vision state and fixed historical Actions references were corrected; changes committed to `feat/pr-002-visual-engine`.
+- [x] PR dependency sync — PR #2 branch received a two-parent integration commit `908d1d234d797c57964b8502e5258f3312fc5bb5` whose second parent is the current PR #1 HEAD. Tree overlay preserves PR #2 work and imports the PR #1 narrative-governance files. PR #2 base remains `chore/repository-foundation`.
+- [ ] Task 2, Step 4 — final CI on the post-sync PR #2 HEAD.
+- [ ] Task 3 — final diff/review/PR-state audit.
+
+The prior PR #2 CI run #28 passed on its pre-sync HEAD `0c1cdccf0cca1c5875f48e78d08f1c7283cd17f0`; it is not used as evidence for the new post-sync HEAD.
+
 ## Self-review
 
 - Spec coverage: governança de conteúdo e consistência documental cobertas; homologações externas continuam explicitamente bloqueadas.
