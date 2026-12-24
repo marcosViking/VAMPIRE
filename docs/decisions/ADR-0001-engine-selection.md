@@ -63,9 +63,10 @@ O diretório `game/` contém agora um projeto Godot 4.8 executável para validar
 - A câmera isométrica usa projeção ortogonal; a câmera em primeira pessoa usa perspectiva.
 - A troca ativa uma câmera por vez e altera somente a apresentação; não instancia outro personagem.
 - O teste headless verifica projeções, alternância, visibilidade do corpo e deslocamento do mesmo personagem.
-- A CI instala Godot 4.8.0 e executa importação, teste técnico e inicialização da cena.
+- Um segundo smoke test inicia servidor ENet e cliente em processos Godot separados; o cliente transmite intenção, o servidor rejeita entrada inválida, calcula a posição e replica o resultado a partir da autoridade.
+- A CI instala Godot 4.8.0 e executa importação, teste técnico, boot da cena e round-trip multiplayer.
 
-**Limites:** não há ainda rig esquelético, animações, personagens/classe diferenciados, poderes, combate, benchmark Mobile/Compatibility ou rede. O protótipo é uma prova técnica de câmera e locomoção, não a fatia vertical de gameplay.
+**Limites:** não há ainda rig esquelético, animações, personagens/classe diferenciados, poderes, combate, benchmark Mobile/Compatibility, export de servidor dedicado ou multiplayer de produção. O smoke test de rede valida somente um fluxo local ENet entre dois processos; não prova escalabilidade, segurança de sessão, persistência, matchmaking ou operação pública.
 
 ## Plano de validação na Godot 4.8
 
@@ -116,7 +117,8 @@ Godot Engine é software livre e open source sob licença MIT, permitindo uso co
 - [ ] Teste de personagem modular, roupas, rig e animações.
 - [ ] Demonstração das três classes e respectivos estilos de combate.
 - [ ] Benchmark de cenário, câmera, locomoção, iluminação e desempenho.
-- [ ] Teste inicial de replicação e servidor dedicado headless.
+- [x] Smoke test inicial ENet entre processos Godot headless, com validação de entrada e replicação autoritativa.
+- [ ] Exportação e teste de servidor dedicado headless com múltiplos clientes.
 - [ ] Plataformas, hardware mínimo e orçamento de desempenho aprovados.
 - [x] Workflow de validação Node.js/Godot definido para cada atualização da PR; a aprovação corrente deve ser conferida nos checks vinculados ao HEAD atual, sem reutilizar evidência histórica.
 - [ ] Revisão independente e homologação do HEAD exato da PR 02.
