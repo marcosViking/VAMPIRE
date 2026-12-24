@@ -17,10 +17,12 @@ func _process(_delta: float) -> void:
 		return
 
 	var mode: StringName = _player.get("camera_mode")
+	var player_class: StringName = _player.get("character_class")
 	var mode_label := "Isométrica / aérea" if mode == &"isometric" else "Primeira pessoa"
+	var class_label := _class_display_name(player_class)
 	_status_label.text = (
 		"VAMPIRE — DARK WORLD  |  PROTÓTIPO TÉCNICO GODOT 4.8\n"
-		+ "Perspectiva: %s  |  Personagem lógico: único" % mode_label
+		+ "Perspectiva: %s  |  Classe: %s  |  Personagem lógico: único" % [mode_label, class_label]
 	)
 
 
