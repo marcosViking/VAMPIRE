@@ -48,6 +48,21 @@ func _run() -> void:
 	if not _expect(player.get_node("VisualRoot").visible, "O corpo deve voltar a aparecer no modo isométrico."):
 		return
 
+	var pivot := player.get_node("IsometricPivot") as Node3D
+	var fixed_camera_yaw := pivot.global_rotation.y
+	player.rotation.y = 1.2
+	await physics_frame
+	if not _expect(
+		is_equal_approx(pivot.global_rotation.y, fixed_camera_yaw),
+		"A câmera isométrica não deve herdar a rotação do personagem."
+	):
+		return
+	if not _expect(
+		pivot.global_position.distance_to(player.global_position + Vector3(0.0, 1.45, 0.0)) < 0.05,
+		"O pivô isométrico deve acompanhar a posição do personagem."
+	):
+		return
+
 	var start_position := player.global_position
 	Input.action_press("move_forward")
 	for _frame in range(18):

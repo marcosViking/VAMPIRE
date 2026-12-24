@@ -14,6 +14,7 @@ const MODE_FIRST_PERSON: StringName = &"first_person"
 @export_range(0.0005, 0.01, 0.0001) var mouse_sensitivity: float = 0.0022
 
 @onready var visual_root: Node3D = $VisualRoot
+@onready var isometric_pivot: Node3D = $IsometricPivot
 @onready var isometric_camera: Camera3D = $IsometricPivot/IsometricCamera
 @onready var first_person_pivot: Node3D = $FirstPersonPivot
 @onready var first_person_camera: Camera3D = $FirstPersonPivot/FirstPersonCamera
@@ -24,6 +25,7 @@ var _look_pitch: float = 0.0
 
 func _ready() -> void:
 	_register_default_inputs()
+	isometric_pivot.global_position = global_position + Vector3(0.0, 1.45, 0.0)
 	_apply_camera_mode()
 
 
@@ -75,6 +77,8 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity
 
 	move_and_slide()
+	# O pivô isométrico acompanha a posição, mas não herda o yaw do corpo.
+	isometric_pivot.global_position = global_position + Vector3(0.0, 1.45, 0.0)
 
 	if camera_mode == MODE_ISOMETRIC and move_direction.length_squared() > 0.01:
 		var target_yaw := atan2(-move_direction.x, -move_direction.z)
