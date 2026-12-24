@@ -7,6 +7,7 @@ Esta pasta contém o primeiro projeto executável do cliente 3D oficial do **VAM
 - Projeto Godot versionado em `project.godot`, com versão registrada em `.godot-version`.
 - Cena pequena de teste com chão, obstáculos e iluminação noturna.
 - Um único `CharacterBody3D` para o personagem.
+- Silhuetas low-poly procedurais e alternáveis para Humano, Vampiro e Lobisomem, sem duplicar a entidade lógica.
 - Câmera isométrica/aérea com projeção ortogonal.
 - Câmera em primeira pessoa com projeção em perspectiva.
 - Alternância pela tecla `V`, sem substituir nem duplicar o personagem.
@@ -25,7 +26,7 @@ godot --editor --path game
 godot --path game
 ```
 
-Controles: WASD para mover, Espaço para pular, V para alternar perspectiva, mouse para olhar na primeira pessoa e Esc para liberar o cursor. Clique com o botão esquerdo para capturar novamente o mouse no modo em primeira pessoa.
+Controles: WASD para mover, Espaço para pular, V para alternar perspectiva, 1 para Humano, 2 para Vampiro, 3 para Lobisomem, mouse para olhar na primeira pessoa e Esc para liberar o cursor. Clique com o botão esquerdo para capturar novamente o mouse no modo em primeira pessoa.
 
 ## Validar sem interface gráfica
 
@@ -51,6 +52,6 @@ Este smoke test não é um servidor exportado, não cria contas/sessões e não 
 
 ## Limites explícitos
 
-Este protótipo comprova a estrutura inicial do projeto, as duas câmeras sobre o mesmo personagem lógico, a movimentação básica e um round-trip de rede ENet autoritativo mínimo entre dois processos headless. Ainda não implementa Skeleton3D, animação, modelos finais, personalização, ficha funcional, poderes, combate, IA, persistência, benchmark de renderizadores nem servidor multiplayer de produção.
+Este protótipo comprova a estrutura inicial do projeto, as duas câmeras sobre o mesmo personagem lógico, a movimentação básica, silhuetas procedurais placeholder das três classes e um round-trip de rede ENet autoritativo mínimo entre dois processos headless. As silhuetas são primitivas geométricas para validar proporção e leitura inicial; não são assets finais. Ainda não implementa Skeleton3D, animação, modelos finais, personalização, ficha funcional, poderes, combate, IA, persistência, benchmark de renderizadores nem servidor multiplayer de produção.
 
 O protótipo não deve ser apresentado como homologação de gameplay nem como prova de desempenho em hardware-alvo.
