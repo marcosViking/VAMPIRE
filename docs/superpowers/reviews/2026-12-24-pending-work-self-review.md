@@ -26,16 +26,17 @@
 - Adicionados testes para impedir regressões de engine, referências de CI obsoletas e confusão entre protótipo, homologação, benchmark e multiplayer.
 - Implementada prova ENet entre servidor e cliente em processos Godot headless distintos: rejeição de input inválido, cálculo de estado no servidor e replicação por RPC de autoridade.
 - Adicionadas silhuetas procedurais de placeholder para Humano, Vampiro e Lobisomem, com troca no mesmo personagem lógico e testes headless.
+- O HUD mostra a classe selecionada e o protótipo usa as teclas 1/2/3 para alternar a apresentação sem trocar o CharacterBody3D.
 - Sincronizada a branch da PR #2 com o HEAD atualizado da PR #1 por commit de integração na própria branch da PR #2, mantendo os arquivos de ambas as frentes e a dependência PR #1 → PR #2.
 
 ## Verificação automatizada
 
 | Verificação | HEAD | Execução | Resultado |
 |---|---|---:|---|
-| PR #1 — Node, validação estrutural e testes narrativos | `ca6f6494c676701df2ef04deb059daca2a83d67a` | #33 | Aprovado |
-| PR #2 — Node, Godot 4.8, silhuetas das classes, câmeras, boot e round-trip ENet | `0a8960320de5702649c6e514784fe358da22b975` | #52 | Aprovado |
+| PR #1 — Node, validação estrutural e testes narrativos | `ca6f6494c676701df2ef04deb059daca2a83d67a` | #36 | Aprovado |
+| PR #2 — Node, Godot 4.8, silhuetas das classes, câmeras, boot e round-trip ENet | `1d10fceb9cfe45a7a512aad0d2fa7887cac0f37a` | #54 | Aprovado |
 
-A execução #52 concluiu:
+A execução #54 concluiu:
 - `npm run validate`;
 - `npm test`;
 - instalação/verificação Godot 4.8.0;
@@ -73,7 +74,7 @@ Nenhum defeito importante remanescente foi encontrado nas mudanças documentais/
 ## Parecer
 
 - As duas PRs continuam abertas e em Draft.
-- A PR #2 permanece baseada no HEAD `ca6f6494c676701df2ef04deb059daca2a83d67a` da PR #1; CI #52 está verde no HEAD `0a8960320de5702649c6e514784fe358da22b975`.
+- A PR #2 permanece baseada no HEAD `ca6f6494c676701df2ef04deb059daca2a83d67a` da PR #1; CI #54 está verde no HEAD `1d10fceb9cfe45a7a512aad0d2fa7887cac0f37a`.
 - Ambas estão mergeable segundo a API do GitHub.
 - Não há comentários, revisões ou threads de revisão registrados.
 - Nenhuma aprovação, fechamento ou merge de PR foi realizado.
