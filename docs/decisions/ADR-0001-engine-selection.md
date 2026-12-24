@@ -66,7 +66,7 @@ O diretório `game/` contém agora um projeto Godot 4.8 executável para validar
 - Um segundo smoke test inicia servidor ENet e cliente em processos Godot separados; o cliente transmite intenção, o servidor rejeita entrada inválida, calcula a posição e replica o resultado a partir da autoridade.
 - A CI instala Godot 4.8.0 e executa importação, teste técnico, boot da cena e round-trip multiplayer.
 
-**Limites:** não há ainda rig esquelético, animações, personagens/classe diferenciados, poderes, combate, benchmark Mobile/Compatibility, export de servidor dedicado ou multiplayer de produção. O smoke test de rede valida somente um fluxo local ENet entre dois processos; não prova escalabilidade, segurança de sessão, persistência, matchmaking ou operação pública.
+**Limites:** as silhuetas de classe são primitivas placeholder, sem rig esquelético, animações ou assets finais. Também não há poderes, combate, benchmark Mobile/Compatibility, export de servidor dedicado ou multiplayer de produção. O smoke test de rede valida somente um fluxo local ENet entre dois processos; não prova escalabilidade, segurança de sessão, persistência, matchmaking ou operação pública.
 
 ## Plano de validação na Godot 4.8
 
