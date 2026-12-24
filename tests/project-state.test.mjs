@@ -71,3 +71,12 @@ test("o protótipo possui silhuetas distintas e alternáveis para as três class
   assert.match(smoke, /VampireCoatLeft/);
   assert.match(smoke, /WerewolfMuzzle/);
 });
+
+
+test("PR 02 define um marco de protótipo sem marcar entregas finais como concluídas", async () => {
+  const pr = await read("docs/production/PR-002.md");
+  assert.match(pr, /Critérios de aceite deste marco/i);
+  assert.match(pr, /Fora do escopo deste merge — entregas posteriores/i);
+  assert.match(pr, /Revisão independente do diff no HEAD atual/i);
+  assert.match(pr, /não é o multiplayer do jogo/i);
+});

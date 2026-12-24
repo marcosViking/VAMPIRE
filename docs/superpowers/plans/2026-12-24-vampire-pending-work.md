@@ -68,7 +68,7 @@
 - [x] **Step 1: Add failing test** — cobertura adicionada para visão/roadmap, SHA/run antigo e diferença entre protótipo e homologação.
 - [x] **Step 2: Verify RED** — testes reproduziram as inconsistências de engine, evidência antiga e linguagem de homologação antes das correções.
 - [x] **Step 3: Update documents** — alinhar visão e roadmap à ADR; substituir referência histórica `e49958a`/run fixo por referência ao check associado ao HEAD exato da PR.
-- [x] **Step 4: Verify GREEN** — CI #54 no HEAD `1d10fceb9cfe45a7a512aad0d2fa7887cac0f37a` aprovou validação, Node, importação Godot 4.8, smoke test de câmeras/classes, boot e round-trip ENet.
+- [x] **Step 4: Verify GREEN** — CI #54 aprovou essas verificações no HEAD histórico `1d10fceb9cfe45a7a512aad0d2fa7887cac0f37a`; não representa commits documentais posteriores.
 - [x] **Step 5: Commit** — commits na branch existente `feat/pr-002-visual-engine`.
 
 ### Task 3: Prova de conceito multiplayer autoritativa na PR #2
@@ -88,7 +88,7 @@
 - [x] Servidor ENet e cliente executados em processos separados.
 - [x] Entrada inválida rejeitada no servidor por limite de vetor.
 - [x] Servidor calcula estado e replica apenas o resultado autoritativo ao cliente.
-- [x] CI #54 executou Node, Godot 4.8, câmeras, boot e rede com sucesso no HEAD atual.
+- [x] CI #54 executou Node, Godot 4.8, câmeras, boot e rede com sucesso no HEAD histórico então testado.
 - [x] Limites da prova documentados: não é servidor exportado nem valida autenticação, persistência, matchmaking, reconexão, perda de pacotes ou escala.
 
 ### Task 4: Protótipos visuais procedurais das três classes
@@ -111,7 +111,7 @@
 - [x] Atualizar HUD para exibir a classe selecionada.
 - [x] Ampliar o smoke test para validar meshes/partes de cada classe e remoção da apresentação anterior.
 - [x] Marcar os placeholders como protótipo; manter modelos, rigs, animações e VFX finais como pendentes.
-- [x] CI #54 validou a importação, a troca entre as três classes, câmeras, boot e ENet.
+- [x] CI #54 validou a importação, a troca entre as três classes, câmeras, boot e ENet no HEAD histórico então testado.
 
 ### Task 5: Auditoria final dos limites de homologação
 
@@ -122,7 +122,7 @@
 - Consumes: HEADs finais produzidos por Tasks 1 a 4.
 - Produces: relatório de aceite por requisito, com evidência e bloqueios não solucionáveis sem decisão, hardware, assets ou licença.
 
-- [x] **Step 1: Run fresh checks** — PR #1 run #36 e PR #2 run #54 concluídas com sucesso nos HEADs vigentes.
+- [x] **Step 1: Run fresh checks** — PR #1 run #36 e PR #2 run #56 concluídas com sucesso nos HEADs então vigentes; commits posteriores exigem check próprio no novo SHA.
 - [x] **Step 2: Inspect diffs** — diffs finais revisados; mudanças adicionais confinadas ao protótipo, testes e documentação das PRs existentes.
 - [x] **Step 3: Inspect PR states** — PRs abertas e Draft; PR #2 baseada no HEAD da PR #1; ambas mergeable, sem comentários/revisões/threads.
 - [x] **Step 4: Report** — entregue/testado separado de homologação e bloqueios; nenhuma PR aprovada ou integrada.
@@ -131,10 +131,10 @@
 
 ## Execution status — 2026-12-24
 
-- [x] Task 1 — PR #1: governança de fonte, links, validador obrigatório e checklist narrativo concluídos; novos testes também cobrem a ficha Storyteller e a separação de classes. CI run #33 no HEAD `ca6f6494c676701df2ef04deb059daca2a83d67a` concluída com sucesso.
-- [x] Task 2 — PR #2: regressões documentais corrigidas; CI #54 no HEAD `1d10fceb9cfe45a7a512aad0d2fa7887cac0f37a` aprovada.
-- [x] PR dependency sync — PR #2 branch received a two-parent integration commit `25cbfc84cc326d4efa0f2bfbfaa729c85b1de13a` whose second parent is PR #1 HEAD `ca6f6494c676701df2ef04deb059daca2a83d67a`. PR #2 base remains `chore/repository-foundation`.
-- [x] Task 3 — prova ENet autoritativa entre dois processos concluída; CI #54 verde no HEAD `1d10fceb9cfe45a7a512aad0d2fa7887cac0f37a`.
+- [x] Task 1 — PR #1: governança de fonte, links, validador obrigatório e checklist narrativo concluídos; novos testes também cobrem a ficha Storyteller e a separação de classes. CI run #36 validou o HEAD histórico `ca6f6494c676701df2ef04deb059daca2a83d67a` antes da atualização do escopo documental.
+- [x] Task 2 — PR #2: regressões documentais corrigidas; CI #54 validou o HEAD histórico `1d10fceb9cfe45a7a512aad0d2fa7887cac0f37a`.
+- [x] PR dependency sync — PR #2 branch received a two-parent integration commit `25cbfc84cc326d4efa0f2bfbfaa729c85b1de13a`, then a second sync commit `f577d2e098e9796c4479718026804cf2de8e862c` whose second parent is the updated PR #1 HEAD `1db5e2fbd6ab96eea0cdf240a11c17de80a718a3`. PR #2 base remains `chore/repository-foundation`.
+- [x] Task 3 — prova ENet autoritativa entre dois processos concluída; CI #54 verde no HEAD histórico `1d10fceb9cfe45a7a512aad0d2fa7887cac0f37a`.
 - [x] Task 4 — silhuetas procedurais placeholder das três classes, alternância e regressão automatizada concluídas; CI #54 verde.
 - [x] Task 5 — auditoria final de diff, branches, base empilhada, comentários, revisões, threads e checks concluída.
 
@@ -145,3 +145,11 @@
 - Type consistency: sem novas APIs de runtime.
 - Review focus: falhas de metadados, rastreabilidade, alternância das classes e round-trip ENet cobertos por testes; homologação visual, benchmark e multiplayer de produção continuam exigindo evidência apropriada.
 - Proportion: plano restrito às duas PRs existentes e aos controles solicitados.
+
+
+## Limite de aceite para integração
+
+- PR #1 é uma entrega documental interna e neutra em relação à edição. A seleção do cânone e a autorização de direitos permanecem gates para implementar/publicar conteúdo mecânico, não declarações concluídas.
+- PR #2 é o marco de protótipo descrito em `docs/production/PR-002.md`. Modelos finais, homologação gráfica, benchmark e multiplayer de produção seguem no roadmap.
+- As execuções #36 e #56 citadas acima são evidências históricas dos SHAs indicados. Para qualquer atualização posterior, somente o check vinculado ao HEAD corrente comprova aquele estado.
+- A revisão independente ainda é necessária. A auto-revisão deste plano não a substitui.

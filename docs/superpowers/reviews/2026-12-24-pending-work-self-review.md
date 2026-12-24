@@ -33,10 +33,11 @@
 
 | Verificação | HEAD | Execução | Resultado |
 |---|---|---:|---|
-| PR #1 — Node, validação estrutural e testes narrativos | `ca6f6494c676701df2ef04deb059daca2a83d67a` | #36 | Aprovado |
-| PR #2 — Node, Godot 4.8, silhuetas das classes, câmeras, boot e round-trip ENet | `1d10fceb9cfe45a7a512aad0d2fa7887cac0f37a` | #54 | Aprovado |
+| PR #1 — validação, Node e testes narrativos | `ca6f6494c676701df2ef04deb059daca2a83d67a` | #36 | Sucesso histórico |
+| PR #2 — Node, Godot 4.8, classes, câmeras, boot e ENet | `1d10fceb9cfe45a7a512aad0d2fa7887cac0f37a` | #54 | Sucesso histórico |
+| PR #2 — mesmo conjunto de verificações | `de113c53b63b6edf1e936abeffc7c17e95ca4e90` | #56 | Sucesso no HEAD então corrente |
 
-A execução #54 concluiu:
+A execução #54, no HEAD histórico `1d10fceb9cfe45a7a512aad0d2fa7887cac0f37a`, concluiu:
 - `npm run validate`;
 - `npm test`;
 - instalação/verificação Godot 4.8.0;
@@ -73,10 +74,11 @@ Nenhum defeito importante remanescente foi encontrado nas mudanças documentais/
 
 ## Parecer
 
-- As duas PRs continuam abertas e em Draft.
-- A PR #2 permanece baseada no HEAD `ca6f6494c676701df2ef04deb059daca2a83d67a` da PR #1; CI #54 está verde no HEAD `1d10fceb9cfe45a7a512aad0d2fa7887cac0f37a`.
+- As duas PRs continuam abertas; esta auto-revisão não é uma revisão independente.
+- A PR #2 permanece empilhada sobre a branch da PR #1. O sync mais recente incorporou o HEAD atualizado `1db5e2fbd6ab96eea0cdf240a11c17de80a718a3` por meio do commit `f577d2e098e9796c4479718026804cf2de8e862c`.
+- As execuções #36, #54 e #56 são históricas dos SHAs listados; a CI do HEAD final deve ser validada no check vinculado a esse SHA.
 - Ambas estão mergeable segundo a API do GitHub.
 - Não há comentários, revisões ou threads de revisão registrados.
 - Nenhuma aprovação, fechamento ou merge de PR foi realizado.
 
-**Não marcar como pronta para merge:** PR #1 ainda exige decisão formal de edição e direitos; PR #2 ainda exige assets/rig/animações finais, validação gráfica, benchmark, exportação/teste de servidor dedicado e cobertura multiplayer de produção, além de revisão independente e homologação funcional.
+**Limite do parecer:** o escopo de merge foi restringido à documentação interna da PR #1 e ao marco de protótipo técnico/documental da PR #2. Edição canônica, direitos para uso/publicação, assets finais, inspeção gráfica, benchmark e multiplayer de produção continuam como gates do produto/roadmap e não podem ser declarados concluídos. A revisão independente do diff atual continua pendente e é necessária antes de aprovar o merge.

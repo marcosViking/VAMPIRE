@@ -13,7 +13,7 @@
 | PR | Diretoria / escopo | Entrega principal |
 |---|---|---|
 | **PR 01** | Narrativa e Conteúdo | Bíblia do universo, três classes, cânone/edição de referência, criação detalhada com ficha Storyteller, personagens, facções e narrativa. |
-| **PR 02** | Arte e Tecnologia Visual | Direção visual, identidade visual dos clãs, modelos e aparência das classes, duas câmeras e seleção da Godot Engine 4.8. |
+| **PR 02** | Arte e Tecnologia Visual | Direção visual documentada, Godot 4.8 e protótipo inicial de duas câmeras com silhuetas temporárias das três classes. Assets finais, rig/animação, inspeção gráfica e multiplayer de produção ficam nos marcos posteriores. |
 | **PR 03** | Engenharia e Gameplay | Arquitetura do jogo, contratos de domínio, criação funcional da ficha, fundação do projeto Godot e runtime. |
 | PR 04 | Personagem jogável | Controle, locomoção, animação, colisão e interação. |
 | PR 05 | Personagens e criaturas | Modelos, rigs, animações e comportamentos visuais. |
