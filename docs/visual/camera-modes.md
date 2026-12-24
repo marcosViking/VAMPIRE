@@ -38,7 +38,7 @@ Câmera não cria ficha, personagem, inventário, inimigos, missões ou regras p
 
 O projeto executável da PR 02 contém um protótipo em `game/scenes/player.tscn` e `game/scripts/player_controller.gd`: um único CharacterBody3D, uma câmera ortogonal para o modo isométrico/aéreo e uma câmera em perspectiva para primeira pessoa. A tecla V alterna entre elas sem criar uma segunda entidade. O movimento WASD usa a orientação da câmera ativa. O pivô da câmera isométrica é top-level: acompanha a posição do personagem sem herdar seu yaw, evitando girar a visão aérea quando o corpo muda de orientação.
 
-O teste `game/tests/dual_camera_smoke_test.gd` valida a presença das duas câmeras, suas projeções, a exclusividade da câmera ativa, a permanência de uma única entidade lógica, o deslocamento do personagem e o desacoplamento entre yaw do personagem e orientação da câmera isométrica. O pipeline completo passou no HEAD `e49958a` (Actions run `51576870458`). Essa validação técnica não substitui inspeção visual nem homologação de animação, combate ou acessibilidade.
+O teste `game/tests/dual_camera_smoke_test.gd` valida a presença das duas câmeras, suas projeções, a exclusividade da câmera ativa, a permanência de uma única entidade lógica, o deslocamento do personagem e o desacoplamento entre yaw do personagem e orientação da câmera isométrica. A CI executa essa validação no SHA exato de cada atualização da PR; o resultado vigente deve ser consultado nos checks do HEAD atual. Essa validação técnica não substitui inspeção visual em ambiente gráfico nem homologação de animação, combate, acessibilidade, benchmark ou multiplayer.
 
 ## Estratégia inicial de renderização
 
