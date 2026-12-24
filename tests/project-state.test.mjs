@@ -80,3 +80,17 @@ test("PR 02 define um marco de protótipo sem marcar entregas finais como conclu
   assert.match(pr, /Revisão independente do diff no HEAD atual/i);
   assert.match(pr, /não é o multiplayer do jogo/i);
 });
+
+test("PR 02 consome a baseline V5 e a política de conteúdo original da PR 01", async () => {
+  const policy = await read("docs/narrative/source-and-edition-governance.md");
+  const decision = await read("docs/decisions/ADR-0002-narrative-baseline.md");
+  const vision = await read("docs/product/vision.md");
+
+  assert.match(policy, /V5 é a referência canônica interna para o domínio Vampiro/i);
+  assert.match(policy, /Todo conteúdo criado para VAMPIRE deve ser original/i);
+  assert.match(policy, /Humanos e Lobisomens usam conteúdo e regras originais/i);
+  assert.match(decision, /V5 é a única edição de referência interna/i);
+  assert.match(vision, /V5 é a referência canônica interna/i);
+  assert.match(vision, /conteúdo[\\s\\S]*originais/i);
+  assert.doesNotMatch(vision, /sujeita à definição formal da edição/i);
+});

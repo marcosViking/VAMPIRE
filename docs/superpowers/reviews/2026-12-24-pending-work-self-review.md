@@ -82,3 +82,11 @@ Nenhum defeito importante remanescente foi encontrado nas mudanças documentais/
 - Nenhuma aprovação, fechamento ou merge de PR foi realizado.
 
 **Limite do parecer:** o escopo de merge foi restringido à documentação interna da PR #1 e ao marco de protótipo técnico/documental da PR #2. Edição canônica, direitos para uso/publicação, assets finais, inspeção gráfica, benchmark e multiplayer de produção continuam como gates do produto/roadmap e não podem ser declarados concluídos. A revisão independente do diff atual continua pendente e é necessária antes de aprovar o merge.
+
+## Atualização posterior — decisão editorial da direção (2026-12-24)
+
+A direção definiu V5 como referência canônica interna exclusivamente para o domínio Vampiro e conteúdo original para o VAMPIRE. A decisão foi registrada na ADR-0002 e substitui o Ruling 1 acima, que era correto no momento da auto-revisão, mas foi superado pela decisão posterior. Humanos e Lobisomens usam sistemas próprios; Revised não integra o cânone operacional.
+
+A atualização da PR #1 separou o aceite documental dos gates de direitos/publicação. A CI #65 apontou erro de sintaxe em regex do teste narrativo; a expressão foi corrigida e a CI #66 passou no HEAD cf6b6457b215feab85edffaaf2f5afc221ea2d7d. O HEAD histórico não deve ser usado como prova de CI para commits posteriores.
+
+Esta auto-revisão continua não sendo independente. Não há revisão externa registrada. A escolha V5 não representa licença, autorização ou afiliação; avaliação de direitos de elementos identificadores, homologação narrativa e homologação visual permanecem pendentes.

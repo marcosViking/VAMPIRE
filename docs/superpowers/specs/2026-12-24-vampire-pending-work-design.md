@@ -61,3 +61,11 @@ Inadequado: depende de homologação externa e autorização explícita de merge
 - [ ] A documentação não apresenta CI histórica como evidência do HEAD atual.
 - [ ] Testes Node e validações Godot executam no HEAD atualizado da PR #2.
 - [ ] As pendências que dependem de hardware, assets ou decisão do titular permanecem claramente bloqueadas, sem falsa conclusão.
+
+## Atualização após decisão da direção — 2026-12-24
+
+A direção confirmou V5 como referência canônica interna somente para o domínio Vampiro e determinou que todo conteúdo do VAMPIRE seja original. A decisão está formalizada em ADR-0002 e substitui a regra anterior deste plano que dizia não inferir nem selecionar a edição. Essa escolha não concede licença, afiliação ou autorização de uso de propriedade intelectual de terceiros.
+
+Humanos e Lobisomens usam sistemas originais do VAMPIRE. Revised não integra o cânone operacional. A PR #2 mantém README, visão, roadmap, direção visual e testes coerentes com essa baseline, sem copiar elementos protegidos para conteúdo distribuído.
+
+A PR #1 recebeu o commit cf6b6457b215feab85edffaaf2f5afc221ea2d7d. A CI #65 falhou no teste narrativo por erro de sintaxe em regex; a expressão foi corrigida e a CI #66 passou nesse HEAD. Gates de direitos, homologação narrativa e revisão independente permanecem.

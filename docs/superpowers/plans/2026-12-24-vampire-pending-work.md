@@ -153,3 +153,11 @@
 - PR #2 é o marco de protótipo descrito em `docs/production/PR-002.md`. Modelos finais, homologação gráfica, benchmark e multiplayer de produção seguem no roadmap.
 - As execuções #36 e #56 citadas acima são evidências históricas dos SHAs indicados. Para qualquer atualização posterior, somente o check vinculado ao HEAD corrente comprova aquele estado.
 - A revisão independente ainda é necessária. A auto-revisão deste plano não a substitui.
+
+## Atualização de execução após decisão da direção — 2026-12-24
+
+A direção decidiu V5 como baseline canônica interna apenas para o domínio Vampiro e conteúdo original para o produto. A decisão substitui a premissa anterior deste plano de não selecionar edição. ADR-0002 e a política de governança registram o limite: decisão editorial não é licença nem autorização. Humanos e Lobisomens permanecem sistemas originais do VAMPIRE.
+
+Na PR #1, a CI #65 revelou erro de sintaxe no teste narrative-governance.test.mjs (barra não escapada em vantagens/defeitos). A expressão foi corrigida para /vantagens[/]defeitos/i; a CI #66 passou no HEAD cf6b6457b215feab85edffaaf2f5afc221ea2d7d.
+
+A sincronização da PR #2 integra o HEAD atualizado da PR #1 somente na branch da PR #2, sem merge de pull request para main. Revisão independente, homologação visual e gates externos de direitos continuam pendentes.

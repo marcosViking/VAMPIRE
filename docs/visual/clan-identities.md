@@ -1,71 +1,78 @@
-# Identidades visuais dos clãs vampíricos
+# Estudos internos de identidade visual — domínio Vampiro
 
-## Objetivo
+## Escopo e limite de uso
 
-Criar uma assinatura visual original para os clãs vampíricos que permita reconhecer tendências de estética, materiais, silhueta e apresentação sem impor uniformes ou estereótipos. O identificador de clã vem do dado de personagem validado; nunca deve ser inferido pelo nome, rosto, roupa ou imagem.
+Este documento é um estudo interno de direção visual. V5 é a baseline editorial de pesquisa do domínio Vampiro, conforme ADR-0002. Os nomes de clãs e aliases abaixo são **rótulos de referência para organização interna**, não afirmação de que VAMPIRE possui licença, afiliação oficial ou permissão de distribuição desses elementos.
 
-As direções abaixo são propostas de arte para prototipagem. Não substituem a validação da edição de referência, a pesquisa de fontes licenciadas ou a decisão narrativa.
+A direção visual efetivamente produzida para VAMPIRE deve ser original: silhuetas, paletas, materiais, vestuário, símbolos, padrões, brasões, acessórios, efeitos, personagens e composições. Não copiar artes, logos, símbolos, roupas icônicas, texto, layout ou material publicado. Nenhum rótulo, clã, marca, personagem ou elemento identificador de terceiros deve ir para o produto distribuído sem avaliação qualificada e autorização documentada quando necessária. Se os direitos não puderem ser comprovados, substituir por facções, nomes e conceitos próprios.
+
+## Objetivo de design
+
+Criar assinaturas visuais originais que permitam distinguir estilos, materiais, silhuetas e apresentação sem impor uniformes ou estereótipos. A identidade visual nunca deve ser inferida pelo nome, rosto, roupa ou imagem; deve vir de dados de personagem autorizados.
 
 ## Identidade visual compartilhada
 
-A linguagem geral usa uma base gótica contemporânea: preto obsidiana, carvão, vinho profundo, vermelho escuro, ouro envelhecido e marfim. Cada clã recebe acentos próprios, mas continua dentro do universo visual do VAMPIRE.
+A linguagem geral usa uma base gótica contemporânea: preto obsidiana, carvão, vinho profundo, vermelho escuro, ouro envelhecido e marfim. Cada grupo poderá receber acentos próprios, criados pelo VAMPIRE.
 
 A assinatura deve operar como camada modular:
-- paleta de acento;
+- paleta de acento original;
 - linguagem de materiais e texturas;
 - proporções e silhueta sugeridas;
 - acessórios e ornamentos originais;
 - gestualidade e postura;
 - linguagem de efeitos sobrenaturais, quando aplicável.
 
-O jogador mantém liberdade para rosto, corpo, cabelo, roupas e acessórios. A identidade não deve impor um uniforme, brasão ou aparência corporal obrigatória.
+O jogador mantém liberdade para rosto, corpo, cabelo, roupas e acessórios. A identidade não impõe uniforme, brasão ou aparência corporal obrigatória.
 
-## Treze clãs clássicos — direções iniciais
+## Rótulos históricos de pesquisa — uso interno condicionado
 
-| Clã / alias histórico | Conceito visual | Acentos sugeridos | Materiais, forma e detalhes |
-|---|---|---|---|
-| **Brujah** | Rebeldia, contestação, intensidade e energia urbana | ferrugem, vermelho queimado, carvão | couro gasto, metal, camadas utilitárias, grafismos abstratos e silhuetas dinâmicas |
-| **Gangrel** | Sobrevivência, instinto predatório e vínculo com o selvagem | musgo, terra, osso | fibras naturais, couro, tecidos resistentes e marcas animais abstratas; traços físicos não são obrigatórios |
-| **Malkavian** | Percepção fragmentada, presságios e verdades desconfortáveis | violeta, marfim, prata oxidada | assimetria, reflexos deslocados, vidro e detalhes temporais; evitar caricaturas de doença mental |
-| **Nosferatu** | Ocultação, deformidade individual e conhecimento subterrâneo | verde mineral, cinza, preto | tecidos sobrepostos, capuzes, superfícies gastas, metal frio e soluções individuais de ocultação |
-| **Toreador** | Beleza, arte, fascínio, decadência e obsessão estética | vinho rosado, pérola, ouro | veludo, seda, joalheria, flores, superfícies polidas e composição refinada |
-| **Tremere** | Disciplina hermética, ritual e conhecimento arcano | vermelho escuro, cobre, púrpura | geometria abstrata, livros, anéis, metais e diagramas originais; não copiar símbolos publicados |
-| **Ventrue** | Autoridade, linhagem, controle e aristocracia | azul noturno, marfim, ouro | alfaiataria, tecidos estruturados, acessórios de status e brasões autorais |
-| **Assamite / Banu Haqim** | Julgamento, disciplina, juramento e precisão | bronze, areia, preto | vestes funcionais, linhas geométricas e adornos cerimoniais; evitar exotização cultural |
-| **Followers of Set / Ministério** | Tentação, segredo, culto e transformação | esmeralda, obsidiana, âmbar | tecidos fluidos, motivos serpentinos abstratos e peças rituais originais |
-| **Ravnos** | Errância, ilusão, engano e liberdade | índigo, âmbar, cobre | camadas de viagem, padrões variáveis, objetos de jornada e acessórios adaptáveis |
-| **Giovanni / Hecata** | Dinastia, herança, necromancia, morte e luto | violeta fúnebre, osso, bronze | alfaiataria funerária, véus, joias antigas e materiais de memória familiar |
-| **Lasombra** | Domínio, sombra, ambição e ausência | preto, azul frio, prata | silhuetas austeras, reflexos reduzidos, superfícies foscas e efeitos de sombra |
-| **Tzimisce** | Transformação, posse e horror corporal | vinho, marfim ósseo, púrpura | ornamentos orgânicos, formas escultóricas e anatomia surreal; diversidade corporal sem grotesco obrigatório |
+A tabela preserva termos consultados como chaves de pesquisa para a baseline V5. Não é catálogo aprovado para UI, narrativa distribuída ou marketing. Todos os conceitos visuais finais precisam ser reimaginados e nomeados originalmente; o uso dos nomes depende de avaliação de direitos.
 
-A nomenclatura varia conforme a edição: Assamite/Banu Haqim, Followers of Set/Ministry/Ministério e Giovanni/Hecata devem ter aliases e período registrados na Bíblia de Conteúdo. Não misturar nomes históricos e contemporâneos sem indicar a edição selecionada.
+| Rótulo interno de referência | Direção visual original a explorar |
+|---|---|
+| Brujah | Rebeldia urbana, materiais utilitários, metal oxidado, energia e movimento. |
+| Gangrel | Sobrevivência, materiais naturais, camadas resistentes e silhueta adaptável. |
+| Malkavian | Assimetria, reflexos deslocados, geometria fragmentada e detalhes de presságio; evitar caricaturas de doença mental. |
+| Nosferatu | Ocultação, tecidos sobrepostos, superfícies gastas e soluções individuais de silhueta. |
+| Toreador | Expressão artística, composição refinada, materiais táteis e decadência elegante. |
+| Tremere | Estudo arcano, geometria abstrata, metal e diagramas criados pelo projeto. |
+| Ventrue | Autoridade, alfaiataria estruturada, materiais sóbrios e acessórios de status originais. |
+| Assamite / Banu Haqim | Julgamento, disciplina, linhas geométricas e adornos cerimoniais não estereotipados. |
+| Followers of Set / Ministério | Segredo, transformação, tecidos fluidos e motivos abstratos originais. |
+| Ravnos | Errância, ilusão, objetos de jornada e padrões variáveis. |
+| Giovanni / Hecata | Herança, memória, luto, materiais familiares e linguagem funerária original. |
+| Lasombra | Sombra, austeridade, superfícies foscas e reflexos reduzidos. |
+| Tzimisce | Transformação, horror corporal abstrato e formas escultóricas sem grotesco obrigatório. |
 
-## Identidades complementares
+Aliases históricos e contemporâneos não devem ser misturados em material de produto. Qualquer escolha de nome precisa de revisão de direitos e validação editorial.
 
-Estas identidades devem ser tratadas separadamente da coleção dos treze clãs clássicos e somente aparecer quando a edição de referência permitir:
+## Outras referências de pesquisa
 
-- **Salubri:** serenidade, cura, perseguição e simbolismo do terceiro olho; marfim, azul pálido e prata. Não presumir que todo personagem tenha a mesma aparência.
-- **Caitiff:** identidade livre; não impor paleta, brasão, uniforme ou ornamento de clã.
-- **Thin-blood / Sangue-fraco:** linguagem contemporânea e híbrida, sem transformar a condição em caricatura visual.
+Termos adicionais que possam aparecer nas fontes V5 permanecem como dados de pesquisa, não como catálogo final. Não criar equivalência automática entre linhagens, condições ou grupos de edições diferentes. A direção visual final deve priorizar facções e vocabulário originais caso o uso de elementos identificadores não seja autorizado.
 
 ## Regras de representação
 
-- Clã é uma camada de identidade, não uma skin obrigatória.
-- Nenhum clã recebe corpo, rosto, gênero, etnia ou deformidade fixa.
+- Identidade visual é camada opcional, não uniforme obrigatório.
+- Nenhum grupo recebe corpo, rosto, gênero, etnia ou deformidade fixa.
 - Não inferir caráter, moralidade, inteligência, violência ou condição clínica pela aparência.
 - A assinatura visual deve ser legível por materiais, silhueta e ornamentos, não apenas por cor.
-- Os efeitos sobrenaturais não substituem roupa, animação, personalidade ou história individual.
-- O mesmo identificador visual deve funcionar em retrato, corpo inteiro, ficha, isométrico e câmera em primeira pessoa.
+- Efeitos sobrenaturais não substituem roupa, animação, personalidade ou história individual.
+- O mesmo identificador visual precisa funcionar em retrato, corpo inteiro, ficha, isométrico e primeira pessoa.
 
 ## Integração técnica prevista
 
-1. O modelo de personagem guarda identificador canônico de clã e edição/fonte.
-2. O cliente resolve tokens de apresentação por identificador validado.
-3. A personalização individual é composta antes da camada de clã.
-4. A camada de clã não altera atributos, poderes ou regras.
-5. Trocas de perspectiva não mudam o tema, o personagem nem os dados persistidos.
-6. Aliases históricos mapeiam para a identidade visual atual aprovada, preservando proveniência.
+1. O modelo de personagem guarda somente identificadores de grupo que tenham aprovação editorial e de direitos para uso no produto.
+2. O cliente resolve tokens visuais próprios por identificador validado.
+3. A personalização individual é composta antes da camada opcional de grupo.
+4. A camada visual não altera atributos, poderes ou regras.
+5. Trocas de perspectiva não mudam tema, personagem ou dados persistidos.
+6. Aliases históricos permanecem restritos a metadados internos quando não houver autorização para distribuição.
 
-## Referência e direitos
+## Propriedade intelectual e validação
 
-Esta organização visual aproveita como referência metodológica a PR #633 do MestreRPG, aberta e não integrada na consulta de 23/12/2026. A ideia de assinatura por cor, textura, silhueta e materiais foi reescrita para o VAMPIRE. Não copiar seus arquivos, CSS, imagens, brasões ou composição. Todos os assets finais devem ser originais ou licenciados.
+Esta organização visual é pesquisa de design. A inspiração metodológica para separar cor, textura, silhueta e materiais não autoriza copiar arquivos, CSS, imagens, brasões ou composição de terceiros. Todos os assets finais devem ser criados originalmente pelo VAMPIRE ou ter licença documentada.
+
+- [ ] Validar originalidade de cada conceito visual.
+- [ ] Avaliar direitos dos nomes e demais elementos identificadores antes da distribuição.
+- [ ] Homologar leitura visual sem depender apenas da cor.
+- [ ] Garantir personalização individual sem uniforme obrigatório.
