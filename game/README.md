@@ -24,4 +24,8 @@ A engine foi selecionada, mas isso não significa que o cliente jogável esteja 
 5. Benchmark Mobile versus Compatibility.
 6. Prova de conceito multiplayer com servidor dedicado headless.
 
+## CI
+
+O workflow de CI executa validação estrutural e testes Node.js em qualquer destino de Pull Request, inclusive PRs empilhadas. A validação de importação/exportação Godot será adicionada quando o projeto executável estiver versionado.
+
 Consulte `docs/decisions/ADR-0001-engine-selection.md` e `docs/visual/camera-modes.md`.
