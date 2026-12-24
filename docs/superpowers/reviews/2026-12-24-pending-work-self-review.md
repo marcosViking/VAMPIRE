@@ -25,6 +25,7 @@
 - Esclarecida a diferença entre teste técnico headless e homologação visual em ambiente gráfico.
 - Adicionados testes para impedir regressões de engine, referências de CI obsoletas e confusão entre protótipo, homologação, benchmark e multiplayer.
 - Implementada prova ENet entre servidor e cliente em processos Godot headless distintos: rejeição de input inválido, cálculo de estado no servidor e replicação por RPC de autoridade.
+- Adicionadas silhuetas procedurais de placeholder para Humano, Vampiro e Lobisomem, com troca no mesmo personagem lógico e testes headless.
 - Sincronizada a branch da PR #2 com o HEAD atualizado da PR #1 por commit de integração na própria branch da PR #2, mantendo os arquivos de ambas as frentes e a dependência PR #1 → PR #2.
 
 ## Verificação automatizada
@@ -32,9 +33,9 @@
 | Verificação | HEAD | Execução | Resultado |
 |---|---|---:|---|
 | PR #1 — Node, validação estrutural e testes narrativos | `ca6f6494c676701df2ef04deb059daca2a83d67a` | #33 | Aprovado |
-| PR #2 — Node, Godot 4.8, câmeras, boot e round-trip ENet | `50e94e9cada0f5d96aa562f4f73beb49ad330465` | #41 | Aprovado |
+| PR #2 — Node, Godot 4.8, silhuetas das classes, câmeras, boot e round-trip ENet | `0a8960320de5702649c6e514784fe358da22b975` | #52 | Aprovado |
 
-A execução #41 concluiu:
+A execução #52 concluiu:
 - `npm run validate`;
 - `npm test`;
 - instalação/verificação Godot 4.8.0;
@@ -43,7 +44,8 @@ A execução #41 concluiu:
 - boot headless da cena principal;
 - servidor e cliente ENet em processos separados;
 - rejeição de vetor inválido no servidor;
-- aplicação de movimento no servidor e replicação para o cliente por RPC de autoridade.
+- aplicação de movimento no servidor e replicação para o cliente por RPC de autoridade;
+- troca procedural Humano/Vampiro/Lobisomem, remoção da malha anterior e restauração de Humano.
 
 A suíte foi executada no GitHub Actions, no ambiente definido pelo workflow. Não foi feita homologação gráfica local nesta sessão.
 
@@ -56,7 +58,7 @@ Nenhum defeito crítico foi encontrado no diff alterado.
 Nenhum defeito importante remanescente foi encontrado nas mudanças documentais/testes executadas. Permanecem gates de produto e validação fora do alcance de uma CI headless, listados abaixo.
 
 ### Minor — deferred
-- O protótipo ainda usa uma cápsula genérica, sem rig, animações, materiais, assets ou modelos de classe finais.
+- O protótipo usa primitivas geométricas low-poly para cada classe; ainda não possui modelos, rigs, animações, materiais de produção, roupa modular ou assets finais.
 - Não existe braço/arma de primeira pessoa nem conjunto final de VFX.
 - O protótipo de câmera usa cenário graybox; não representa uma fatia vertical de produção.
 - O renderer Compatibility ainda não foi comparado com Mobile em hardware-alvo.
@@ -71,9 +73,9 @@ Nenhum defeito importante remanescente foi encontrado nas mudanças documentais/
 ## Parecer
 
 - As duas PRs continuam abertas e em Draft.
-- A PR #2 permanece baseada no HEAD `ca6f6494c676701df2ef04deb059daca2a83d67a` da PR #1; CI #41 está verde no HEAD `50e94e9cada0f5d96aa562f4f73beb49ad330465`.
+- A PR #2 permanece baseada no HEAD `ca6f6494c676701df2ef04deb059daca2a83d67a` da PR #1; CI #52 está verde no HEAD `0a8960320de5702649c6e514784fe358da22b975`.
 - Ambas estão mergeable segundo a API do GitHub.
 - Não há comentários, revisões ou threads de revisão registrados.
 - Nenhuma aprovação, fechamento ou merge de PR foi realizado.
 
-**Não marcar como pronta para merge:** PR #1 ainda exige decisão formal de edição e direitos; PR #2 ainda exige assets/rig/animações, validação gráfica, benchmark, exportação/teste de servidor dedicado e cobertura multiplayer de produção, além de revisão independente e homologação funcional.
+**Não marcar como pronta para merge:** PR #1 ainda exige decisão formal de edição e direitos; PR #2 ainda exige assets/rig/animações finais, validação gráfica, benchmark, exportação/teste de servidor dedicado e cobertura multiplayer de produção, além de revisão independente e homologação funcional.
