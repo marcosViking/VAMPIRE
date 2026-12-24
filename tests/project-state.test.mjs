@@ -40,3 +40,17 @@ test("documentação distingue protótipo técnico de homologação visual, benc
     assert.match(combined, requirement);
   }
 });
+
+test("protótipo multiplayer autoritativo possui harness e execução na CI", async () => {
+  const harness = await read("game/tests/network_harness.gd");
+  const runner = await read("game/tests/network_smoke_test.gd");
+  const workflow = await read(".github/workflows/ci.yml");
+
+  assert.match(harness, /create_server/);
+  assert.match(harness, /create_client/);
+  assert.match(harness, /@rpc\("any_peer"/);
+  assert.match(harness, /multiplayer\.get_remote_sender_id\(\)/);
+  assert.match(harness, /@rpc\("authority"/);
+  assert.match(runner, /OS\.get_cmdline_user_args\(\)/);
+  assert.match(workflow, /run_network_smoke\.sh/);
+});
