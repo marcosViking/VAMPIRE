@@ -54,3 +54,20 @@ test("protótipo multiplayer autoritativo possui harness e execução na CI", as
   assert.match(runner, /OS\.get_cmdline_user_args\(\)/);
   assert.match(workflow, /run_network_smoke\.sh/);
 });
+
+test("o protótipo possui silhuetas distintas e alternáveis para as três classes", async () => {
+  const visual = await read("game/scripts/character_visual.gd");
+  const controller = await read("game/scripts/player_controller.gd");
+  const scene = await read("game/scenes/player.tscn");
+  const smoke = await read("game/tests/dual_camera_smoke_test.gd");
+
+  assert.match(visual, /_build_human/);
+  assert.match(visual, /_build_vampire/);
+  assert.match(visual, /_build_werewolf/);
+  assert.match(controller, /KEY_1/);
+  assert.match(controller, /KEY_2/);
+  assert.match(controller, /KEY_3/);
+  assert.match(scene, /res:\/\/scripts\/character_visual\.gd/);
+  assert.match(smoke, /VampireCoatLeft/);
+  assert.match(smoke, /WerewolfMuzzle/);
+});
