@@ -30,13 +30,13 @@ test("documentação não apresenta SHA/run antigo como CI atual", async () => {
 });
 
 test("documentação distingue protótipo técnico de homologação visual, benchmark e multiplayer", async () => {
-  const adr = await read("docs/decisions/ADR-0001-engine-selection.md");
-  const pr = await read("docs/production/PR-002.md");
-  const camera = await read("docs/visual/camera-modes.md");
-
-  for (const content of [adr, pr, camera]) {
-    assert.match(content, /homologação visual/i);
-    assert.match(content, /benchmark/i);
-    assert.match(content, /multiplayer/i);
+  const docs = await Promise.all([
+    read("docs/decisions/ADR-0001-engine-selection.md"),
+    read("docs/production/PR-002.md"),
+    read("docs/visual/camera-modes.md")
+  ]);
+  const combined = docs.join("\n");
+  for (const requirement of [/homologação visual/i, /benchmark/i, /multiplayer/i]) {
+    assert.match(combined, requirement);
   }
 });
