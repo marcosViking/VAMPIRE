@@ -1,0 +1,72 @@
+extends SceneTree
+
+const PLAYER_SCENE: PackedScene = preload("res://scenes/player.tscn")
+
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _run() -> void:
+	var player := PLAYER_SCENE.instantiate() as CharacterBody3D
+	if not _expect(player != null, "A cena do personagem precisa instanciar um CharacterBody3D."):
+		return
+
+	root.add_child(player)
+	await process_frame
+
+	var isometric_camera := player.get_node_or_null("IsometricPivot/IsometricCamera") as Camera3D
+	var first_person_camera := player.get_node_or_null("FirstPersonPivot/FirstPersonCamera") as Camera3D
+	if not _expect(isometric_camera != null, "Câmera isométrica ausente."):
+		return
+	if not _expect(first_person_camera != null, "Câmera em primeira pessoa ausente."):
+		return
+	if not _expect(isometric_camera.projection == Camera3D.PROJECTION_ORTHOGONAL, "A câmera isométrica deve usar projeção ortogonal."):
+		return
+	if not _expect(first_person_camera.projection == Camera3D.PROJECTION_PERSPECTIVE, "A câmera em primeira pessoa deve usar perspectiva."):
+		return
+	if not _expect(isometric_camera.current and not first_person_camera.current, "A câmera inicial deve ser a isométrica."):
+		return
+	if not _expect(get_nodes_in_group("player").size() == 1, "O protótipo deve possuir exatamente um personagem lógico."):
+		return
+
+	player.call("set_camera_mode", &"first_person")
+	await process_frame
+	if not _expect(player.get("camera_mode") == &"first_person", "A troca para primeira pessoa não atualizou o modo."):
+		return
+	if not _expect(first_person_camera.current and not isometric_camera.current, "A troca de câmera deve ativar apenas a câmera em primeira pessoa."):
+		return
+	if not _expect(not player.get_node("VisualRoot").visible, "O corpo de apresentação não deve ocupar a câmera em primeira pessoa."):
+		return
+
+	player.call("set_camera_mode", &"isometric")
+	await process_frame
+	if not _expect(player.get("camera_mode") == &"isometric", "O retorno à câmera isométrica falhou."):
+		return
+	if not _expect(isometric_camera.current and first_person_camera.current == false, "A câmera isométrica deve voltar a ser a única ativa."):
+		return
+	if not _expect(player.get_node("VisualRoot").visible, "O corpo deve voltar a aparecer no modo isométrico."):
+		return
+
+	var start_position := player.global_position
+	Input.action_press("move_forward")
+	for _frame in range(18):
+		await physics_frame
+	Input.action_release("move_forward")
+	var horizontal_delta := Vector2(
+		player.global_position.x - start_position.x,
+		player.global_position.z - start_position.z
+	).length()
+	if not _expect(horizontal_delta > 0.1, "O input de movimento deve deslocar o mesmo personagem."):
+		return
+
+	print("PASS: duas câmeras, uma entidade lógica, alternância e movimento.")
+	quit(0)
+
+
+func _expect(condition: bool, message: String) -> bool:
+	if condition:
+		return true
+	push_error(message)
+	quit(1)
+	return false

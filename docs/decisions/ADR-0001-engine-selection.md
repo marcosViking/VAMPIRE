@@ -55,6 +55,18 @@ A seleção está aprovada. Isso não significa que os sistemas do jogo, as duas
 - **Decisão final por plataforma:** será definida com benchmark real, usando a mesma cena, resolução, efeitos, número de entidades e perfil de câmera.
 - **Não assumir que um renderer é automaticamente mais rápido em todos os dispositivos:** a documentação oficial ressalta que a escolha depende do hardware, plataformas e recursos gráficos necessários.
 
+## Protótipo técnico inicial incluído na PR 02
+
+O diretório `game/` contém agora um projeto Godot 4.8 executável para validar a primeira parte da arquitetura de câmeras:
+
+- Uma única entidade física `CharacterBody3D` mantém movimento e colisão.
+- A câmera isométrica usa projeção ortogonal; a câmera em primeira pessoa usa perspectiva.
+- A troca ativa uma câmera por vez e altera somente a apresentação; não instancia outro personagem.
+- O teste headless verifica projeções, alternância, visibilidade do corpo e deslocamento do mesmo personagem.
+- A CI instala Godot 4.8.0 e executa importação, teste técnico e inicialização da cena.
+
+**Limites:** não há ainda rig esquelético, animações, personagens/classe diferenciados, poderes, combate, benchmark Mobile/Compatibility ou rede. O protótipo é uma prova técnica de câmera e locomoção, não a fatia vertical de gameplay.
+
 ## Plano de validação na Godot 4.8
 
 1. Criar projeto Godot 4.8 versionado, com versão pinada, estrutura de pastas, configurações e pipeline de importação/exportação reproduzíveis.
@@ -98,9 +110,9 @@ Godot Engine é software livre e open source sob licença MIT, permitindo uso co
 - [x] Versão 4.8 confirmada como estável em fonte oficial.
 - [x] Licença MIT e requisitos gerais documentados.
 - [x] Princípios arquiteturais de estado único e duas câmeras registrados.
-- [ ] Projeto Godot 4.8 versionado e importação/build reproduzíveis.
+- [x] Projeto Godot 4.8 versionado e importação headless integrada à CI.
 - [ ] Benchmark Mobile versus Compatibility no mesmo cenário.
-- [ ] Protótipo das duas câmeras no mesmo personagem.
+- [x] Protótipo inicial das duas câmeras no mesmo CharacterBody3D, com smoke test headless.
 - [ ] Teste de personagem modular, roupas, rig e animações.
 - [ ] Demonstração das três classes e respectivos estilos de combate.
 - [ ] Benchmark de cenário, câmera, locomoção, iluminação e desempenho.

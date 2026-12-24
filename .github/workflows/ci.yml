@@ -16,9 +16,9 @@ concurrency:
 
 jobs:
   validate:
-    name: Repository validation
+    name: Repository and Godot validation
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout exact revision
         uses: actions/checkout@v7
@@ -31,3 +31,17 @@ jobs:
         run: npm run validate
       - name: Run foundation tests
         run: npm test
+      - name: Setup Godot 4.8
+        uses: chickensoft-games/setup-godot@ac93246ea68518a384c1c280a496e5989341f2f6
+        with:
+          version: 4.8.0
+          use-dotnet: false
+          include-templates: false
+      - name: Verify Godot version and import project
+        run: |
+          godot --version
+          godot --headless --editor --path game --quit
+      - name: Run dual-camera and movement smoke test
+        run: godot --headless --path game --script res://tests/dual_camera_smoke_test.gd
+      - name: Boot main scene in headless mode
+        run: godot --headless --path game --quit-after 8

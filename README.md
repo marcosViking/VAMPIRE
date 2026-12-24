@@ -2,7 +2,7 @@
 
 Repositório de produção do **VAMPIRE — DARK WORLD**, um RPG de ação e horror sobrenatural 3D baseado em **Vampiro: A Máscara / Mundo das Trevas**, sujeito à definição formal da edição de referência e à confirmação de licenciamento.
 
-> **Estado:** documentação de produto, narrativa e direção visual em evolução. **Engine oficial: Godot Engine 4.8**, conforme ADR-0001. Não existe build jogável declarada nesta etapa.
+> **Estado:** documentação de produto, narrativa e direção visual em evolução. **Engine oficial: Godot Engine 4.8**, conforme ADR-0001. O repositório inclui um protótipo técnico mínimo de movimento e duas câmeras; ele ainda não representa uma fatia vertical completa nem um build de produção.
 
 ## Identidade do jogo
 
@@ -59,6 +59,17 @@ Requisitos atuais para validar a fundação: Node.js 22 ou superior.
     npm test
     npm run validate
 
-A CI executa esses comandos em Pull Requests e em pushes para `main`.
+A CI executa esses comandos em Pull Requests e em pushes para `main`, instala Godot 4.8 e valida importação, alternância das câmeras, movimento e inicialização headless.
+
+Para abrir o protótipo:
+```bash
+godot --editor --path game
+godot --path game
+```
+
+Para executar o teste técnico:
+```bash
+godot --headless --path game --script res://tests/dual_camera_smoke_test.gd
+```
 
 Consulte docs/production/roadmap.md, docs/production/PR-001.md e CONTRIBUTING.md para o fluxo de produção.

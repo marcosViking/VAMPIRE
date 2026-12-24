@@ -1,0 +1,50 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_controller"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.42
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.27, 0.31, 0.39, 1)
+metallic = 0.08
+roughness = 0.82
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+script = ExtResource("1_controller")
+floor_snap_length = 0.25
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="VisualRoot"]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_body")
+material_override = SubResource("StandardMaterial3D_body")
+
+[node name="IsometricPivot" type="Node3D" parent="."]
+position = Vector3(0, 1.45, 0)
+rotation_degrees = Vector3(0, 45, 0)
+
+[node name="IsometricCamera" type="Camera3D" parent="IsometricPivot"]
+position = Vector3(0, 9, 11)
+rotation_degrees = Vector3(-36, 0, 0)
+projection = 1
+size = 17.0
+current = true
+
+[node name="FirstPersonPivot" type="Node3D" parent="."]
+position = Vector3(0, 1.58, 0)
+
+[node name="FirstPersonCamera" type="Camera3D" parent="FirstPersonPivot"]
+fov = 78.0
+near = 0.05
+current = false

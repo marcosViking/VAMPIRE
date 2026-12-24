@@ -34,6 +34,12 @@ Câmera não cria ficha, personagem, inventário, inimigos, missões ou regras p
 - Resources tipados serão usados para catálogos e configurações versionáveis; cenas e nós serão organizados em componentes reutilizáveis.
 - A interface recebe os mesmos dados do personagem, alterando somente o layout contextual por câmera.
 
+## Estado do protótipo técnico
+
+O projeto executável da PR 02 contém um primeiro protótipo em `game/scenes/player.tscn` e `game/scripts/player_controller.gd`: um único CharacterBody3D, uma câmera ortogonal para o modo isométrico/aéreo e uma câmera em perspectiva para primeira pessoa. A tecla V alterna entre elas sem criar uma segunda entidade. O movimento WASD usa a orientação da câmera ativa.
+
+O teste `game/tests/dual_camera_smoke_test.gd` valida a presença das duas câmeras, suas projeções, a exclusividade da câmera ativa, a permanência de uma única entidade lógica e o deslocamento do personagem. Essa validação técnica não substitui inspeção visual nem homologação de animação, combate ou acessibilidade.
+
 ## Estratégia inicial de renderização
 
 - Começar o protótipo com renderer Mobile.
@@ -96,12 +102,12 @@ Os nomes, valores e indicadores vêm do mesmo estado autoritativo. Efeitos visua
 ## Prova técnica exigida
 
 - [ ] Cena representativa com personagem humano, vampiro e Lobisomem.
-- [ ] Mesmo ambiente e mesma entidade nas duas perspectivas.
+- [x] Mesmo ambiente de protótipo e mesma entidade lógica nas duas perspectivas (protótipo técnico inicial).
 - [ ] Movimento, colisão e interação em ambas.
 - [ ] Ataque humano com arma.
 - [ ] Poder sobrenatural vampírico.
 - [ ] Poder mágico/sobrenatural de Lobisomem e uma transformação.
-- [ ] Troca de câmera sem duplicar ou resetar estado.
+- [x] Troca de câmera sem duplicar a entidade lógica, verificada por smoke test.
 - [ ] Animações e VFX legíveis nas duas perspectivas.
 - [ ] Benchmark Mobile versus Compatibility e leitura visual.
 - [ ] Benchmark de memória, frame time e desempenho em hardware-alvo.

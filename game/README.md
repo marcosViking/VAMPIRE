@@ -1,31 +1,41 @@
 # Cliente 3D — Godot Engine 4.8
 
-Esta pasta é destinada ao cliente 3D oficial do **VAMPIRE — DARK WORLD**, desenvolvido com **Godot Engine 4.8**, conforme a ADR-0001.
+Esta pasta contém o primeiro projeto executável do cliente 3D oficial do **VAMPIRE — DARK WORLD**, desenvolvido com **Godot Engine 4.8**, conforme a ADR-0001.
 
-## Estado atual
+## Protótipo incluído
 
-A engine foi selecionada, mas isso não significa que o cliente jogável esteja implementado. O projeto Godot versionado, as cenas, os protótipos de câmera, a personalização modular, os benchmarks e a exportação headless permanecem critérios de entrega e homologação.
+- Projeto Godot versionado em `project.godot`, com versão registrada em `.godot-version`.
+- Cena pequena de teste com chão, obstáculos e iluminação noturna.
+- Um único `CharacterBody3D` para o personagem.
+- Câmera isométrica/aérea com projeção ortogonal.
+- Câmera em primeira pessoa com projeção em perspectiva.
+- Alternância pela tecla `V`, sem substituir nem duplicar o personagem.
+- Movimento WASD e salto, usando a mesma entidade física nas duas perspectivas.
+- Teste headless que verifica as duas câmeras, a entidade única, a alternância e o deslocamento.
 
-## Diretrizes obrigatórias
+## Executar localmente
 
-- Fixar e validar a versão Godot 4.8 no ambiente de desenvolvimento e CI.
-- Manter um único personagem lógico e um único estado de gameplay para as duas perspectivas.
-- Implementar câmera isométrica/aérea e câmera em primeira pessoa como rigs de apresentação do mesmo personagem.
-- Separar domínio, apresentação, recursos tipados e integração de rede.
-- Não duplicar ficha, inventário, progressão, recursos ou autoridade de combate ao trocar a câmera.
-- Não declarar funcionalidades como concluídas sem teste reproduzível e evidência anexada à PR.
+Requer Godot **4.8.0 stable**.
 
-## Próximas entregas
+```bash
+godot --editor --path game
+godot --path game
+```
 
-1. Projeto Godot 4.8 mínimo, versionado e importável em modo headless.
-2. Protótipo de personagem com duas câmeras alternáveis.
-3. Cena de teste comum às duas perspectivas.
-4. Perfis demonstrativos de Humano, Vampiro e Lobisomem.
-5. Benchmark Mobile versus Compatibility.
-6. Prova de conceito multiplayer com servidor dedicado headless.
+Controles: WASD para mover, Espaço para pular, V para alternar perspectiva, mouse para olhar na primeira pessoa e Esc para liberar o cursor. Clique com o botão esquerdo para capturar novamente o mouse no modo em primeira pessoa.
 
-## CI
+## Validar sem interface gráfica
 
-O workflow de CI executa validação estrutural e testes Node.js em qualquer destino de Pull Request, inclusive PRs empilhadas. A validação de importação/exportação Godot será adicionada quando o projeto executável estiver versionado.
+```bash
+godot --headless --editor --path game --quit
+godot --headless --path game --script res://tests/dual_camera_smoke_test.gd
+godot --headless --path game --quit-after 8
+```
 
-Consulte `docs/decisions/ADR-0001-engine-selection.md` e `docs/visual/camera-modes.md`.
+A CI instala Godot 4.8 e executa os três comandos acima, além dos testes Node.js de fundação.
+
+## Limites explícitos
+
+Este protótipo comprova somente a estrutura inicial do projeto, as duas câmeras sobre o mesmo personagem lógico e a movimentação básica. Ainda não implementa Skeleton3D, animação, modelos finais, personalização, ficha funcional, poderes, combate, IA, persistência, benchmark de renderizadores nem multiplayer dedicado.
+
+O protótipo não deve ser apresentado como homologação de gameplay nem como prova de desempenho em hardware-alvo.

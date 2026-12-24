@@ -44,6 +44,15 @@
 - [ ] Definir plataformas, requisitos mínimos e orçamento de desempenho.
 - [ ] Validar as duas perspectivas em protótipo Godot no mesmo personagem.
 
+## Protótipo técnico Godot 4.8 — PR 02
+
+- [x] Versionar projeto Godot 4.8 e fixar a versão de validação.
+- [x] Implementar uma entidade CharacterBody3D com câmera isométrica ortogonal e câmera em primeira pessoa.
+- [x] Implementar alternância de perspectiva e movimento básico sem duplicar o personagem.
+- [x] Adicionar smoke test headless e inicialização da cena ao CI.
+- [ ] Fazer inspeção visual em ambiente gráfico e homologar enquadramento/controles.
+- [ ] Benchmark Mobile versus Compatibility em hardware-alvo.
+
 ## Fase 2 — Arquitetura e fatia vertical
 - [ ] Estrutura versionada do projeto Godot 4.8 e importação/build reproduzíveis em CI.
 - [ ] Contratos de domínio independentes de engine para personagem, atributos, habilidades, poderes e recursos.
