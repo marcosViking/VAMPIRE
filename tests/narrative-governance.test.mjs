@@ -52,3 +52,12 @@ test("a especificação mantém Humanos, Vampiros e Lobisomens em catálogos sep
   assert.match(universe, /## Lobisomem/i);
   assert.match(sheet, /catálogos de Humanos, Vampiros e Lobisomens precisam de namespace e validação próprios/i);
 });
+
+test("PR 01 separa o aceite da base documental dos gates de cânone e publicação", async () => {
+  const scope = await readFile("docs/production/PR-001.md", "utf8");
+  assert.match(scope, /Critérios de aceite desta entrega documental/i);
+  assert.match(scope, /Gates de conteúdo e publicação — fora do merge desta base/i);
+  assert.match(scope, /não concede permissão de uso de propriedade intelectual/i);
+  assert.match(scope, /CI verde associada ao HEAD exato/i);
+  assert.match(scope, /Revisão independente/i);
+});
