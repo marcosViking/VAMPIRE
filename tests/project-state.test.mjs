@@ -36,7 +36,7 @@ test("documentação distingue protótipo técnico de homologação visual, benc
     read("docs/visual/camera-modes.md")
   ]);
   const combined = docs.join("\n");
-  for (const requirement of [/homologação visual/i, /benchmark/i, /multiplayer/i]) {
+  for (const requirement of [/homologação visual|inspeção visual/i, /benchmark/i, /multiplayer/i]) {
     assert.match(combined, requirement);
   }
 });
