@@ -13,6 +13,7 @@ const requiredFiles = [
   "docs/decisions/ADR-0001-engine-selection.md",
   "docs/production/roadmap.md",
   "docs/quality/definition-of-done.md",
+  "docs/narrative/source-and-edition-governance.md",
   "tests/repository-foundation.test.mjs"
 ];
 

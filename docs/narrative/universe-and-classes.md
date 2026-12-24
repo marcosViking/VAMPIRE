@@ -69,17 +69,15 @@ A alternância entre perspectivas deverá preservar o estado do personagem e do 
 - Não transportar automaticamente a matemática de turnos, testes D10, imunidades ou economia de ações do MestreRPG para o combate em tempo real.
 - Regras especiais como Sangue, Fúria, Gnose, Humanidade, Coragem, Vontade, geração, torpor, regeneração e resistências só entram após validar edição, fonte e adequação ao gameplay.
 
-## Edição e cânone — decisão pendente
+## Edição e cânone — bloqueio explícito
 
-Antes de fechar a Bíblia Narrativa, registrar:
+A edição principal de Vampiro: A Máscara ainda não foi selecionada. A política obrigatória de seleção, registro das fontes, compatibilidade entre edições e direitos de uso está em [Governança de edição, fontes e licenciamento](source-and-edition-governance.md).
 
-- Edição principal que servirá de base.
-- Edições complementares permitidas.
-- Nomenclatura atual e histórica de clãs, linhagens e conceitos.
-- Regras que serão adaptadas, simplificadas ou excluídas no jogo de ação.
-- Regras autorais do VAMPIRE que não pertencem ao cânone oficial.
-
-Até essa decisão, campos e catálogos dependentes da edição devem permanecer configuráveis e identificados como pendentes.
+Até essa decisão:
+- Não fixar valores, pontos, custos, fórmulas ou listas de poderes.
+- Não misturar termos e regras de V5, Revised ou outras edições sem ADR aprovada.
+- Não declarar licença, autorização ou compatibilidade oficial sem evidência documental.
+- Manter a ficha configurável e os catálogos pendentes claramente identificados.
 
 ## Rastreabilidade das referências MestreRPG
 

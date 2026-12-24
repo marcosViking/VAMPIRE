@@ -13,6 +13,7 @@ Definir o universo, a continuidade narrativa, as três classes jogáveis, seus c
 
 - [Universo e classes](universe-and-classes.md): premissa, classes, diferenças de identidade e regras de adaptação.
 - [Criação de personagem — ficha Storyteller](character-creation-storyteller.md): fluxo detalhado, grupos de campos, ficha, validações e requisitos de experiência.
+- [Governança de edição, fontes e licenciamento](source-and-edition-governance.md): registro de proveniência, estados de autorização e bloqueios de aceite.
 
 ## Princípios editoriais
 
@@ -22,6 +23,7 @@ Definir o universo, a continuidade narrativa, as três classes jogáveis, seus c
 4. Não preencher lacunas de fonte inventando regras e atribuindo-as ao cânone.
 5. O MestreRPG é referência de pesquisa e engenharia; VAMPIRE mantém narrativa, código, dados e runtime próprios.
 6. Textos, ilustrações, símbolos, logotipos, fichas oficiais e outros materiais protegidos só podem ser incorporados com licença ou autorização comprovada.
+7. A edição canônica permanece não selecionada até decisão explícita da direção; V5 e Revised não podem ser combinadas silenciosamente.
 
 ## Dependências de outras diretorias
 
