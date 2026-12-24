@@ -64,7 +64,8 @@
 - [ ] Arsenal humano, primeiro Poder vampírico e primeiro poder de Lobisomem, conforme fontes aprovadas.
 - [ ] Provar a leitura/controle nas duas perspectivas, sem duplicar estado.
 - [ ] UI mínima, salvamento e recuperação de progresso.
-- [ ] Teste multiplayer inicial com autoridade do servidor e export headless.
+- [x] Prova inicial ENet cliente-servidor em processos Godot headless, com rejeição de entrada inválida e replicação de estado autoritativo.
+- [ ] Exportação de servidor dedicado, múltiplos clientes, reconexão, perda de pacotes e persistência multiplayer.
 
 ## Fase 3 — Produção
 Expandir conteúdo, mapas, personagens, clãs, poderes e sistemas após a fatia vertical cumprir critérios de qualidade. O planejamento de cinco mapas permanece sujeito a validação e entrega independente.
