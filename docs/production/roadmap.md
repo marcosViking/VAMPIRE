@@ -50,7 +50,7 @@
 - [x] Versionar projeto Godot 4.8 e fixar a versão de validação.
 - [x] Implementar uma entidade CharacterBody3D com câmera isométrica ortogonal e câmera em primeira pessoa.
 - [x] Implementar alternância de perspectiva e movimento básico sem duplicar o personagem.
-- [x] Adicionar smoke test headless e inicialização da cena ao CI; pipeline aprovado no HEAD `e49958a` (run `51576870458`).
+- [x] Adicionar smoke test headless e inicialização da cena ao CI; o workflow valida o SHA exato de cada atualização e seu estado atual deve ser consultado nos checks da PR.
 - [ ] Fazer inspeção visual em ambiente gráfico e homologar enquadramento/controles.
 - [ ] Benchmark Mobile versus Compatibility em hardware-alvo.
 
