@@ -11,7 +11,7 @@ var _role: String = ""
 var _last_request_id_by_peer: Dictionary = {}
 var _last_authoritative_sequence: int = 0
 var _authoritative_position: Vector3 = Vector3.ZERO
-var _server_rejected_invalid_input: bool = false
+var _server_rejected_oversized_direction: bool = false
 var _server_finished: bool = false
 var _client_request_sent: bool = false
 
@@ -88,13 +88,11 @@ func request_move(direction: Vector3, request_id: int) -> void:
 
 	var sender_id: int = multiplayer.get_remote_sender_id()
 	if sender_id <= SERVER_PEER_ID or not multiplayer.get_peers().has(sender_id):
-		_server_rejected_invalid_input = true
 		print("NETWORK_SERVER_REJECTED_UNKNOWN_PEER")
 		return
 
 	var previous_request_id: int = int(_last_request_id_by_peer.get(sender_id, 0))
 	if request_id <= previous_request_id or request_id > 1000000:
-		_server_rejected_invalid_input = true
 		print("NETWORK_SERVER_REJECTED_REQUEST_SEQUENCE")
 		return
 	_last_request_id_by_peer[sender_id] = request_id
@@ -104,22 +102,29 @@ func request_move(direction: Vector3, request_id: int) -> void:
 		and is_finite(direction.y)
 		and is_finite(direction.z)
 	)
-	if not components_are_finite or direction.length_squared() > 1.0001:
-		_server_rejected_invalid_input = true
-		print("NETWORK_SERVER_REJECTED_INVALID_INPUT")
+	if not components_are_finite:
+		print("NETWORK_SERVER_REJECTED_NON_FINITE_INPUT")
+		return
+
+	if direction.length_squared() > 1.0001:
+		_server_rejected_oversized_direction = true
+		print("NETWORK_SERVER_REJECTED_OVERSIZED_DIRECTION")
 		return
 
 	if direction.length_squared() < 0.0001:
-		_server_rejected_invalid_input = true
 		print("NETWORK_SERVER_REJECTED_EMPTY_INPUT")
 		return
 
-	# Só o servidor altera a posição autoritativa. O cliente nunca envia uma posição.
+	# Só o servidor altera a posição e gera a sequência autoritativas.
 	_authoritative_position += direction.normalized() * TEST_STEP_DISTANCE
-	print("NETWORK_SERVER_AUTHORITY_APPLIED peer=%d request=%d" % [sender_id, request_id])
+	_last_authoritative_sequence += 1
+	print(
+		"NETWORK_SERVER_AUTHORITY_APPLIED peer=%d request=%d sequence=%d"
+		% [sender_id, request_id, _last_authoritative_sequence]
+	)
 
-	# O estado validado é replicado a partir da autoridade (peer 1).
-	receive_authoritative_state.rpc(_authoritative_position, request_id)
+	# O servidor gera a sequência; o ID de requisição do cliente não é propagado como sequência.
+	receive_authoritative_state.rpc(_authoritative_position, _last_authoritative_sequence)
 	_finish_server_after_replication()
 
 
@@ -143,6 +148,10 @@ func receive_authoritative_state(position: Vector3, sequence: int) -> void:
 		_finish(false, "CLIENT_ERROR: posição replicada não corresponde ao cálculo do servidor.")
 		return
 
+	if sequence != 1:
+		_finish(false, "CLIENT_ERROR: primeira sequência autoritativa deveria ser 1.")
+		return
+
 	print("NETWORK_CLIENT_AUTHORITY_VERIFIED peer=%d sequence=%d" % [sender_id, sequence])
 	_finish(true, "NETWORK_CLIENT_PASS: intenção validada e estado autoritativo recebido.")
 
@@ -153,14 +162,17 @@ func _finish_server_after_replication() -> void:
 	_server_finished = true
 
 	await get_tree().create_timer(0.35).timeout
-	if not _server_rejected_invalid_input:
-		_finish(false, "SERVER_ERROR: entrada inválida não foi rejeitada.")
+	if not _server_rejected_oversized_direction:
+		_finish(false, "SERVER_ERROR: vetor acima do limite não foi rejeitado.")
 		return
 	if _authoritative_position.distance_to(Vector3(TEST_STEP_DISTANCE, 0.0, 0.0)) > 0.001:
 		_finish(false, "SERVER_ERROR: estado final calculado incorretamente.")
 		return
+	if _last_authoritative_sequence != 1:
+		_finish(false, "SERVER_ERROR: sequência autoritativa não foi gerada pelo servidor.")
+		return
 
-	_finish(true, "NETWORK_SERVER_PASS: entrada inválida rejeitada e posição calculada pela autoridade.")
+	_finish(true, "NETWORK_SERVER_PASS: vetor inválido rejeitado e sequência/posição geradas pelo servidor.")
 
 
 func _finish(success: bool, details: String) -> void:
