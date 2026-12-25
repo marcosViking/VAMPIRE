@@ -9,10 +9,10 @@ test("visão do produto e roadmap identificam Godot 4.8 como engine oficial", as
   const roadmap = await read("docs/production/roadmap.md");
   const adr = await read("docs/decisions/ADR-0001-engine-selection.md");
 
-  assert.match(vision, /Godot Engine 4\.8/);
+  assert.match(vision, /Godot Engine 4\\.8/);
   assert.doesNotMatch(vision, /engine ainda não foi escolhida/i);
-  assert.match(roadmap, /Godot Engine 4\.8/);
-  assert.match(adr, /Status:\*\* Aceita/i);
+  assert.match(roadmap, /Godot Engine 4\\.8/);
+  assert.match(adr, /Status:\\*\\* Aceita/i);
 });
 
 test("documentação não apresenta SHA/run antigo como CI atual", async () => {
@@ -35,7 +35,7 @@ test("documentação distingue protótipo técnico de homologação visual, benc
     read("docs/production/PR-002.md"),
     read("docs/visual/camera-modes.md")
   ]);
-  const combined = docs.join("\n");
+  const combined = docs.join("\\n");
   for (const requirement of [/homologação visual|inspeção visual/i, /benchmark/i, /multiplayer/i]) {
     assert.match(combined, requirement);
   }
@@ -48,11 +48,14 @@ test("protótipo multiplayer autoritativo possui harness e execução na CI", as
 
   assert.match(harness, /create_server/);
   assert.match(harness, /create_client/);
-  assert.match(harness, /@rpc\("any_peer"/);
-  assert.match(harness, /multiplayer\.get_remote_sender_id\(\)/);
-  assert.match(harness, /@rpc\("authority"/);
-  assert.match(runner, /OS\.get_cmdline_user_args\(\)/);
-  assert.match(workflow, /run_network_smoke\.sh/);
+  assert.match(harness, /@rpc\\("any_peer"/);
+  assert.match(harness, /multiplayer\\.get_remote_sender_id\\(\\)/);
+  assert.match(harness, /@rpc\\("authority"/);
+  assert.match(harness, /_server_rejected_oversized_direction/);
+  assert.match(harness, /_last_authoritative_sequence \\+= 1/);
+  assert.match(harness, /receive_authoritative_state\\.rpc\\(_authoritative_position, _last_authoritative_sequence\\)/);
+  assert.match(runner, /OS\\.get_cmdline_user_args\\(\\)/);
+  assert.match(workflow, /run_network_smoke\\.sh/);
 });
 
 test("o protótipo possui silhuetas distintas e alternáveis para as três classes", async () => {
@@ -67,7 +70,7 @@ test("o protótipo possui silhuetas distintas e alternáveis para as três class
   assert.match(controller, /KEY_1/);
   assert.match(controller, /KEY_2/);
   assert.match(controller, /KEY_3/);
-  assert.match(scene, /res:\/\/scripts\/character_visual\.gd/);
+  assert.match(scene, /res:\\/\\/scripts\\/character_visual\\.gd/);
   assert.match(smoke, /VampireCoatLeft/);
   assert.match(smoke, /WerewolfMuzzle/);
 });
@@ -91,6 +94,6 @@ test("PR 02 consome a baseline V5 e a política de conteúdo original da PR 01",
   assert.match(policy, /Humanos e Lobisomens usam conteúdo e regras originais/i);
   assert.match(decision, /V5 é a única edição de referência interna/i);
   assert.match(vision, /V5 como baseline canônica interna/i);
-  assert.match(vision, /conteúdo[\s\S]*originais/i);
+  assert.match(vision, /conteúdo[\\s\\S]*originais/i);
   assert.doesNotMatch(vision, /sujeita à definição formal da edição/i);
 });
