@@ -98,7 +98,24 @@ func _run() -> void:
 	if not _expect(horizontal_delta > 0.1, "O input de movimento deve deslocar o mesmo personagem."):
 		return
 
-	print("PASS: duas câmeras, uma entidade lógica, alternância e movimento.")
+	# Em primeira pessoa, o movimento para frente deve seguir o yaw da câmera ativa.
+	player.velocity = Vector3.ZERO
+	player.rotation.y = PI / 2.0
+	player.call("set_camera_mode", &"first_person")
+	await physics_frame
+	var first_person_start := player.global_position
+	Input.action_press("move_forward")
+	for _frame in range(18):
+		await physics_frame
+	Input.action_release("move_forward")
+	var first_person_delta := player.global_position - first_person_start
+	if not _expect(
+		first_person_delta.x < -0.1 and absf(first_person_delta.z) < absf(first_person_delta.x) * 0.5,
+		"O movimento para frente em primeira pessoa deve seguir a orientação da câmera."
+	):
+		return
+
+	print("PASS: duas câmeras, uma entidade lógica, alternância e movimento relativo à câmera.")
 	quit(0)
 
 
