@@ -16,9 +16,9 @@ concurrency:
 
 jobs:
   validate:
-    name: Repository validation
+    name: Repository and Godot validation
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout exact revision
         uses: actions/checkout@v7
@@ -31,3 +31,22 @@ jobs:
         run: npm run validate
       - name: Run foundation tests
         run: npm test
+      - name: Setup Godot 4.8
+        uses: chickensoft-games/setup-godot@ac93246ea68518a384c1c280a496e5989341f2f6
+        with:
+          version: 4.8.0
+          use-dotnet: false
+          include-templates: false
+      - name: Verify pinned Godot version and import project
+        run: |
+          test "$(cat game/.godot-version)" = "4.8.0"
+          GODOT_VERSION="$(godot --version)"
+          echo "$GODOT_VERSION"
+          case "$GODOT_VERSION" in 4.8.*) ;; *) echo "Expected Godot 4.8, got $GODOT_VERSION"; exit 1 ;; esac
+          godot --headless --editor --path game --quit
+      - name: Run dual-camera and movement smoke test
+        run: godot --headless --path game --script res://tests/dual_camera_smoke_test.gd
+      - name: Boot main scene in headless mode
+        run: godot --headless --path game --quit-after 8
+      - name: Run server-authoritative ENet multiplayer smoke test
+        run: bash game/tests/run_network_smoke.sh
