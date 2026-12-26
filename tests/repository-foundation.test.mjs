@@ -35,3 +35,19 @@ test("validador estrutural existe e cobre arquivos obrigatórios", async () => {
   assert.match(validator, /requiredFiles/);
   assert.match(validator, /process\.exitCode/);
 });
+
+test("GitHub Actions fixa actions externas em SHAs imutáveis", async () => {
+  const workflow = await readFile(".github/workflows/ci.yml", "utf8");
+  const references = [...workflow.matchAll(/^\\s+uses:\\s+([^\\s]+)\\s*$/gm)].map((match) => match[1]);
+
+  assert.ok(references.length > 0, "o workflow deve declarar pelo menos uma action");
+  for (const reference of references) {
+    assert.match(
+      reference,
+      /^[^@]+@[a-f0-9]{40}$/i,
+      `Action deve ser fixada em SHA completo: ${reference}`
+    );
+  }
+  assert.ok(references.includes("actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"));
+  assert.ok(references.includes("actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"));
+});
