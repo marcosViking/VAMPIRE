@@ -10,7 +10,7 @@ Esta entrega adiciona uma arena de combate original inspirada no fluxo de ação
 2. Gere os arquivos de projeto C++ se o Unreal solicitar.
 3. Compile `VampireDarkWorldEditor` em Win64 / Development.
 4. Abra um nível vazio ou um nível de teste sem `PlayerStart` e pressione Play.
-5. O GameMode gera automaticamente o blockout de Santa Bruma, o ponto de início, quatro inimigos, tochas e poções. Se o nível já tiver um `PlayerStart`, ele é tratado como um nível autoral e o blockout automático não será criado.
+5. O GameMode gera automaticamente o blockout de Santa Bruma, o ponto de início, cinco inimigos, tochas e poções. Se o nível já tiver um `PlayerStart`, ele é tratado como um nível autoral e o blockout automático não será criado.
 6. Compile também o target Game antes de empacotar.
 
 ## Controles
@@ -37,7 +37,7 @@ Esta entrega adiciona uma arena de combate original inspirada no fluxo de ação
 - Arena de blockout com piso, perímetro, colunas, fog e iluminação atmosférica.
 - Personagem visível por meshes básicos do próprio Unreal; silhuetas provisórias, sem rig ou animação final.
 - Modo de primeira pessoa com antebraços/mãos, espada, foco de magia na mão esquerda, luz local vermelha/azul/âmbar por classe e sway simples procedural; estes são proxies geométricos, não mãos/armas finais esqueléticas.
-- Quatro inimigos com perseguição direta, ataques, vida, morte e recompensa de XP.
+- Cinco inimigos com perseguição direta, ataques, vida, morte e recompensa de XP.
 - Clique para mover/selecionar alvo, perseguição automática e ataque ao aproximar.
 - Três perfis de classe e habilidades já presentes: Disparo Tático, Toque Predatório e Ruptura Feral.
 - Poções de vida/recurso, recolhimento por contato e drops probabilísticos dos inimigos.
