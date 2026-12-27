@@ -27,6 +27,9 @@ A branch `feat/visual-vertical-slice-0.3.0` prepara a reconstrução visual expe
 - HUD e ficha com vida, recurso, XP e atributos;
 - save/load local versionado;
 - duas câmeras no mesmo personagem lógico.
+- Cidade Velha de Santa Bruma com catedral, torres, rosácea, portão ogival, casas, lampiões, fonte e cemitério.
+- Materiais procedurais de pedra/paralelepípedo, metal escurecido, tecido e vitrais; céu noturno, lua e névoa.
+- Avatares de classe com apresentação própria em terceira e primeira pessoa; Sentinela Corrompida redesenhada.
 
 Humano usa Disparo Tático; Vampiro usa Toque Predatório; Lobisomem usa Ruptura Feral. O objetivo de teste é derrotar os três inimigos e salvar/retomar o personagem.
 
@@ -66,9 +69,10 @@ Requisitos: Node.js 22 ou superior e Godot Engine 4.8.0.
 
 Testes headless:
     godot --headless --path game --script res://tests/dual_camera_smoke_test.gd
+    godot --headless --path game --script res://tests/visual_presentation_test.gd
     godot --headless --path game --script res://tests/gameplay_vertical_slice_test.gd
     bash game/tests/run_network_smoke.sh
 
-A CI executa validação estrutural, testes Node, importação Godot, smoke de câmera/movimento, smoke de gameplay, boot da cena e prova local ENet.
+A CI executa validação estrutural, testes Node, importação Godot, smoke de câmera/movimento, smoke visual do cenário e personagens, smoke de gameplay, boot da cena e prova local ENet.
 
-Consulte docs/production/roadmap.md, docs/production/PR-001.md, docs/production/PR-002.md, docs/production/PR-003.md e CONTRIBUTING.md.
+Consulte docs/visual/VISUAL-PASS-0.3.0.md, docs/production/roadmap.md, docs/production/PR-001.md, docs/production/PR-002.md, docs/production/PR-003.md e CONTRIBUTING.md.
