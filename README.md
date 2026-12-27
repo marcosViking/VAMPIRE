@@ -36,7 +36,7 @@ O projeto Unreal já contém:
 
 ## Direção visual
 
-A meta é um RPG gótico de alta qualidade: kits arquitetônicos modulares, materiais PBR, iluminação narrativa, névoa, interiores, personagens rigados, animações e Niagara. Lumen/Nanite/PCG são ferramentas, não substitutos de direção de arte nem de assets finais. A primeira reconstrução procedural Godot foi arquivada porque não atingiu o padrão visual desejado.
+A meta é um RPG gótico de alta qualidade: kits arquitetônicos modulares, materiais PBR, iluminação narrativa, névoa, interiores, personagens rigados, animações e Niagara. Lumen/Nanite/PCG são ferramentas, não substitutos de direção de arte nem de assets finais. A proposta visual procedural Godot da PR #8 não integra esta migração: ela não foi aprovada como direção visual final e permanece fora da branch limpa Unreal.
 
 ## Desenvolvimento
 
