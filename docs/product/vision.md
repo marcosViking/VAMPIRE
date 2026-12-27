@@ -10,7 +10,7 @@
 - **Engine:** Godot Engine 4.8, conforme ADR-0001.
 - **Câmeras:** duas perspectivas para o mesmo personagem: isométrica/aérea e primeira pessoa.
 - **Modos previstos:** single-player e multiplayer.
-- **Mapas:** planejamento inicial de cinco mapas; quantidade e ordem dependem de validação de escopo.
+- **Mapas:** cinco regiões estruturam a campanha planejada: Cidade Velha de Santa Bruma (gótica), Distrito Neon de Vesper (metrópole moderna), Jardins de Cinza (residencial), Complexo Ferro-Negro (industrial) e Território do Véu (sobrenatural). A campanha greybox tem quinze missões em cinco capítulos.
 
 A decisão editorial V5/conteúdo original não representa licença, parceria ou afiliação oficial. Direitos de marcas, cenário e elementos identificadores de terceiros devem ser avaliados antes da distribuição.
 

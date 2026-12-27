@@ -7,13 +7,14 @@
 
 ## O que está sendo testado
 
-Esta versão contém uma primeira fatia vertical single-player numa arena noturna compacta:
+Esta versão evolui a fatia vertical single-player para uma campanha linear de cinco capítulos, cinco regiões greybox e quinze missões. Os cinco mapas são gerados proceduralmente; cada capítulo termina com um confronto de chefe baseado no arquétipo de Sentinela escalonado:
 - um personagem lógico com câmera isométrica e primeira pessoa;
 - seleção de Humano, Vampiro e Lobisomem, cada um com perfil/atributos e recurso próprios;
 - ataque básico corpo a corpo;
 - uma habilidade original por classe;
-- três Sentinelas Corrompidas com perseguição, ataque e pontos de vida;
-- missão local de eliminação, XP e evolução de nível;
+- encontros com três a seis inimigos por missão e um chefe por capítulo;
+- objetivos de eliminação, XP por alvo, recompensa por conclusão e avanço manual entre missões;
+- salvamento de campanha separado do arquivo do personagem;
 - HUD com vida, recurso, XP, objetivo e ficha do personagem;
 - salvamento e carregamento local.
 
@@ -37,6 +38,7 @@ A CI executa o binário Windows exportado em um runner Windows limpo, verifica o
 | W / A / S / D | Movimentar |
 | Espaço | Pular |
 | V | Alternar entre isométrica e primeira pessoa |
+| Enter | Avançar após concluir uma missão |
 | 1 | Selecionar Humano |
 | 2 | Selecionar Vampiro |
 | 3 | Selecionar Lobisomem |
@@ -61,31 +63,35 @@ Os valores atuais são parâmetros iniciais de teste, não balanceamento final.
 
 ## Roteiro de teste
 
-1. Comece como Humano e observe os indicadores de vida, Foco e objetivo.
-2. Aproxime-se de uma Sentinela; pressione F para atacar.
-3. Pressione Q para usar Disparo Tático. Observe o consumo de Foco.
-4. Alterne para Vampiro com 2. Reduza a vida recebendo ataques e use Toque Predatório para verificar a cura.
-5. Alterne para Lobisomem com 3; reúna inimigos próximos e use Ruptura Feral para conferir o dano em área e os bônus temporários de movimento/ataque. A silhueta não se transforma visualmente nesta build.
-6. Derrote os três inimigos e confirme a conclusão da missão e a recompensa de XP.
-7. Pressione C para conferir atributos, nível, recurso e habilidade na ficha.
-8. Pressione F5, feche o jogo e abra novamente. Pressione F9 para restaurar o último salvamento.
+1. Comece como Humano e observe vida, Foco, capítulo e objetivo.
+2. Aproxime-se de um inimigo, pressione F para atacar e Q para Disparo Tático.
+3. Derrote os três Vigias da Sé e confirme a recompensa e a indicação para avançar.
+4. Pressione ENTER para avançar para O Pátio dos Juramentos; confirme a troca do cenário e o novo grupo de quatro guardiões.
+5. Alterne para Vampiro com 2 e Lobisomem com 3; teste Toque Predatório e Ruptura Feral. A silhueta do Lobisomem não se transforma visualmente nesta build.
+6. Avance entre as quinze missões. Chefes usam a IA base de Sentinela com atributos escalonados.
+7. Pressione C para conferir ficha, nível, recurso e habilidade.
+8. Pressione F5 para salvar o personagem; a campanha é salva automaticamente após cada missão. Reinicie e use F9 para restaurar o personagem.
 
 ## Persistência
 
-O arquivo local fica em `user://saves/character.cfg`. O formato contém versão de esquema, classe, nível, XP, vida, recurso e posição. O carregador rejeita esquema desconhecido, classes inválidas, valores fora dos limites e coordenadas não finitas. O save é local e não sincroniza entre computadores.
+O arquivo do personagem fica em `user://saves/character.cfg`. O formato contém versão de esquema, classe, nível, XP, vida, recurso e posição. O carregador rejeita esquema desconhecido, classes inválidas, valores fora dos limites e coordenadas não finitas. A campanha fica em `user://saves/campaign.cfg`, com schema e validação próprios. Ambos são locais e não sincronizam entre computadores.
 
 ## Limitações conhecidas
 
-- Uma única arena de teste e uma missão curta; os cinco mapas planejados não estão implementados.
+- Cinco regiões greybox e quinze missões estão implementadas; ainda não são mapas de arte final e os objetivos são encontros de eliminação.
 - As representações de classe e sentinela são meshes procedurais temporárias; o corpo usa apenas balanço procedural de braços/pernas, sem Skeleton3D, rigs, animação esquelética, roupas ou VFX finais.
 - O Disparo Tático seleciona automaticamente o alvo mais próximo; não existe arma 3D, projétil ou mira final.
-- O combate ainda não inclui esquiva, bloqueio, dano por tipo, estados complexos, chefes ou equilíbrio final.
+- O combate ainda não inclui esquiva, bloqueio, dano por tipo, estados complexos ou equilíbrio final. Os chefes atuais são variantes escalonadas da Sentinela, sem padrões exclusivos.
 - A ficha é um painel de status funcional; não é ainda o criador completo de personagem no formato Storyteller.
 - Não há inventário, equipamentos, crafting, diálogo, missões narrativas, NPCs amistosos, áudio ou dublagem.
 - IA é comportamento básico de perseguição e ataque direto; não há navegação avançada, percepção, memória ou tática.
 - Save/load é local e não inclui migração de versões antigas além da rejeição segura de schema incompatível.
 - O pacote Linux inicia um harness ENet headless e valida a conexão de dois clientes e a réplica de duas sequências autoritativas; não contém movimento de personagem em rede, combate sincronizado, contas, autenticação, matchmaking, reconexão, persistência online ou multiplayer de produção.
 - Não há benchmark Mobile versus Compatibility nem requisitos mínimos de GPU/CPU/RAM homologados em hardware físico.
+
+## Limites da campanha
+
+A progressão é linear e não possui diálogos ramificados, NPCs de missão, investigação, puzzles, cinematics ou escolhas narrativas. Os cinco mapas usam geometria procedural temporária com identidade visual de greybox. Arte final, texturas PBR, animações exclusivas dos chefes, VFX e áudio ainda não estão implementados.
 
 ## Pacote Linux — servidor de smoke
 

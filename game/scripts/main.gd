@@ -3,7 +3,11 @@ extends Node3D
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player.tscn")
 const ENEMY_SCENE: PackedScene = preload("res://scenes/enemy.tscn")
 const MISSION_TARGET: int = 3
+const CAMPAIGN_DIRECTOR_SCRIPT = preload("res://scripts/campaign_director.gd")
+const CAMPAIGN_WORLD_SCRIPT = preload("res://scripts/campaign_world.gd")
 
+var _campaign: Node
+var _campaign_world: Node3D
 var _player: CharacterBody3D
 var _status_label: Label
 var _objective_label: Label
@@ -16,6 +20,8 @@ var _character_sheet: PanelContainer
 var _sheet_label: Label
 var _name_input: LineEdit
 var _enemies_defeated: int = 0
+var _enemies_required: int = MISSION_TARGET
+var _campaign_complete: bool = false
 var mission_completed: bool = false
 
 
@@ -23,6 +29,11 @@ func _ready() -> void:
 	if OS.has_feature("dedicated_server") or "--server" in OS.get_cmdline_user_args():
 		call_deferred("_open_dedicated_server_scene")
 		return
+	_campaign = CAMPAIGN_DIRECTOR_SCRIPT.new()
+	_campaign.name = "CampaignDirector"
+	add_child(_campaign)
+	mission_completed = bool(_campaign.call("is_current_mission_complete"))
+	_campaign_complete = bool(_campaign.get("campaign_complete"))
 	_build_world()
 	_spawn_player()
 	_spawn_enemies()
@@ -60,12 +71,7 @@ func _build_world() -> void:
 	key_light.shadow_enabled = true
 	add_child(key_light)
 
-	_add_floor()
-	_add_box_obstacle("RuinedTowerWest", Vector3(-9.0, 0.0, -5.0), Vector3(3.0, 6.0, 3.0), Color(0.13, 0.15, 0.2, 1.0))
-	_add_box_obstacle("RuinedTowerEast", Vector3(9.0, 0.0, -7.0), Vector3(3.5, 8.0, 3.5), Color(0.16, 0.15, 0.19, 1.0))
-	_add_box_obstacle("StoneWallNorth", Vector3(0.0, 0.0, -15.0), Vector3(22.0, 3.0, 1.0), Color(0.12, 0.14, 0.18, 1.0))
-	_add_box_obstacle("StonePillarSouthWest", Vector3(-10.0, 0.0, 9.0), Vector3(1.6, 4.0, 1.6), Color(0.2, 0.16, 0.17, 1.0))
-	_add_box_obstacle("StonePillarSouthEast", Vector3(10.0, 0.0, 9.0), Vector3(1.6, 4.0, 1.6), Color(0.2, 0.16, 0.17, 1.0))
+	_build_campaign_region()
 
 
 func _add_floor() -> void:
@@ -136,16 +142,42 @@ func _spawn_player() -> void:
 	_player.connect("character_sheet_requested", Callable(self, "_toggle_character_sheet"))
 
 
+func _build_campaign_region() -> void:
+	if not is_instance_valid(_campaign):
+		return
+	_campaign_world = CAMPAIGN_WORLD_SCRIPT.new() as Node3D
+	_campaign_world.name = "CampaignWorld"
+	add_child(_campaign_world)
+	var region: Dictionary = _campaign.call("current_region")
+	var mission: Dictionary = _campaign.call("current_mission")
+	_campaign_world.call("build_region", region, mission)
+
+
 func _spawn_enemies() -> void:
-	var spawn_positions: Array[Vector3] = [
-		Vector3(-5.0, 0.05, -3.0),
-		Vector3(5.0, 0.05, -5.0),
-		Vector3(0.0, 0.05, -10.0)
-	]
-	for index in range(MISSION_TARGET):
+	if _campaign_complete or mission_completed:
+		return
+	var mission: Dictionary = _campaign.call("current_mission")
+	_enemies_required = maxi(1, int(mission.get("enemy_count", MISSION_TARGET)))
+	var health_multiplier := float(mission.get("enemy_health_multiplier", 1.0))
+	var damage_multiplier := float(mission.get("enemy_damage_multiplier", 1.0))
+	var xp_reward := int(mission.get("enemy_xp_reward", 25))
+	var is_boss := bool(mission.get("is_boss", false))
+	var enemy_title := String(mission.get("enemy_title", "Sentinela Corrompida"))
+	var enemy_tint := Color(String(mission.get("enemy_tint", "#a52f48")))
+	var enemy_scale := float(mission.get("enemy_scale", 1.0))
+
+	for index in range(_enemies_required):
+		var angle := TAU * float(index) / float(_enemies_required)
+		var radius := 8.0 if is_boss else 6.5 + float(index % 2) * 2.0
+		var spawn_position := Vector3(cos(angle) * radius, 0.05, sin(angle) * radius - 4.0)
 		var enemy := ENEMY_SCENE.instantiate() as CharacterBody3D
-		enemy.name = "CorruptedSentinel_%d" % (index + 1)
-		enemy.position = spawn_positions[index]
+		enemy.name = "%s_%02d" % [enemy_title.replace(" ", "_"), index + 1]
+		enemy.set("max_health", 90.0 * health_multiplier)
+		enemy.set("attack_damage", 9.0 * damage_multiplier)
+		enemy.set("experience_reward", xp_reward)
+		enemy.set("visual_tint", enemy_tint)
+		enemy.scale = Vector3.ONE * enemy_scale
+		enemy.position = spawn_position
 		add_child(enemy)
 		enemy.connect("died", Callable(self, "_on_enemy_died"))
 
@@ -189,7 +221,7 @@ func _build_hud() -> void:
 	_objective_label.custom_minimum_size = Vector2(620.0, 32.0)
 	canvas.add_child(_objective_label)
 
-	_feedback_label = _make_label("WASD mover | Espaço pular | F atacar | Q habilidade | V câmera", 14, Color(0.84, 0.86, 0.91, 1.0))
+	_feedback_label = _make_label("WASD mover | Espaço pular | F atacar | Q habilidade | V câmera | ENTER próxima missão", 14, Color(0.84, 0.86, 0.91, 1.0))
 	_feedback_label.position = Vector2(20.0, 670.0)
 	_feedback_label.custom_minimum_size = Vector2(1200.0, 28.0)
 	canvas.add_child(_feedback_label)
@@ -264,7 +296,14 @@ func _update_hud() -> void:
 	var max_resource_value: float = float(sheet.max_resource)
 	var class_name_value: String = String(sheet.get("class_name", "Desconhecida"))
 
-	_status_label.text = "VAMPIRE — DARK WORLD  |  %s  |  %s  |  Nível %d" % [String(sheet.character_name), class_name_value, int(sheet.level)]
+	var mission: Dictionary = _campaign.call("current_mission")
+	var region: Dictionary = _campaign.call("current_region")
+	_status_label.text = "VAMPIRE — %s | %s | %s | Nível %d" % [
+		String(region.get("name", "Região")),
+		String(sheet.character_name),
+		class_name_value,
+		int(sheet.level)
+	]
 	_health_bar.max_value = max_health_value
 	_health_bar.value = health_value
 	_resource_bar.max_value = max_resource_value
@@ -272,11 +311,21 @@ func _update_hud() -> void:
 	_resource_title.text = "%s  |  %s" % [String(sheet.resource_name).to_upper(), String(sheet.ability_name)]
 	_experience_bar.value = float(sheet.experience)
 
-	var remaining := maxi(0, MISSION_TARGET - _enemies_defeated)
-	if mission_completed:
-		_objective_label.text = "MISSÃO CONCLUÍDA — arena protegida. +50 XP"
+	var remaining := maxi(0, _enemies_required - _enemies_defeated)
+	var chapter_number := int(mission.get("chapter_index", 0)) + 1
+	var chapter_mission := int(mission.get("chapter_mission", 1))
+	var chapter_title := String(mission.get("chapter_title", "Campanha"))
+	var mission_title := String(mission.get("title", "Missão"))
+	if _campaign_complete:
+		_objective_label.text = "CAMPANHA CONCLUÍDA — O Coração de Cinza foi derrotado."
+	elif mission_completed:
+		_objective_label.text = "CAPÍTULO %d/5 • %s | %s concluída — pressione ENTER." % [
+			chapter_number, chapter_title, mission_title
+		]
 	else:
-		_objective_label.text = "MISSÃO: elimine as Sentinelas Corrompidas  |  Inimigos restantes: %d/%d" % [remaining, MISSION_TARGET]
+		_objective_label.text = "CAPÍTULO %d/5 • %s | MISSÃO %d/3: %s | Alvos: %d" % [
+			chapter_number, chapter_title, chapter_mission, mission_title, remaining
+		]
 
 	if _character_sheet.visible:
 		_sheet_label.text = (
@@ -296,11 +345,56 @@ func _update_hud() -> void:
 
 
 func _on_enemy_died(_enemy: Node3D) -> void:
-	_enemies_defeated = mini(MISSION_TARGET, _enemies_defeated + 1)
-	if _enemies_defeated >= MISSION_TARGET and not mission_completed:
-		mission_completed = true
-		_player.call("gain_experience", 50)
-		_show_message("Missão concluída! Recompensa: 50 XP.")
+	if mission_completed or _campaign_complete:
+		return
+	_enemies_defeated = mini(_enemies_required, _enemies_defeated + 1)
+	if _enemies_defeated >= _enemies_required:
+		var mission: Dictionary = _campaign.call("current_mission")
+		if bool(_campaign.call("mark_current_mission_complete")):
+			mission_completed = true
+			var completion_xp := int(mission.get("completion_xp", 50))
+			_player.call("gain_experience", completion_xp)
+			_show_message("Missão concluída! Recompensa: %d XP. Pressione ENTER." % completion_xp)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER:
+			if mission_completed:
+				_advance_campaign()
+
+
+func _advance_campaign() -> void:
+	if not mission_completed or _campaign_complete:
+		return
+	if not bool(_campaign.call("advance_to_next_mission")):
+		_campaign_complete = bool(_campaign.get("campaign_complete"))
+		if _campaign_complete:
+			_show_message("Campanha concluída. O Véu foi fechado.")
+			_update_hud()
+		return
+
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if is_instance_valid(enemy):
+			var parent := enemy.get_parent()
+			if parent != null:
+				parent.remove_child(enemy)
+				enemy.queue_free()
+
+	if is_instance_valid(_campaign_world):
+		remove_child(_campaign_world)
+		_campaign_world.queue_free()
+	_campaign_world = null
+
+	mission_completed = false
+	_enemies_defeated = 0
+	_player.global_position = Vector3(0.0, 0.05, 9.0)
+	_player.velocity = Vector3.ZERO
+	_build_campaign_region()
+	_spawn_enemies()
+	var mission: Dictionary = _campaign.call("current_mission")
+	_show_message(String(mission.get("briefing", "A próxima missão começou.")))
+	_update_hud()
 
 
 func _toggle_character_sheet() -> void:

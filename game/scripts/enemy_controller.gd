@@ -10,6 +10,7 @@ signal health_changed(current: float, maximum: float)
 @export var attack_damage: float = 9.0
 @export var attack_cooldown: float = 1.35
 @export var experience_reward: int = 25
+@export var visual_tint: Color = Color(0.19, 0.08, 0.12, 1.0)
 
 var health: float = 90.0
 var is_dead: bool = false
@@ -89,9 +90,9 @@ func _build_visual() -> void:
 	visual.position.y = 0.95
 
 	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.19, 0.08, 0.12, 1.0)
+	material.albedo_color = visual_tint
 	material.roughness = 0.72
 	material.emission_enabled = true
-	material.emission = Color(0.38, 0.025, 0.07, 1.0)
+	material.emission = visual_tint.lightened(0.22)
 	visual.material_override = material
 	add_child(visual)

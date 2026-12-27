@@ -32,6 +32,10 @@ Humano usa Disparo Tático; Vampiro usa Toque Predatório; Lobisomem usa Ruptura
 
 A build é uma versão experimental de gameplay, não uma demo comercial nem multiplayer de produção. Ainda faltam modelos/rigs/animações/áudio finais, inventário/equipamentos, narrativa e mapas completos, IA avançada, servidor dedicado/contas/matchmaking, benchmark e homologação em hardware. Veja o [guia Playtest 0.2.0](docs/playtesting/PLAYTEST-0.2.0.md).
 
+## Campanha — cinco territórios
+
+A linha de campanha em `feat/campaign-five-maps` adiciona cinco capítulos, cinco regiões greybox e quinze missões. Cada capítulo termina com um confronto de chefe baseado no arquétipo de Sentinela escalonado. A conclusão é salva separadamente em `user://saves/campaign.cfg`; pressione ENTER após cumprir o objetivo para carregar a missão seguinte. O conteúdo atual é um loop de combate/eliminação e os mapas usam geometria procedural temporária, não arte final. Consulte [Campanha dos Cinco Territórios](docs/campaign/CAMPAIGN-15-MISSIONS.md).
+
 ## Criação de personagem
 
 A criação completa seguirá ficha original organizada no formato Storyteller: conceito, atributos, habilidades, antecedentes, vantagens/defeitos, aparência, história e seções por classe. O painel de ficha 0.2.0 é um status funcional inicial, não o criador completo.

@@ -69,6 +69,16 @@ A decisão editorial V5/conteúdo original não representa licença, parceria ou
 - [ ] Inspeção visual, benchmark Mobile/Compatibility e homologação de controles.
 - [ ] Revisão independente da PR #4 e autorização para merge.
 
+## Campanha dos cinco territórios — branch feat/campaign-five-maps
+
+- [x] Estruturar cinco capítulos, cinco regiões e quinze missões originais.
+- [x] Gerar cinco mapas 3D greybox com geometria, landmarks, paletas e colisões próprias.
+- [x] Integrar encontros escalonados, recompensas de XP, chefes greybox e avanço manual.
+- [x] Persistir o progresso da campanha em arquivo separado do personagem, com schema validado.
+- [x] Testes estáticos e integração Godot headless para catálogo, mapas, progressão e save/load.
+- [ ] Revisão independente, teste visual interativo e aprovação de gameplay.
+- [ ] Substituir greybox por arte final, desenvolver IA/padrões exclusivos para chefes e conteúdo narrativo interativo.
+
 ## Fase 2 — Expansão da fatia vertical
 
 - [ ] Criador completo de ficha para cada classe e validação editorial.
@@ -86,7 +96,7 @@ A decisão editorial V5/conteúdo original não representa licença, parceria ou
 
 ## Fase 3 — Produção
 
-Expandir conteúdo, mapas, personagens, facções originais, poderes e sistemas depois de a fatia vertical passar pelos critérios de qualidade e gates de direitos. Os cinco mapas planejados continuam sujeitos a escopo, produção e validação individuais.
+Expandir conteúdo, mapas, personagens, facções originais, poderes e sistemas depois de a fatia vertical passar pelos critérios de qualidade e gates de direitos. Os cinco mapas foram prototipados em greybox na branch `feat/campaign-five-maps`; produção de arte final, conteúdo interativo e validação individual continuam pendentes.
 
 ## Gates externos que não podem ser marcados como concluídos por código
 
