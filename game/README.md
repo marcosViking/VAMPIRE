@@ -18,7 +18,7 @@ Versão experimental `0.2.0-playtest.1`. O preset versionado `export_presets.cfg
 - Missão de eliminação, progressão por nível, HUD e painel de ficha.
 - Nome de personagem e salvamento/carregamento local schema v2.
 - Balanço procedural de braços e pernas para leitura provisória de movimento.
-- Preset Linux Dedicated Server com entrypoint headless para smoke ENet de dois clientes; não é servidor de gameplay de produção.
+- Preset Linux Dedicated Server com entrypoint headless para smoke ENet de dois clientes, limitado a `127.0.0.1`; não aceita conexões remotas nem é servidor de gameplay de produção.
 
 ## Executar
 
