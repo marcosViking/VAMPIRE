@@ -20,8 +20,8 @@ test("C++ player keeps one Pawn with isometric and first-person cameras", async 
   assert.match(source, /FirstPersonCamera->FieldOfView/);
   assert.match(source, /SetActive\(!bUseFirstPerson\)/);
   assert.match(source, /SetActive\(bUseFirstPerson\)/);
-  assert.match(source, /void AVDWCharacter::SetCameraMode\\(EVDWCameraMode NewMode\\)/);
-  assert.match(source, /SetCameraMode\\(CameraMode == EVDWCameraMode::Isometric/);
+  assert.ok(source.includes("void AVDWCharacter::SetCameraMode(EVDWCameraMode NewMode)"));
+  assert.ok(source.includes("SetCameraMode(CameraMode == EVDWCameraMode::Isometric"));
 });
 
 test("the C++ player implements all three class profiles, combat and versioned persistence", async () => {
