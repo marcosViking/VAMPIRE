@@ -20,6 +20,7 @@ var _server_valid_peers: Dictionary = {}
 var _server_finished: bool = false
 var _client_request_sent: bool = false
 var _client_states_received: int = 0
+var _test_completed: bool = false
 
 
 func start(role: String, address: String, port: int) -> int:
@@ -35,7 +36,7 @@ func start(role: String, address: String, port: int) -> int:
 	var error: int = OK
 
 	if _role == "server":
-		peer.set_bind_ip("127.0.0.1")
+		peer.set_bind_ip(address if not address.is_empty() else "0.0.0.0")
 		error = peer.create_server(port, MAX_CLIENTS)
 		if error != OK:
 			_finish(false, "SERVER_ERROR: create_server retornou %s." % error)
@@ -83,6 +84,8 @@ func _on_server_disconnected() -> void:
 
 
 func _on_watchdog_timeout() -> void:
+	if _test_completed:
+		return
 	_finish(false, "TIMEOUT: handshake, validação ou replicação de dois clientes não terminou.")
 
 
@@ -198,6 +201,7 @@ func _try_finish_server_after_replication() -> void:
 
 
 func _finish(success: bool, details: String) -> void:
-	if is_queued_for_deletion():
+	if _test_completed or is_queued_for_deletion():
 		return
+	_test_completed = true
 	test_finished.emit(success, details)
