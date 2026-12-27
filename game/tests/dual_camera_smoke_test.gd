@@ -71,6 +71,15 @@ func _run() -> void:
 	if not _expect(player.get_node("VisualRoot").visible, "O corpo deve voltar a aparecer no modo isométrico."):
 		return
 
+	var animated_arm := visual_root.get_node("HumanArmLeft") as MeshInstance3D
+	var resting_rotation := animated_arm.rotation.x
+	visual_root.call("set_animation_speed", 5.0)
+	for _frame in range(12):
+		await process_frame
+	if not _expect(absf(animated_arm.rotation.x - resting_rotation) > 0.01, "As silhuetas devem ter balanço procedural de membros ao mover."):
+		return
+	visual_root.call("set_animation_speed", 0.0)
+
 	var pivot := player.get_node("IsometricPivot") as Node3D
 	var fixed_camera_yaw := pivot.global_rotation.y
 	player.rotation.y = 1.2
