@@ -5,6 +5,7 @@
 #include "VDWWorldPickup.generated.h"
 
 class USphereComponent;
+class UPrimitiveComponent;
 class UStaticMeshComponent;
 
 UENUM(BlueprintType)
