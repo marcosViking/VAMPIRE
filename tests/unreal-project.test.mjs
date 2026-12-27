@@ -39,7 +39,7 @@ test("the C++ player implements all three class profiles, combat and versioned p
   assert.match(source, /SaveGameToSlot/);
   assert.match(source, /LoadGameFromSlot/);
   assert.match(source, /SchemaVersion/);
-  assert.match(save, /CurrentSchemaVersion = 1/);
+  assert.match(save, /CurrentSchemaVersion = 2/);
 });
 
 test("enemy C++ class chases, attacks, dies once and awards XP", async () => {
@@ -66,6 +66,36 @@ test("desktop renderer baseline and input contracts are versioned", async () => 
   for (const action of ["MoveForward", "ToggleCamera", "SelectHuman", "SelectVampire", "SelectWerewolf", "BasicAttack", "ClassAbility"]) {
     assert.ok(input.includes(action), `input mapping missing: ${action}`);
   }
+});
+
+
+test("playable isometric ARPG slice includes point-and-click, consumables, HUD and arena", async () => {
+  const playerHeader = await read("Unreal/Source/VampireDarkWorld/Public/VDWCharacter.h");
+  const playerSource = await read("Unreal/Source/VampireDarkWorld/Private/VDWCharacter.cpp");
+  const enemySource = await read("Unreal/Source/VampireDarkWorld/Private/VDWEnemyCharacter.cpp");
+  const gameMode = await read("Unreal/Source/VampireDarkWorld/Private/VDWGameMode.cpp");
+  const hud = await read("Unreal/Source/VampireDarkWorld/Private/VDWHUD.cpp");
+  const pickup = await read("Unreal/Source/VampireDarkWorld/Private/VDWWorldPickup.cpp");
+  const input = await read("Unreal/Config/DefaultInput.ini");
+
+  assert.match(playerSource, /GetHitResultUnderCursor/);
+  assert.match(playerSource, /MoveDestination/);
+  assert.match(playerSource, /CommandTarget/);
+  assert.match(playerHeader, /GetHealthPotionCount/);
+  assert.match(playerSource, /UseHealthPotion/);
+  assert.match(playerSource, /UseResourcePotion/);
+  assert.match(playerSource, /PossessedBy/);
+  assert.match(enemySource, /SetPickupType/);
+  assert.match(gameMode, /BuildPrototypeArena/);
+  assert.match(gameMode, /SpawnActor<AVDWEnemyCharacter>/);
+  assert.match(gameMode, /AVDWHUD::StaticClass/);
+  assert.match(hud, /DrawHUD/);
+  assert.match(hud, /GetCommandTarget/);
+  assert.match(pickup, /OnComponentBeginOverlap/);
+  assert.match(input, /ActionName="CommandClick"/);
+  assert.match(input, /ActionName="ClassAbilityAlt"/);
+  assert.match(input, /ActionName="UseHealthPotion"/);
+  assert.match(input, /ActionName="UseResourcePotion"/);
 });
 
 test("repository clearly distinguishes Unreal bootstrap from legacy Godot prototype", async () => {
