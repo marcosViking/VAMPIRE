@@ -50,7 +50,7 @@ test("build script exports the chosen version, notices, manifest and checksums",
   assert.match(script, /hardware_approved=false/);
   assert.match(script, /--export-debug "Linux Dedicated Server"/);
   assert.match(script, /run_dedicated_server_smoke\.sh/);
-  assert.match(script, /Dedicated-Server-Linux\.x86_64\.zip/);
+  assert.match(script, /Dedicated-Server-Linux-x86_64\.zip/);
 });
 
 test("playtest workflow runs complete gameplay validation and uploads retained 0.2 artifact", async () => {
