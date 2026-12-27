@@ -10,9 +10,9 @@
 #include "InputCoreTypes.h"
 #include "Kismet/GameplayStatics.h"
 #include "Math/RotationMatrix.h"
+#include "Components/SceneComponent.h"
 #include "VDWEnemyCharacter.h"
 #include "VDWCharacterSaveGame.h"
-#include "Kismet/GameplayStatics.h"
 
 AVDWCharacter::AVDWCharacter()
 {
