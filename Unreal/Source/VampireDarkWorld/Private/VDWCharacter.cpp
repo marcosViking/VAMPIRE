@@ -589,7 +589,7 @@ AVDWEnemyCharacter* AVDWCharacter::FindNearestEnemy(float MaxDistance, bool bReq
     return Nearest;
 }
 
-AVDWEnemyCharacter* AVDWCharacter::FindEnemyInView(float MaxDistance) const
+AVDWEnemyCharacter* AVDWCharacter::FindEnemyInView(float MaxDistance)
 {
     if (!GetWorld() || !FirstPersonCamera)
     {
@@ -608,6 +608,7 @@ AVDWEnemyCharacter* AVDWCharacter::FindEnemyInView(float MaxDistance) const
         {
             if (!Enemy->IsDead())
             {
+                CommandTarget = Enemy;
                 return Enemy;
             }
         }
