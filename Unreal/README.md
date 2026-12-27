@@ -7,6 +7,7 @@ Este é o projeto oficial do cliente 3D. Abra `VampireDarkWorld.uproject` pelo E
 O bootstrap e a primeira passagem C++ incluem:
 - módulo `VampireDarkWorld`, Game/Editor targets e `AVDWGameMode`;
 - `AVDWCharacter`, um único Pawn com câmera isométrica ortográfica e primeira pessoa;
+- céu HDR dinâmico inicial com Sky Atmosphere, sol direcional físico e Sky Light com captura em tempo real;
 - perfis das três classes, atributos, saúde, recursos, regeneração e identidade de habilidade;
 - ataque básico e habilidades iniciais por classe: Disparo Tático, Toque Predatório e Ruptura Feral;
 - cooldowns, custos, cura vampírica, estado feral e multiplicador de dano;
@@ -14,6 +15,15 @@ O bootstrap e a primeira passagem C++ incluem:
 - progressão de nível e save/load local com schema versionado.
 
 **Ainda não é uma build jogável validada.** O código-fonte ainda precisa ser compilado no Unreal Engine 5.9. Não há mapa de produção, Blueprint final, meshes esqueléticas, rigs/animações, HUD/UMG, campanha portável nem arte final. O inimigo atual não usa NavMesh; sua perseguição direta é um protótipo para uma arena aberta.
+
+## Céu e iluminação HDR
+
+O `AVDWGameMode` cria um ambiente atmosférico quando o mapa ainda não contém atores de céu/iluminação:
+- `SkyAtmosphere` para dispersão atmosférica e gradiente do céu;
+- `DirectionalLight` configurada como sol atmosférico, com intensidade física e temperatura de cor;
+- `SkyLight` móvel com captura em tempo real para iluminação indireta do ambiente.
+
+Se o mapa já tiver qualquer ator `SkyAtmosphere`, `DirectionalLight` ou `SkyLight`, o bootstrap não cria outro conjunto. Para a arte final, a equipe deve posicionar e calibrar esses atores no mapa, configurar exposição pós-processada e validar o custo da captura em tempo real. Esta implementação é um céu atmosférico HDR dinâmico, não uma panorâmica HDRI importada.
 
 ## Ambiente de desenvolvimento
 
