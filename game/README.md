@@ -35,7 +35,7 @@ Controles:
 - C: abrir/fechar ficha; F5: salvar; F9: carregar.
 - Mouse: olhar na primeira pessoa; clique esquerdo captura cursor; Esc libera.
 
-Trocar classe restaura vida/recurso da classe selecionada nesta build de teste e preserva nível/XP. Trocar câmera mantém a mesma entidade e os mesmos dados.
+Trocar classe é um atalho de avaliação desta build: preserva a proporção atual de vida e recurso, mantém os cooldowns ativos e conserva nível/XP. Não representa uma mecânica final de troca de classe. Trocar câmera mantém a mesma entidade e os mesmos dados.
 
 ## Testes headless
 
