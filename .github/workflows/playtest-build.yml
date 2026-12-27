@@ -160,6 +160,9 @@ jobs:
           & $gameExe --headless --script res://tests/dual_camera_smoke_test.gd
           if ($LASTEXITCODE -ne 0) { throw "Exported Windows dual-camera smoke test failed with exit code $LASTEXITCODE." }
 
+          & $gameExe --headless --script res://tests/visual_presentation_test.gd
+          if ($LASTEXITCODE -ne 0) { throw "Exported Windows visual presentation smoke test failed with exit code $LASTEXITCODE." }
+
           & $gameExe --headless --script res://tests/gameplay_vertical_slice_test.gd
           if ($LASTEXITCODE -ne 0) { throw "Exported Windows gameplay smoke test failed with exit code $LASTEXITCODE." }
 
