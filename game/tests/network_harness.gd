@@ -6,12 +6,14 @@ const SERVER_PEER_ID: int = 1
 const MAX_CLIENTS: int = 4
 const TEST_STEP_DISTANCE: float = 0.5
 const WATCHDOG_SECONDS: float = 12.0
+const MAX_VERTICAL_INPUT: float = 0.0001
 
 var _role: String = ""
 var _last_request_id_by_peer: Dictionary = {}
 var _last_authoritative_sequence: int = 0
 var _authoritative_position: Vector3 = Vector3.ZERO
 var _server_rejected_oversized_direction: bool = false
+var _server_rejected_vertical_direction: bool = false
 var _server_finished: bool = false
 var _client_request_sent: bool = false
 
@@ -63,10 +65,11 @@ func _on_connected_to_server() -> void:
 	_client_request_sent = true
 	print("NETWORK_CLIENT_CONNECTED peer_id=%d" % multiplayer.get_unique_id())
 
-	# O primeiro pacote é deliberadamente inválido e deve ser rejeitado pelo servidor.
+	# Os dois primeiros pacotes são inválidos e devem ser rejeitados pelo servidor.
 	request_move.rpc_id(SERVER_PEER_ID, Vector3(5.0, 0.0, 0.0), 1)
-	# O segundo pacote contém apenas intenção de movimento; o servidor calcula o novo estado.
-	request_move.rpc_id(SERVER_PEER_ID, Vector3(1.0, 0.0, 0.0), 2)
+	request_move.rpc_id(SERVER_PEER_ID, Vector3(0.0, 1.0, 0.0), 2)
+	# O terceiro pacote contém apenas intenção horizontal de movimento.
+	request_move.rpc_id(SERVER_PEER_ID, Vector3(1.0, 0.0, 0.0), 3)
 
 
 func _on_connection_failed() -> void:
@@ -106,6 +109,11 @@ func request_move(direction: Vector3, request_id: int) -> void:
 		print("NETWORK_SERVER_REJECTED_NON_FINITE_INPUT")
 		return
 
+	if absf(direction.y) > MAX_VERTICAL_INPUT:
+		_server_rejected_vertical_direction = true
+		print("NETWORK_SERVER_REJECTED_VERTICAL_DIRECTION")
+		return
+
 	if direction.length_squared() > 1.0001:
 		_server_rejected_oversized_direction = true
 		print("NETWORK_SERVER_REJECTED_OVERSIZED_DIRECTION")
@@ -115,7 +123,7 @@ func request_move(direction: Vector3, request_id: int) -> void:
 		print("NETWORK_SERVER_REJECTED_EMPTY_INPUT")
 		return
 
-	# Só o servidor altera a posição e gera a sequência autoritativas.
+	# Só o servidor altera a posição e gera as sequências autoritativas.
 	_authoritative_position += direction.normalized() * TEST_STEP_DISTANCE
 	_last_authoritative_sequence += 1
 	print(
@@ -165,6 +173,9 @@ func _finish_server_after_replication() -> void:
 	if not _server_rejected_oversized_direction:
 		_finish(false, "SERVER_ERROR: vetor acima do limite não foi rejeitado.")
 		return
+	if not _server_rejected_vertical_direction:
+		_finish(false, "SERVER_ERROR: componente vertical do cliente não foi rejeitada.")
+		return
 	if _authoritative_position.distance_to(Vector3(TEST_STEP_DISTANCE, 0.0, 0.0)) > 0.001:
 		_finish(false, "SERVER_ERROR: estado final calculado incorretamente.")
 		return
@@ -172,7 +183,7 @@ func _finish_server_after_replication() -> void:
 		_finish(false, "SERVER_ERROR: sequência autoritativa não foi gerada pelo servidor.")
 		return
 
-	_finish(true, "NETWORK_SERVER_PASS: vetor inválido rejeitado e sequência/posição geradas pelo servidor.")
+	_finish(true, "NETWORK_SERVER_PASS: vetores inválidos rejeitados e estado/sequência gerados pelo servidor.")
 
 
 func _finish(success: bool, details: String) -> void:
