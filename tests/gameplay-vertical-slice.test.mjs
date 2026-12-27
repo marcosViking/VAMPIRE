@@ -92,3 +92,16 @@ test("Playtest 0.2.0 docs describe implemented scope and external gates honestly
   assert.match(roadmap, /Fatia vertical 0\.2\.0/);
 });
 
+
+
+test("class switch documentation and gameplay regression checks stay aligned", async () => {
+  const guide = await read("docs/playtesting/PLAYTEST-0.2.0.md");
+  const gameReadme = await read("game/README.md");
+  const gameplay = await read("game/tests/gameplay_vertical_slice_test.gd");
+  assert.match(guide, /preserva a proporção atual de vida e recurso/i);
+  assert.doesNotMatch(guide, /restaura vida\/recurso/i);
+  assert.match(gameReadme, /mantém os cooldowns ativos/i);
+  assert.doesNotMatch(gameReadme, /restaura vida\/recurso/i);
+  assert.match(gameplay, /String\.chr\(133\)/);
+  assert.match(gameplay, /dano da ficha deve corresponder ao dano real/i);
+});
