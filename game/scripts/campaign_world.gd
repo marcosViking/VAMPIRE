@@ -109,7 +109,7 @@ func _build_gothic_city(region: Dictionary) -> void:
 
 	# Tall, narrow townhouses frame the main lane without blocking the arena.
 	var house_positions := [-21.0, 21.0]
-	var depths := [-15.0, -2.0, 12.0]
+	var depths := [-15.0, 10.0]
 	for side in house_positions:
 		for index in range(depths.size()):
 			var height := 8.4 + float((index + int(abs(side))) % 3) * 1.1
