@@ -124,7 +124,7 @@ void AVDWHUD::DrawHUD()
         DrawRect(ReticleColor, CenterX - 1.0f, CenterY + 3.0f, 2.0f, 7.0f);
         DrawRect(ReticleColor, CenterX - 10.0f, CenterY - 1.0f, 7.0f, 2.0f);
         DrawRect(ReticleColor, CenterX + 3.0f, CenterY - 1.0f, 7.0f, 2.0f);
-        DrawText(TEXT("FPS  |  MOUSE: OLHAR    CLIQUE: GOLPE    Q/DIR: PODER    V: ISOMÉTRICA"),
+        DrawText(TEXT("1ª PESSOA / FPS  |  MOUSE: OLHAR    CLIQUE: GOLPE    Q/DIR: PODER    V: ISOMÉTRICA"),
             FLinearColor(0.94f, 0.88f, 0.75f, 1.0f), ScreenW * 0.5f - 180.0f, 28.0f, SmallFont, 0.78f, false);
     }
     else
