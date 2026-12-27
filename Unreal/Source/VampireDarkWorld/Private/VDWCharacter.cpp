@@ -717,13 +717,13 @@ bool AVDWCharacter::LoadCharacter(const FString& SlotName, int32 UserIndex)
     const UVDWCharacterSaveGame* SaveData = Cast<UVDWCharacterSaveGame>(
         UGameplayStatics::LoadGameFromSlot(SlotName, UserIndex));
     if (!IsValid(SaveData) ||
-        SaveData->SchemaVersion != UVDWCharacterSaveGame::CurrentSchemaVersion ||
+        SaveData->SchemaVersion < 1 || SaveData->SchemaVersion > UVDWCharacterSaveGame::CurrentSchemaVersion ||
         SaveData->CharacterClassId > static_cast<uint8>(EVDWCharacterClass::Werewolf) ||
         SaveData->CharacterName.Len() < 2 || SaveData->CharacterName.Len() > 24 ||
         SaveData->Level < 1 || SaveData->Level > 99 ||
         SaveData->Experience < 0 || SaveData->Experience > 99 ||
-        SaveData->HealthPotions < 0 || SaveData->HealthPotions > 20 ||
-        SaveData->ResourcePotions < 0 || SaveData->ResourcePotions > 20 ||
+        (SaveData->SchemaVersion >= 2 && (SaveData->HealthPotions < 0 || SaveData->HealthPotions > 20 ||
+            SaveData->ResourcePotions < 0 || SaveData->ResourcePotions > 20)) ||
         !FMath::IsFinite(SaveData->Health) || !FMath::IsFinite(SaveData->Resource) ||
         SaveData->Health < 0.0f || SaveData->Resource < 0.0f ||
         !FMath::IsFinite(SaveData->CharacterLocation.X) ||
@@ -749,8 +749,8 @@ bool AVDWCharacter::LoadCharacter(const FString& SlotName, int32 UserIndex)
 
     Health = FMath::Clamp(SaveData->Health, 0.0f, MaxHealth);
     Resource = FMath::Clamp(SaveData->Resource, 0.0f, MaxResource);
-    HealthPotions = SaveData->HealthPotions;
-    ResourcePotions = SaveData->ResourcePotions;
+    HealthPotions = SaveData->SchemaVersion >= 2 ? SaveData->HealthPotions : 3;
+    ResourcePotions = SaveData->SchemaVersion >= 2 ? SaveData->ResourcePotions : 2;
     bIsAlive = Health > 0.0f;
     bIsFeralForm = false;
     FeralTimeRemaining = 0.0f;
