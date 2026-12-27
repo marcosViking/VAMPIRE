@@ -2,35 +2,40 @@
 
 Este é o projeto oficial do cliente 3D. Abra `VampireDarkWorld.uproject` pelo Epic Games Launcher/Unreal Editor 5.9.
 
-## Estado
+## Estado do código
 
-O repositório contém o bootstrap C++ do runtime:
-- módulo `VampireDarkWorld`;
-- targets Game e Editor;
-- `AVDWGameMode`;
-- `AVDWCharacter` com câmera ortográfica isométrica e câmera em perspectiva de primeira pessoa;
-- configuração básica de input e renderer desktop.
+O bootstrap e a primeira passagem C++ incluem:
+- módulo `VampireDarkWorld`, Game/Editor targets e `AVDWGameMode`;
+- `AVDWCharacter`, um único Pawn com câmera isométrica ortográfica e primeira pessoa;
+- perfis das três classes, atributos, saúde, recursos, regeneração e identidade de habilidade;
+- ataque básico e habilidades iniciais por classe: Disparo Tático, Toque Predatório e Ruptura Feral;
+- cooldowns, custos, cura vampírica, estado feral e multiplicador de dano;
+- inimigo com perseguição direta simples, ataque, vida, morte e recompensa de XP;
+- progressão de nível e save/load local com schema versionado.
 
-Isto ainda não constitui uma build jogável validada. Não há mapa de produção, Blueprint de personagem, meshes esqueléticas, rigs, animações, HUD, inimigos ou sistemas de combate portados para Unreal.
+**Ainda não é uma build jogável validada.** O código-fonte ainda precisa ser compilado no Unreal Engine 5.9. Não há mapa de produção, Blueprint final, meshes esqueléticas, rigs/animações, HUD/UMG, campanha portável nem arte final. O inimigo atual não usa NavMesh; sua perseguição direta é um protótipo para uma arena aberta.
 
 ## Ambiente de desenvolvimento
 
-- Unreal Engine 5.9.
-- Windows x64.
-- Toolchain C++ suportada pela versão do Unreal (Visual Studio 2026 conforme a matriz atual da Epic, ou Rider).
-- Recomendação de memória/GPU deve seguir a documentação 5.9 e ser confirmada com benchmark do projeto.
+- Unreal Engine 5.9 instalado pelo Epic Games Launcher ou distribuição autorizada.
+- Windows 10 22H2 ou Windows 11, conforme a matriz de suporte da versão.
+- Visual Studio 2022 17.14+ ou Visual Studio 2026 18.0+, com MSVC e Windows SDK compatíveis; Rider também é suportado.
+- Recomendação do fabricante: 32 GB RAM e GPU DirectX 12 com 8 GB ou mais de VRAM. O orçamento mínimo do jogo ainda depende de benchmark.
 
-## Primeira compilação
+## Compilação
 
 1. Instale Unreal Engine 5.9 e o toolchain C++ correspondente.
 2. Abra `VampireDarkWorld.uproject`.
-3. Gere os arquivos de projeto C++ quando o editor solicitar.
-4. Compile o target Editor em Development.
-5. Crie um mapa de teste e defina o GameMode `AVDWGameMode`.
-6. Crie um Blueprint derivado de `AVDWCharacter`, atribua um mesh temporário e teste a troca de câmera.
-7. Registre os logs, a versão exata da engine e o commit usado.
+3. Gere os arquivos de projeto C++ quando solicitado.
+4. Compile `VampireDarkWorldEditor` em Win64/Development.
+5. Compile `VampireDarkWorld` em Win64/Development.
+6. Crie um mapa de teste e defina `AVDWGameMode`.
+7. Crie um Blueprint derivado de `AVDWCharacter` e outro de `AVDWEnemyCharacter`; atribua meshes e materiais licenciados/originais.
+8. Registre logs, versão completa da engine e commit.
 
-## Input inicial
+A workflow `.github/workflows/unreal-build.yml` executa essa compilação quando existir runner self-hosted com label `unreal-5.9` e a variável `VAMPIRE_UNREAL_RUNNER_ENABLED=true`.
+
+## Controles iniciais
 
 | Ação | Tecla |
 |---|---|
@@ -38,12 +43,12 @@ Isto ainda não constitui uma build jogável validada. Não há mapa de produç�
 | Olhar na primeira pessoa | Mouse |
 | Pular | Espaço |
 | Alternar câmera | V |
-| Selecionar Humano/Vampiro/Lobisomem (atalho de protótipo) | 1 / 2 / 3 |
-| Solicitar ataque básico | F |
-| Solicitar habilidade de classe | Q |
+| Selecionar classe para teste | 1 / 2 / 3 |
+| Ataque básico | F |
+| Habilidade da classe | Q |
 
-As chamadas de ataque e habilidade são eventos Blueprint de integração; ainda não implementam dano, cooldown ou poderes. Os atalhos de seleção de classe são ferramentas de protótipo, não uma mecânica final de troca de classe.
+Os atalhos 1/2/3 são ferramentas de teste, não a mecânica final de seleção de personagem. A configuração inicial usa Axis/Action Mappings do projeto; a migração completa para Enhanced Input é tarefa técnica posterior.
 
 ## Renderização
 
-O preset inicial usa Deferred, Lumen, Nanite e Virtual Shadow Maps para avaliação desktop. Recursos devem receber perfis escaláveis e fallback. Não tratar a configuração inicial como benchmark nem como requisito final de hardware.
+O preset inicial usa Deferred, Lumen, Nanite e Virtual Shadow Maps para avaliação desktop. Criar perfis escaláveis/fallback e executar benchmarks na cena real. Não tratar as configurações atuais como benchmark ou requisito final de hardware.
