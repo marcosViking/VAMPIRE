@@ -14,7 +14,6 @@ var _show_view_model: bool = false
 
 func _ready() -> void:
 	_rebuild()
-	call_deferred("_build_view_model")
 
 
 func set_animation_speed(speed: float) -> void:
@@ -209,7 +208,7 @@ func _build_view_model() -> void:
 		return
 	var camera := player.get_node_or_null("FirstPersonPivot/FirstPersonCamera") as Camera3D
 	if camera == null:
-		call_deferred("_build_view_model")
+		push_warning("Câmera de primeira pessoa ainda não está disponível para o view model.")
 		return
 	if is_instance_valid(_view_model_root):
 		var old_parent := _view_model_root.get_parent()
