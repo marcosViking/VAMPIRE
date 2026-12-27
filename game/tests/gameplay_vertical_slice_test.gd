@@ -80,6 +80,10 @@ func _run() -> void:
 		return
 
 	var saved_xp: int = int(player.get("experience"))
+	if not _expect(bool(player.call("set_character_name", "Mara Vesper")), "Nome válido deve ser aceito."):
+		return
+	if not _expect(not bool(player.call("set_character_name", "   ")), "Nome vazio deve ser rejeitado."):
+		return
 	player.call("gain_experience", 120)
 	if not _expect(int(player.get("level")) >= 2, "Ganhar 100 XP deve avançar o nível."):
 		return
@@ -90,6 +94,8 @@ func _run() -> void:
 	if not _expect(bool(player.call("load_character", save_path)), "Carregar personagem deve retornar sucesso."):
 		return
 	if not _expect(player.get("character_class") == &"werewolf", "Load deve restaurar a classe salva."):
+		return
+	if not _expect(player.get("character_name") == "Mara Vesper", "Load deve restaurar o nome salvo."):
 		return
 	if not _expect(int(player.get("experience")) > saved_xp, "Load deve restaurar XP e progressão."):
 		return
