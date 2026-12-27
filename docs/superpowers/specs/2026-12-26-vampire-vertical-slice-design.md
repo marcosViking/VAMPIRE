@@ -1,0 +1,87 @@
+# Design — VAMPIRE Vertical Slice 0.2.0
+
+- **Data:** 2026-12-26
+- **Estado:** implementação autorizada pela solicitação “implemente tudo pendente”.
+- **Base:** Playtest 0.1.0, commit `ea28a9b42fba081ab8286567780a56a2cd42b3f4`.
+- **Branch:** `feat/vertical-slice-0.2.0`.
+- **Engine:** Godot 4.8.0, GDScript tipado, renderer Mobile.
+
+## Intenção
+
+Transformar a prova técnica de câmera/movimento numa primeira fatia vertical que possa ser jogada e avaliada: criar/selecionar uma das três classes, sobreviver a uma pequena missão numa arena, derrotar inimigos com combate e uma habilidade distinta, evoluir e salvar/retomar o personagem. A câmera isométrica e a primeira pessoa continuam a operar sobre a mesma entidade e o mesmo estado.
+
+## Abordagens consideradas
+
+1. **Continuar apenas com protótipos isolados:** baixo risco, mas não entrega uma sessão jogável nem valida o loop central.
+2. **Acumular todo o gameplay em `player_controller.gd`/ `main.gd`:** rápido no começo, mas mistura estado, combate, IA, save e apresentação e torna regressões difíceis.
+3. **Fatia vertical modular (escolhida):** perfil de personagem e persistência em módulos tipados; inimigo com IA própria; o controlador do jogador coordena locomoção/combate; HUD/objetivo ficam na cena principal. É o menor conjunto que testa um loop integrado sem criar arquitetura de produção prematura.
+
+## Experiência da versão
+
+```text
+VAMPIRE — DARK WORLD
+Missão: Limpe a arena
+Humano / Vampiro / Lobisomem     Nível 1 — XP 0/100
+Vida [██████████]                Recurso [███████]
+Inimigos restantes: 3
+
+WASD mover | Espaço pular | V câmera | F ataque | Q habilidade
+1/2/3 classe | C ficha | F5 salvar | F9 carregar
+```
+
+1. O jogador começa na arena com três Sentinelas Corrompidas.
+2. Move-se e alterna as duas câmeras sem duplicar personagem/estado.
+3. Ataque básico causa dano corpo a corpo.
+4. A habilidade de classe tem custo/efeito independente:
+   - **Humano — Disparo Tático:** golpe de precisão à distância contra o inimigo elegível mais próximo.
+   - **Vampiro — Toque Predatório:** dano próximo e recuperação de vida.
+   - **Lobisomem — Ruptura Feral:** dano em área e forma feral temporária que aumenta dano corpo a corpo.
+5. Cada inimigo derrotado concede experiência; ao atingir 100 XP o personagem sobe de nível, melhora atributos derivados e recupera parte dos recursos.
+6. A ficha mostra atributos/recursos; salvar/carregar preserva classe, nível, XP, vida, recurso e posição.
+7. Derrotar os três inimigos conclui a missão local.
+
+## Objetivos
+
+- Implementar um perfil tipado para as três classes, atributos e recursos.
+- Implementar inimigo 3D com vida, perseguição, ataque em alcance e morte.
+- Implementar ataque básico, habilidades por classe, custos, cooldowns, feedback e recompensa.
+- Implementar HUD com vida/recurso/XP/objetivo/alvo e painel de ficha.
+- Implementar missão curta, progressão e persistência local versionada.
+- Expandir os testes headless e CI para validar dano, habilidades, morte/XP, save/load, câmera e estado único.
+- Exportar uma build Windows debug de teste 0.2.0 após todos os checks passarem.
+
+## Não objetivos desta versão
+
+- Não tentar entregar todo o jogo comercial nem fingir que PRs 03–17 estão integralmente concluídas.
+- Não criar multiplayer público/servidor de produção, contas, matchmaking, reconexão, anti-cheat ou persistência online.
+- Não criar cinco mapas completos, modelos/rigs/animações finais, captura de movimento, áudio/voz ou dublagem.
+- Não reproduzir fórmulas, textos, fichas, listas, arte ou cenário protegido de terceiros.
+- Não afirmar benchmark/homologação em hardware físico sem executar nesses equipamentos.
+- Não mesclar PRs existentes nem publicar release de produção.
+
+## Arquitetura e contratos
+
+- `game/scripts/character_profile.gd`: classe `VampireCharacterProfile`, fornece defaults de classe, atributos e nomes de recursos.
+- `game/scripts/save_system.gd`: classe `VampireSaveSystem`, persiste payload versionado em `user://saves/character.cfg`, valida dados ao carregar.
+- `game/scripts/enemy_controller.gd`: classe `VampireEnemyController`, `health`, `take_damage(amount, source)`, sinal `died(enemy)`, IA de perseguição/ataque.
+- `game/scenes/enemy.tscn`: CharacterBody3D e colisão para sentinela.
+- `game/scripts/player_controller.gd`: permanece a entidade única; expõe `take_damage`, `attack_nearby`, `activate_class_ability`, `gain_experience`, `save_character`, `load_character`; emite sinais para HUD.
+- `game/scripts/main.gd`: arena, missão de três inimigos, HUD e ficha.
+- `game/tests/gameplay_vertical_slice_test.gd`: teste de integração headless.
+- Node tests verificam os contratos, a documentação e a execução do novo smoke test no workflow.
+
+## Limites e gates externos
+
+A decisão V5 é referência editorial interna somente para o domínio Vampiro. Humanos e Lobisomens mantêm regras originais. A licença/afiliações e os direitos de marcas, cenário e elementos identificadores de terceiros não são concedidos pela decisão editorial; os itens sem comprovação continuam bloqueados para publicação. A homologação da bíblia narrativa/ficha, revisão independente, visual em hardware e benchmark Mobile/Compatibility exigem evidência humana/externa. Multiplayer de produção exige arquitetura e validação dedicadas.
+
+## Critérios de aceite
+
+- [ ] Perfil das três classes fornece valores e atributos distintos e testáveis.
+- [ ] Jogador recebe dano, ataca inimigos e usa uma habilidade por classe com custos/efeitos corretos.
+- [ ] IA de inimigo persegue, ataca em alcance, morre e recompensa XP uma única vez.
+- [ ] HUD e ficha refletem o estado real do jogador e objetivo.
+- [ ] Progressão sobe de nível e atualiza atributos/recursos.
+- [ ] Save/load valida versão e preserva estado autorizado sem carregar recursos inválidos.
+- [ ] Testes Godot e Node, import, boot, smoke camera, gameplay e ENet aprovados na CI no SHA exato.
+- [ ] Build Windows 0.2.0 exportada, empacotada, com avisos e hashes.
+- [ ] Manual Windows, benchmark, revisão independente e gates legais registrados como pendentes quando não houver evidência.
