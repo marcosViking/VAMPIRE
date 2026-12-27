@@ -18,11 +18,12 @@ test("VAMPIRE contém documentos e controles mínimos de engenharia", async () =
   }
 });
 
-test("metadados identificam VAMPIRE e mantêm engine em avaliação", async () => {
+test("metadados identificam VAMPIRE e validam a engine aprovada", async () => {
   const pkg = JSON.parse(await readFile("package.json", "utf8"));
   const adr = await readFile("docs/decisions/ADR-0001-engine-selection.md", "utf8");
   assert.equal(pkg.name, "vampire-dark-world");
-  assert.match(adr, /Ainda não tomada/);
+  assert.match(adr, /Status:\*\* Aceita/i);
+  assert.match(adr, /Godot Engine 4\.8 é a engine oficial do VAMPIRE/i);
 });
 
 test("arquivo de ambiente de exemplo não contém credenciais", async () => {
@@ -35,7 +36,6 @@ test("validador estrutural existe e cobre arquivos obrigatórios", async () => {
   assert.match(validator, /requiredFiles/);
   assert.match(validator, /process\.exitCode/);
 });
-
 test("GitHub Actions fixa actions externas em SHAs imutáveis", async () => {
   const workflow = await readFile(".github/workflows/ci.yml", "utf8");
   const references = workflow
