@@ -108,12 +108,10 @@ void AVDWGameMode::BuildPrototypeArena()
     // GameMode when the authored campaign maps are introduced.
     TArray<AActor*> ExistingStarts;
     UGameplayStatics::GetAllActorsOfClass(World, APlayerStart::StaticClass(), ExistingStarts);
-    for (AActor* ExistingStart : ExistingStarts)
+    if (!ExistingStarts.IsEmpty())
     {
-        if (IsValid(ExistingStart))
-        {
-            ExistingStart->Destroy();
-        }
+        // Authored maps own their PlayerStart and geometry. Never replace or destroy them.
+        return;
     }
 
     UStaticMesh* Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
@@ -196,8 +194,8 @@ void AVDWGameMode::BuildPrototypeArena()
             FLinearColor(0.035f, 0.055f, 0.075f, 1.0f), false);
     }
 
-    APlayerStart* Start = World->SpawnActor<APlayerStart>(
-        APlayerStart::StaticClass(), FVector(0.0f, 0.0f, 98.0f), FRotator(0.0f, 0.0f, 0.0f));
+    World->SpawnActor<APlayerStart>(
+        APlayerStart::StaticClass(), FVector(0.0f, 0.0f, 98.0f), FRotator::ZeroRotator);
 
     SpawnTorch(World, FVector(-1950.0f, -1300.0f, 220.0f));
     SpawnTorch(World, FVector(1950.0f, -1300.0f, 220.0f));
