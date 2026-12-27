@@ -30,6 +30,7 @@ test("player owns shared health, resource, combat, class abilities, progression 
     /save_character\(/,
     /load_character\(/,
     /set_character_name\(/,
+    /_get_melee_damage\(/,
     /character_name/,
     /health_changed/,
     /resource_changed/,
@@ -41,6 +42,10 @@ test("player owns shared health, resource, combat, class abilities, progression 
   const save = await read("game/scripts/save_system.gd");
   assert.match(save, /display_name/);
   assert.match(save, /SAVE_VERSION: int = 2/);
+  assert.match(save, /func _is_number\(/);
+  assert.match(save, /typeof\(health_value\) \!= TYPE_FLOAT/);
+  const main = await read("game/scripts/main.gd");
+  assert.match(main, /_name_input\.text = String\(_player\.get\("character_name"\)\)/);
 });
 
 test("each class exposes a distinct original active ability and resource", async () => {
