@@ -115,6 +115,7 @@ func _process(delta: float) -> void:
 		if _feral_time_left <= 0.0:
 			is_feral_form = false
 			status_message.emit("A forma feral terminou.")
+	visual_root.call("set_feral_state", is_feral_form)
 
 	if is_alive and not is_feral_form:
 		var regen: float = float(_profile.get("resource_regen", 0.0))
@@ -457,6 +458,7 @@ func _apply_camera_mode() -> void:
 	# A malha de corpo inteiro é ocultada apenas na apresentação em primeira pessoa.
 	# O CharacterBody3D, a colisão e o estado continuam únicos.
 	visual_root.visible = not use_first_person
+	visual_root.call("set_first_person_visible", use_first_person)
 	Input.mouse_mode = (
 		Input.MOUSE_MODE_CAPTURED
 		if use_first_person
