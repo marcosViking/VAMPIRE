@@ -355,6 +355,7 @@ func _on_enemy_died(_enemy: Node3D) -> void:
 			var completion_xp := int(mission.get("completion_xp", 50))
 			_player.call("gain_experience", completion_xp)
 			_show_message("Missão concluída! Recompensa: %d XP. Pressione ENTER." % completion_xp)
+	_update_hud()
 
 
 func _unhandled_input(event: InputEvent) -> void:
