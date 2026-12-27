@@ -40,6 +40,8 @@ Esta entrega adiciona uma arena de combate original inspirada no fluxo de ação
 - HUD Canvas com vida, recurso, nível, XP, poções, alvo e objetivos.
 - Save/load de posição, personagem, progressão e quantidade de poções.
 
+Os salvamentos anteriores ao inventário (schema v1) são carregados com 3 poções de vida e 2 de recurso; os novos salvamentos usam schema v2 e gravam as quantidades atuais.
+
 ## Limites conhecidos
 
 - É uma fatia jogável de protótipo, não uma versão final comercial.
