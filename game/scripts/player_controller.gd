@@ -34,6 +34,7 @@ const SAVE_SYSTEM = preload("res://scripts/save_system.gd")
 
 var camera_mode: StringName = MODE_ISOMETRIC
 var character_class: StringName = CLASS_HUMAN
+var character_name: String = "Sobrevivente"
 var max_health: float = 115.0
 var health: float = 115.0
 var max_resource: float = 80.0
@@ -294,9 +295,23 @@ func gain_experience(amount: int) -> void:
 	resource_changed.emit(resource, max_resource, resource_name)
 
 
+func set_character_name(value: String) -> bool:
+	var normalized := value.strip_edges()
+	if normalized.length() < 2 or normalized.length() > 24:
+		return false
+	for index in range(normalized.length()):
+		var codepoint := normalized.unicode_at(index)
+		if codepoint < 32 or codepoint == 127:
+			return false
+	character_name = normalized
+	status_message.emit("Nome atualizado: %s." % character_name)
+	return true
+
+
 func save_character(file_path: String = DEFAULT_SAVE_PATH) -> bool:
 	var payload := {
 		"character_class": character_class,
+		"display_name": character_name,
 		"level": level,
 		"experience": experience,
 		"health": health,
@@ -316,6 +331,7 @@ func load_character(file_path: String = DEFAULT_SAVE_PATH) -> bool:
 		return false
 
 	character_class = selected_class
+	character_name = String(payload.display_name)
 	level = int(payload.level)
 	experience = int(payload.experience)
 	_apply_profile(PROFILE_SCRIPT.defaults_for(character_class), false)
@@ -335,6 +351,7 @@ func load_character(file_path: String = DEFAULT_SAVE_PATH) -> bool:
 
 func get_character_sheet() -> Dictionary:
 	return {
+		"character_name": character_name,
 		"class_name": _profile.get("class_name", "Desconhecida"),
 		"ability_name": ability_name,
 		"resource_name": resource_name,
