@@ -17,9 +17,9 @@ O jogador usa duas perspectivas no mesmo personagem e mundo:
 
 Classe e câmera são escolhas independentes. Alternar perspectivas não cria personagem, ficha, inventário ou progressão paralelos.
 
-## Playtest 0.2.0 — primeira fatia vertical
+## Visual Alpha 0.3.0 — reconstrução da primeira fatia vertical
 
-A branch `feat/vertical-slice-0.2.0` prepara a versão experimental Windows x86_64. A fatia vertical inclui:
+A branch `feat/visual-vertical-slice-0.3.0` prepara a reconstrução visual experimental Windows x86_64. A fatia vertical inclui:
 - perfil/atributos e recurso próprios para as três classes;
 - ataque básico e uma habilidade ativa original por classe;
 - três Sentinelas Corrompidas com perseguição, ataque, vida e morte;
@@ -30,7 +30,7 @@ A branch `feat/vertical-slice-0.2.0` prepara a versão experimental Windows x86_
 
 Humano usa Disparo Tático; Vampiro usa Toque Predatório; Lobisomem usa Ruptura Feral. O objetivo de teste é derrotar os três inimigos e salvar/retomar o personagem.
 
-A build é uma versão experimental de gameplay, não uma demo comercial nem multiplayer de produção. Ainda faltam modelos/rigs/animações/áudio finais, inventário/equipamentos, narrativa e mapas completos, IA avançada, servidor dedicado/contas/matchmaking, benchmark e homologação em hardware. Veja o [guia Playtest 0.2.0](docs/playtesting/PLAYTEST-0.2.0.md).
+A build é uma versão experimental de gameplay, não uma demo comercial nem multiplayer de produção. Ainda faltam modelos/rigs/animações/áudio finais, inventário/equipamentos, narrativa e mapas completos, IA avançada, servidor dedicado/contas/matchmaking, benchmark e homologação em hardware. Veja o [guia Playtest 0.3.0](docs/playtesting/PLAYTEST-0.3.0.md).
 
 ## Campanha — cinco territórios
 
@@ -38,7 +38,7 @@ A linha de campanha em `feat/campaign-five-maps` adiciona cinco capítulos, cinc
 
 ## Criação de personagem
 
-A criação completa seguirá ficha original organizada no formato Storyteller: conceito, atributos, habilidades, antecedentes, vantagens/defeitos, aparência, história e seções por classe. O painel de ficha 0.2.0 é um status funcional inicial, não o criador completo.
+A criação completa seguirá ficha original organizada no formato Storyteller: conceito, atributos, habilidades, antecedentes, vantagens/defeitos, aparência, história e seções por classe. O painel de ficha 0.3.0 é um status funcional inicial, não o criador completo.
 
 Consulte:
 - docs/narrative/universe-and-classes.md
@@ -52,7 +52,7 @@ Consulte:
 - **Conteúdo original:** narrativa, personagens, diálogos, missões, locais, regras e assets criados pelo projeto.
 - **Domínio separado:** V5 é referência interna somente para Vampiros; Humanos e Lobisomens usam sistemas originais.
 - **Uma ficha, duas câmeras:** perspectiva não cria personagens ou estados paralelos.
-- **Multiplayer seguro:** o servidor deve validar dano, recursos, inventário, progressão e estado persistente; a fatia 0.2.0 ainda é single-player local.
+- **Multiplayer seguro:** o servidor deve validar dano, recursos, inventário, progressão e estado persistente; a fatia 0.3.0 ainda é single-player local.
 - **Evidência antes de conclusão:** distinguir especificado, implementado, testado e homologado.
 
 ## Desenvolvimento
