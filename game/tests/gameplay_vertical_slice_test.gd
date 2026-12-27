@@ -27,6 +27,14 @@ func _run() -> void:
 	root.add_child(player)
 	await process_frame
 
+	var ai_enemy := _spawn_enemy(Vector3(0.0, 0.0, -4.0))
+	var health_before_ai := float(player.get("health"))
+	await create_timer(2.4).timeout
+	if not _expect(float(player.get("health")) < health_before_ai, "Sentinela deve perseguir e atingir o jogador dentro do alcance."):
+		return
+	await _clear_enemies()
+	player.set("health", player.get("max_health"))
+
 	var melee_target := _spawn_enemy(Vector3(0.0, 0.0, -1.4))
 	var initial_melee_health: float = float(melee_target.get("health"))
 	player.call("attack_nearby")
