@@ -69,6 +69,10 @@ test("protótipo multiplayer autoritativo rejeita entrada vertical e vetores for
   assert.match(dedicated, /0\.0\.0\.0/);
   assert.match(serverScene, /dedicated_server\.gd/);
   assert.match(harness, /EXPECTED_CLIENTS: int = 2/);
+  assert.match(harness, /ENET_CHANNELS: int = 2/);
+  assert.match(harness, /create_server\(port, MAX_CLIENTS, ENET_CHANNELS\)/);
+  assert.match(harness, /create_client\(address, port, ENET_CHANNELS\)/);
+  assert.match(harness, /_try_finish_server_after_replication\(\)\s*\n\s*return/);
   assert.match(workflow, /run_network_smoke\.sh/);
 });
 
