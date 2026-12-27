@@ -11,7 +11,6 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var world := WORLD_SCRIPT.new() as Node3D
-	root.add_child(world)
 	world.call("build_region", {
 		"id": "gothic_city",
 		"name": "Cidade Velha de Santa Bruma",
@@ -20,8 +19,6 @@ func _run() -> void:
 		"accent_color": "#a52f48",
 		"light_color": "#d8a66c"
 	}, {"id": "sb-01", "title": "Ecos no Campanário"})
-	await process_frame
-
 	for required_node in [
 		"Ground/WetCobblestone",
 		"CathedralNave",
@@ -89,7 +86,7 @@ func _run() -> void:
 
 	enemy.queue_free()
 	player.queue_free()
-	world.queue_free()
+	world.free()
 	await process_frame
 	print("PASS: ambiente gótico, materiais, HUD-ready actors, três classes, viewmodels e Sentinela.")
 	quit(0)
