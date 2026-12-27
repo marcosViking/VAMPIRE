@@ -16,7 +16,7 @@ A decisão editorial não declara licença, parceria ou afiliação oficial. Dir
 |---|---|
 | PR #1 — Narrativa e conteúdo | Base documental, classes, ficha original e governança de conteúdo. |
 | PR #2 — Direção visual e engine | Primeira decisão Godot e protótipo de duas câmeras; decisão de engine agora substituída pela ADR-0001. |
-| PR #4 — Fatia vertical Godot 0.2.0 | Combate local, habilidades iniciais, inimigos, missão, HUD, progressão e save/load. |
+| PR #4 — Fatia vertical Godot 0.2.0 | Combate local, habilidades iniciais, inimigos, missão, HUD, progressão e save/load. Este marco é o protótipo Godot legado preservado como referência. |
 | PR #8 — Visual Alpha 0.3.0 | Reconstrução gótica procedural e representação de classes no protótipo legado. Não é arte final. |
 | Migração UE 5.9 | Nova linha oficial; bootstrap C++ criado, ainda não compilado no Unreal Editor. |
 
