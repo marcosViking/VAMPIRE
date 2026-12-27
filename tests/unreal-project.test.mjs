@@ -182,3 +182,28 @@ test("damage application translation units explicitly include UDamageType", asyn
   assert.match(player, /UDamageType::StaticClass\(\)/);
   assert.match(enemy, /UDamageType::StaticClass\(\)/);
 });
+
+
+test("player initialization avoids Blueprint events in the native constructor", async () => {
+  const source = await read("Unreal/Source/VampireDarkWorld/Private/VDWCharacter.cpp");
+  const constructor = source.slice(
+    source.indexOf("AVDWCharacter::AVDWCharacter()"),
+    source.indexOf("void AVDWCharacter::PossessedBy")
+  );
+  assert.doesNotMatch(constructor, /BP_On[A-Za-z]+\(/);
+  assert.match(source, /void AVDWCharacter::BeginPlay\(\)[\s\S]*?ApplyClassProfile\(true, false\)/);
+});
+
+test("switching from isometric to FPS synchronizes controller yaw", async () => {
+  const source = await read("Unreal/Source/VampireDarkWorld/Private/VDWCharacter.cpp");
+  assert.match(source, /SetControlRotation\(FRotator\(LookPitch, GetActorRotation\(\)\.Yaw, 0\.0f\)\)/);
+  assert.match(source, /static_cast<uint8>\(NewMode\) > static_cast<uint8>\(EVDWCameraMode::FirstPerson\)/);
+});
+
+test("save/load rejects invalid paths and restores clean movement state", async () => {
+  const source = await read("Unreal/Source/VampireDarkWorld/Private/VDWCharacter.cpp");
+  assert.match(source, /SlotName\.Contains\(TEXT\("\/")\)/);
+  assert.match(source, /CharacterLocation\.X/);
+  assert.match(source, /HealthPotions > 20/);
+  assert.match(source, /CommandTarget\.Reset\(\);[\s\S]*?MoveDestination = FVector::ZeroVector;[\s\S]*?bHasMoveDestination = false;/);
+});
