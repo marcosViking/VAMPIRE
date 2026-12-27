@@ -1,64 +1,60 @@
-# VAMPIRE — DARK WORLD | Unreal Engine 5.9
+# Unreal prototype — primeira fatia jogável
 
-Este é o projeto oficial do cliente 3D. Abra `VampireDarkWorld.uproject` pelo Epic Games Launcher/Unreal Editor 5.9.
+## Objetivo
 
-## Estado do código
+Esta entrega adiciona uma arena de combate original inspirada no fluxo de ação isométrico de ARPGs clássicos: clicar para deslocar/selecionar um inimigo, aproximar-se, atacar, usar habilidades, recolher poções e ganhar experiência. Não reproduz mapas, personagens, arte, áudio ou textos de Diablo II.
 
-O bootstrap e a primeira passagem C++ incluem:
-- módulo `VampireDarkWorld`, Game/Editor targets e `AVDWGameMode`;
-- `AVDWCharacter`, um único Pawn com câmera isométrica ortográfica e primeira pessoa;
-- céu HDR dinâmico inicial com Sky Atmosphere, sol direcional físico e Sky Light com captura em tempo real;
-- perfis das três classes, atributos, saúde, recursos, regeneração e identidade de habilidade;
-- ataque básico e habilidades iniciais por classe: Disparo Tático, Toque Predatório e Ruptura Feral;
-- cooldowns, custos, cura vampírica, estado feral e multiplicador de dano;
-- inimigo com perseguição direta simples, ataque, vida, morte e recompensa de XP;
-- progressão de nível e save/load local com schema versionado.
+## Como executar no Unreal Engine 5.9
 
-**Ainda não é uma build jogável validada.** O código-fonte ainda precisa ser compilado no Unreal Engine 5.9. Não há mapa de produção, Blueprint final, meshes esqueléticas, rigs/animações, HUD/UMG, campanha portável nem arte final. O inimigo atual não usa NavMesh; sua perseguição direta é um protótipo para uma arena aberta.
+1. Abra o projeto `Unreal/VampireDarkWorld.uproject`.
+2. Gere os arquivos de projeto C++ se o Unreal solicitar.
+3. Compile `VampireDarkWorldEditor` em Win64 / Development.
+4. Abra um nível vazio ou um nível de teste sem `PlayerStart` e pressione Play.
+5. O GameMode gera automaticamente o blockout de Santa Bruma, o ponto de início, quatro inimigos, tochas e poções. Se o nível já tiver um `PlayerStart`, ele é tratado como um nível autoral e o blockout automático não será criado.
+6. Compile também o target Game antes de empacotar.
 
-## Céu e iluminação HDR
+## Controles
 
-O `AVDWGameMode` cria um ambiente atmosférico quando o mapa ainda não contém atores de céu/iluminação:
-- `SkyAtmosphere` para dispersão atmosférica e gradiente do céu;
-- `DirectionalLight` configurada como sol atmosférico, com intensidade física e temperatura de cor;
-- `SkyLight` móvel com captura em tempo real para iluminação indireta do ambiente.
-
-Cada tipo de ator é verificado separadamente: o bootstrap preserva os que já existem no mapa e cria somente os que faltam. O renderer habilita Sky Atmosphere e o caminho de Volumetric Clouds, mas nuvens visíveis ainda exigem um ator `VolumetricCloud` com material volumétrico configurado no Editor. A lua, o céu dramático avermelhado, a névoa e a exposição artística também dependem da composição e dos assets do mapa. Esta implementação é um céu atmosférico HDR dinâmico, não uma panorâmica HDRI importada; ainda precisa de compilação C++ e validação visual no Unreal Editor 5.9.
-
-## Ambiente de desenvolvimento
-
-- Unreal Engine 5.9 instalado pelo Epic Games Launcher ou distribuição autorizada.
-- Windows 10 22H2 ou Windows 11, conforme a matriz de suporte da versão.
-- Visual Studio 2022 17.14+ ou Visual Studio 2026 18.0+, com MSVC e Windows SDK compatíveis; Rider também é suportado.
-- Recomendação do fabricante: 32 GB RAM e GPU DirectX 12 com 8 GB ou mais de VRAM. O orçamento mínimo do jogo ainda depende de benchmark.
-
-## Compilação
-
-1. Instale Unreal Engine 5.9 e o toolchain C++ correspondente.
-2. Abra `VampireDarkWorld.uproject`.
-3. Gere os arquivos de projeto C++ quando solicitado.
-4. Compile `VampireDarkWorldEditor` em Win64/Development.
-5. Compile `VampireDarkWorld` em Win64/Development.
-6. Crie um mapa de teste e defina `AVDWGameMode`.
-7. Crie um Blueprint derivado de `AVDWCharacter` e outro de `AVDWEnemyCharacter`; atribua meshes e materiais licenciados/originais.
-8. Registre logs, versão completa da engine e commit.
-
-A workflow `.github/workflows/unreal-build.yml` executa essa compilação quando existir runner self-hosted com label `unreal-5.9` e a variável `VAMPIRE_UNREAL_RUNNER_ENABLED=true`.
-
-## Controles iniciais
-
-| Ação | Tecla |
+| Entrada | Ação |
 |---|---|
-| Mover | WASD |
-| Olhar na primeira pessoa | Mouse |
-| Pular | Espaço |
-| Alternar câmera | V |
-| Selecionar classe para teste | 1 / 2 / 3 |
-| Ataque básico | F |
-| Habilidade da classe | Q |
+| Clique esquerdo no chão | Caminhar até o ponto |
+| Clique esquerdo no inimigo | Selecionar e perseguir; atacar automaticamente ao entrar no alcance |
+| Clique direito | Habilidade da classe |
+| F | Ataque corpo a corpo |
+| Q | Habilidade da classe |
+| 1 / 2 / 3 | Humano / Vampiro / Lobisomem |
+| 4 / 5 | Poção de vida / poção de recurso |
+| Mouse wheel | Zoom isométrico |
+| WASD | Movimento direto |
+| V | Alternar câmera isométrica / primeira pessoa |
+| F5 / F9 | Salvar / carregar personagem |
 
-Os atalhos 1/2/3 são ferramentas de teste, não a mecânica final de seleção de personagem. A configuração inicial usa Axis/Action Mappings do projeto; a migração completa para Enhanced Input é tarefa técnica posterior.
+## Loop de jogo implementado
 
-## Renderização
+- Arena de blockout com piso, perímetro, colunas, fog e iluminação atmosférica.
+- Personagem visível por meshes básicos do próprio Unreal; silhuetas provisórias, sem rig ou animação final.
+- Quatro inimigos com perseguição direta, ataques, vida, morte e recompensa de XP.
+- Clique para mover/selecionar alvo, perseguição automática e ataque ao aproximar.
+- Três perfis de classe e habilidades já presentes: Disparo Tático, Toque Predatório e Ruptura Feral.
+- Poções de vida/recurso, recolhimento por contato e drops probabilísticos dos inimigos.
+- HUD Canvas com vida, recurso, nível, XP, poções, alvo e objetivos.
+- Save/load de posição, personagem, progressão e quantidade de poções.
 
-O preset inicial usa Deferred, Lumen, Nanite e Virtual Shadow Maps para avaliação desktop. Criar perfis escaláveis/fallback e executar benchmarks na cena real. Não tratar as configurações atuais como benchmark ou requisito final de hardware.
+## Limites conhecidos
+
+- É uma fatia jogável de protótipo, não uma versão final comercial.
+- O cenário usa primitivas básicas do Unreal, não o kit artístico final de Santa Bruma.
+- A perseguição e o clique-para-mover funcionam apenas em espaço aberto; não há NavMesh, desvio inteligente de obstáculos ou pathfinding ainda.
+- Inimigos usam proxies estáticos e não têm skeletal mesh, rig, animações ou comportamento tático.
+- HUD usa Canvas C++ como interface funcional inicial; não é ainda o HUD UMG de produção.
+- Não há inventário/equipamentos, árvore de habilidades, campanha, diálogos, multiplayer ou menus completos.
+- A câmera alternativa em primeira pessoa continua experimental e não tem animações de braços/armas.
+- Esta mudança ainda precisa de compilação UHT/UBT com UE 5.9 e validação visual/runtime. A CI de Node valida contratos de fonte, não substitui a build da Unreal.
+
+## Próxima fase
+
+1. Executar a build nativa em runner Windows com UE 5.9.
+2. Homologar input, colisões, câmera, combate, drops e salvamento dentro do Editor.
+3. Integrar meshes/rigs/animações originais/licenciados e kit gótico PBR.
+4. Trocar perseguição direta por NavMesh e AIController.
+5. Evoluir HUD Canvas para UMG e acrescentar inventário/equipamentos/campanha.
