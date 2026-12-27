@@ -43,6 +43,7 @@ test("repository clearly distinguishes Unreal bootstrap from legacy Godot protot
   const readme = await read("README.md");
   const oldGame = await read("game/README.md");
   const migration = await read("docs/production/UNREAL-MIGRATION-PLAN.md");
+  const licenseNotice = await read("THIRD_PARTY_NOTICES/UNREAL_ENGINE.txt");
   assert.match(readme, /Unreal Engine 5\.9 é a engine oficial/i);
   assert.match(oldGame, /cliente legado/i);
   assert.match(migration, /não é uma fatia vertical jogável/i);
