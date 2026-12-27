@@ -70,3 +70,12 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# Unreal Engine generated files
+*.vcxproj
+*.vcxproj.filters
+*.VC.db
+*.opendb
+*.sdf
+*.opensdf
+*.sln.DotSettings.user
