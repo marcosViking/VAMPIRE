@@ -10,7 +10,8 @@ A fundação documental é complementada por uma primeira fatia vertical single-
 - **Domínio local:** perfil e atributos das classes, vida, recursos, dano, cooldown, progressão e objetivos da sessão.
 - **Inimigo:** entidade própria com vida, perseguição, ataque em alcance, morte idempotente e recompensa.
 - **Persistência local:** SaveSystem com schema versionado, validação de classe/valores/posição e arquivo `user://`.
-- **Backend futuro:** identidade, sessão, autoridade multiplayer, persistência online e sincronização; fora da build 0.2.0.
+- **Servidor dedicado experimental:** export Linux headless que inicia somente o harness ENet de smoke e aceita dois clientes para validar conexão, rejeição de input inválido e sequência/posição autoritativa. Não hospeda a missão nem replica combate do jogo.
+- **Backend futuro:** identidade, sessão, autoridade multiplayer de gameplay, persistência online e sincronização; fora da build 0.2.0.
 - **Conteúdo e assets:** modelos, rigs, animações, áudio, UI, texto e manifests com origem/licença registrada.
 - **Ferramentas e qualidade:** importação, validação, testes, profiling e pipeline de build.
 
@@ -31,4 +32,4 @@ Input → validação do jogador → ataque/habilidade → alvo inimigo → dano
 
 Input do cliente → validação de formato → comando ao servidor → autorização e validação de regras → atualização autoritativa/transacional → evento do resultado → atualização dos clientes.
 
-A prova ENet do protótipo é independente; não transforma a gameplay 0.2.0 em multiplayer nem prova autenticação, reconexão, persistência online ou escala.
+O harness de dois clientes e o executável Linux dedicado validam apenas o transporte ENet e a autoridade de um round-trip sintético. Não transformam a gameplay 0.2.0 em multiplayer e não provam autenticação, combate sincronizado, reconexão, persistência online, segurança de sessão ou escala.
