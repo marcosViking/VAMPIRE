@@ -79,6 +79,17 @@ A decisão editorial V5/conteúdo original não representa licença, parceria ou
 - [ ] Revisão independente, teste visual interativo e aprovação de gameplay.
 - [ ] Substituir greybox por arte final, desenvolver IA/padrões exclusivos para chefes e conteúdo narrativo interativo.
 
+## Visual Alpha 0.3.0 — primeira passagem
+
+- [x] Estabelecer o kit reutilizável de materiais, geometria arquitetônica e iluminação gótica procedural.
+- [x] Reconstruir a Cidade Velha como primeira região demonstrativa.
+- [x] Dar identidade visual mais detalhada às três classes, com view models de primeira pessoa.
+- [x] Redesenhar a Sentinela Corrompida e apresentar visualmente o estado feral do Lobisomem.
+- [x] Adicionar teste de apresentação visual à CI e ao pipeline de build.
+- [ ] Produzir e integrar modelos 3D finais, rigs e animações esqueléticas.
+- [ ] Levar o mesmo nível de acabamento às outras quatro regiões.
+- [ ] Fazer inspeção gráfica manual, benchmark e homologação em hardware-alvo.
+
 ## Fase 2 — Expansão da fatia vertical
 
 - [ ] Criador completo de ficha para cada classe e validação editorial.
