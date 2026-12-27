@@ -1,8 +1,12 @@
 #include "VDWEnemyCharacter.h"
 
 #include "VDWCharacter.h"
+#include "VDWWorldPickup.h"
+#include "Components/StaticMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "UObject/ConstructorHelpers.h"
 
 AVDWEnemyCharacter::AVDWEnemyCharacter()
 {
@@ -13,6 +17,38 @@ AVDWEnemyCharacter::AVDWEnemyCharacter()
     GetCharacterMovement()->RotationRate = FRotator(0.0f, 420.0f, 0.0f);
     GetCharacterMovement()->MaxWalkSpeed = ChaseSpeed;
     GetCharacterMovement()->BrakingDecelerationWalking = 1200.0f;
+
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BodyMeshAsset(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> HeadMeshAsset(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> ShapeMaterial(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
+
+    BodyVisual = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("EnemyBodyVisual"));
+    BodyVisual->SetupAttachment(GetRootComponent());
+    BodyVisual->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    BodyVisual->SetCanEverAffectNavigation(false);
+    if (BodyMeshAsset.Succeeded())
+    {
+        BodyVisual->SetStaticMesh(BodyMeshAsset.Object);
+        BodyVisual->SetRelativeLocation(FVector(0.0f, 0.0f, -12.0f));
+        BodyVisual->SetRelativeScale3D(FVector(0.65f, 0.65f, 0.95f));
+    }
+
+    HeadVisual = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("EnemyHeadVisual"));
+    HeadVisual->SetupAttachment(GetRootComponent());
+    HeadVisual->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    HeadVisual->SetCanEverAffectNavigation(false);
+    if (HeadMeshAsset.Succeeded())
+    {
+        HeadVisual->SetStaticMesh(HeadMeshAsset.Object);
+        HeadVisual->SetRelativeLocation(FVector(0.0f, 0.0f, 62.0f));
+        HeadVisual->SetRelativeScale3D(FVector(0.48f, 0.48f, 0.48f));
+    }
+
+    if (ShapeMaterial.Succeeded())
+    {
+        BodyVisual->SetMaterial(0, ShapeMaterial.Object);
+        HeadVisual->SetMaterial(0, ShapeMaterial.Object);
+    }
 }
 
 void AVDWEnemyCharacter::BeginPlay()
@@ -20,6 +56,16 @@ void AVDWEnemyCharacter::BeginPlay()
     Super::BeginPlay();
     Health = MaxHealth;
     GetCharacterMovement()->MaxWalkSpeed = ChaseSpeed;
+
+    if (UMaterialInstanceDynamic* Material = BodyVisual->CreateAndSetMaterialInstanceDynamic(0))
+    {
+        Material->SetVectorParameterValue(TEXT("Color"), FLinearColor(0.26f, 0.035f, 0.045f, 1.0f));
+    }
+    if (UMaterialInstanceDynamic* Material = HeadVisual->CreateAndSetMaterialInstanceDynamic(0))
+    {
+        Material->SetVectorParameterValue(TEXT("Color"), FLinearColor(0.12f, 0.075f, 0.065f, 1.0f));
+    }
+
     BP_OnEnemyHealthChanged(Health, MaxHealth);
 }
 
@@ -75,7 +121,7 @@ float AVDWEnemyCharacter::TakeDamage(float DamageAmount, const FDamageEvent& Dam
     }
 
     const float AppliedDamage = FMath::Min(Health, DamageAmount);
-    Health = FMath::Max(0.0f, Health - DamageAmount);
+    Health = FMath::Max(0.0f, Health - AppliedDamage);
     BP_OnEnemyHealthChanged(Health, MaxHealth);
 
     if (Health <= 0.0f)
@@ -95,6 +141,22 @@ float AVDWEnemyCharacter::TakeDamage(float DamageAmount, const FDamageEvent& Dam
         {
             Killer->GainExperience(ExperienceReward);
         }
+
+        if (GetWorld() && FMath::FRand() <= 0.65f)
+        {
+            const EVDWPickupType DropType = FMath::RandBool()
+                ? EVDWPickupType::HealthPotion : EVDWPickupType::ResourcePotion;
+            AVDWWorldPickup* Pickup = GetWorld()->SpawnActor<AVDWWorldPickup>(
+                AVDWWorldPickup::StaticClass(),
+                GetActorLocation() + FVector(0.0f, 0.0f, 35.0f),
+                FRotator::ZeroRotator);
+            if (Pickup)
+            {
+                Pickup->PickupType = DropType;
+            }
+        }
+
+        SetLifeSpan(2.0f);
     }
 
     return AppliedDamage;
