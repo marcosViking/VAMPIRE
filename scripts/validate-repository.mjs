@@ -14,6 +14,7 @@ const requiredFiles = [
   "docs/decisions/ADR-0001-engine-selection.md",
   "docs/decisions/ADR-0002-narrative-baseline.md",
   "docs/production/roadmap.md",
+  "docs/campaign/CAMPAIGN-15-MISSIONS.md",
   "docs/production/PR-003.md",
   "docs/production/release-process.md",
   "docs/quality/definition-of-done.md",
@@ -26,9 +27,13 @@ const requiredFiles = [
   "game/scripts/save_system.gd",
   "game/scripts/enemy_controller.gd",
   "game/scripts/dedicated_server.gd",
+  "game/scripts/campaign_catalog.gd",
+  "game/scripts/campaign_director.gd",
+  "game/scripts/campaign_world.gd",
   "game/scenes/enemy.tscn",
   "game/scenes/dedicated_server.tscn",
   "game/tests/gameplay_vertical_slice_test.gd",
+  "game/tests/campaign_system_test.gd",
   "scripts/build-playtest.sh",
   "scripts/run_dedicated_server_smoke.sh",
   "THIRD_PARTY_NOTICES/GODOT_LICENSE.txt",
@@ -36,12 +41,13 @@ const requiredFiles = [
   "tests/narrative-governance.test.mjs",
   "tests/repository-foundation.test.mjs",
   "tests/playtest-release.test.mjs",
-  "tests/gameplay-vertical-slice.test.mjs"
+  "tests/gameplay-vertical-slice.test.mjs",
+  "tests/campaign-system.test.mjs"
 ];
 
 const requiredDirectories = [
   ".github", "assets", "backend", "config", "docs",
-  "docs/playtesting", "game", "scripts", "tests",
+  "docs/playtesting", "docs/campaign", "game", "scripts", "tests",
   "tools", "THIRD_PARTY_NOTICES"
 ];
 

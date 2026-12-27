@@ -8,6 +8,7 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     branches:
       - release/playtest-0.1.0
+      - feat/vertical-slice-0.2.0
   workflow_dispatch:
 
 permissions:
@@ -66,6 +67,9 @@ jobs:
 
       - name: Run gameplay vertical slice smoke test
         run: godot --headless --path game --script res://tests/gameplay_vertical_slice_test.gd
+
+      - name: Run campaign system smoke test
+        run: godot --headless --path game --script res://tests/campaign_system_test.gd
 
       - name: Boot main scene in headless mode
         run: godot --headless --path game --quit-after 8

@@ -5,6 +5,7 @@ const PLAYER_SCENE: PackedScene = preload("res://scenes/player.tscn")
 const ENEMY_SCENE: PackedScene = preload("res://scenes/enemy.tscn")
 const MAIN_SCENE: PackedScene = preload("res://scenes/main.tscn")
 const SAVE_SYSTEM = preload("res://scripts/save_system.gd")
+const CAMPAIGN_DIRECTOR_SCRIPT = preload("res://scripts/campaign_director.gd")
 
 
 func _initialize() -> void:
@@ -236,6 +237,10 @@ func _run() -> void:
 	player.queue_free()
 	await process_frame
 
+	var campaign_reset := CAMPAIGN_DIRECTOR_SCRIPT.new() as Node
+	campaign_reset.call("reset_progress")
+	campaign_reset.free()
+
 	var main_scene := MAIN_SCENE.instantiate() as Node3D
 	if not _expect(main_scene != null, "A cena principal precisa instanciar."):
 		return
@@ -289,8 +294,20 @@ func _run() -> void:
 	var objective_label := main_scene.get("_objective_label") as Label
 	if not _expect(objective_label.text.contains("MISSÃO CONCLUÍDA"), "HUD deve refletir a conclusão da missão."):
 		return
+	var campaign_director := main_scene.get("_campaign") as Node
+	if not _expect(int(campaign_director.get("current_mission_index")) == 0, "Concluir uma missão não pode pular automaticamente."):
+		return
+	main_scene.call("_advance_campaign")
+	await process_frame
+	if not _expect(int(campaign_director.get("current_mission_index")) == 1, "ENTER deve avançar para a segunda missão."):
+		return
+	if not _expect(not bool(main_scene.get("mission_completed")), "A próxima missão deve começar em estado ativo."):
+		return
+	if not _expect(get_nodes_in_group("enemies").size() == 4, "A segunda missão deve carregar quatro inimigos."):
+		return
 
-	print("PASS: gameplay, IA, ficha/HUD, missão, progressão, persistência e save/load.")
+	print("PASS: gameplay, IA, HUD/ficha, missão, campanha, progressão e save/load.")
+	campaign_director.call("reset_progress")
 	main_scene.queue_free()
 	await process_frame
 	quit(0)
