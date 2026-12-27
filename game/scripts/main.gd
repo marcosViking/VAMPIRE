@@ -333,6 +333,8 @@ func _save_character() -> void:
 
 func _load_character() -> void:
 	if is_instance_valid(_player) and bool(_player.call("load_character")):
+		if is_instance_valid(_name_input):
+			_name_input.text = String(_player.get("character_name"))
 		_show_message("Personagem carregado.")
 	else:
 		_show_message("Save não encontrado ou inválido.")
