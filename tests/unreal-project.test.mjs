@@ -49,5 +49,5 @@ test("repository clearly distinguishes Unreal bootstrap from legacy Godot protot
   assert.match(migration, /ainda não é uma fatia vertical jogável/i);
   assert.match(migration, /build real do Unreal 5\.9/i);
   assert.match(licenseNotice, /EULA/i);
-  assert.doesNotMatch(licenseNotice, /MIT license/);
+  assert.match(licenseNotice, /not distributed under the MIT license/i);
 });
