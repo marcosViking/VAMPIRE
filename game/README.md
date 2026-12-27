@@ -24,7 +24,7 @@ Requer Godot **4.8.0 stable**.
     godot --editor --path game
     godot --path game
 
-Controles legados: WASD mover; Espaço pular; V alternar câmera; 1/2/3 selecionar classe de teste; F atacar; Q habilidade; C ficha; F5 salvar; F9 carregar.
+No protótipo legado, a troca de classe preserva a proporção atual de vida e recurso, mantém os cooldowns ativos e conserva nível/XP. Isso é comportamento do protótipo, não a especificação final de troca de classe.\n\nControles legados: WASD mover; Espaço pular; V alternar câmera; 1/2/3 selecionar classe de teste; F atacar; Q habilidade; C ficha; F5 salvar; F9 carregar.
 
 ## Estado e limitações
 
