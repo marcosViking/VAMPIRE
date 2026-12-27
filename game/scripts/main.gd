@@ -323,7 +323,7 @@ func _update_hud() -> void:
 			chapter_number, chapter_title, mission_title
 		]
 	else:
-		_objective_label.text = "CAPÍTULO %d/5 • %s | MISSÃO %d/3: %s | Alvos: %d" % [
+		_objective_label.text = "CAPÍTULO %d/5 • %s | MISSÃO %d/3: %s | Inimigos restantes: %d" % [
 			chapter_number, chapter_title, chapter_mission, mission_title, remaining
 		]
 

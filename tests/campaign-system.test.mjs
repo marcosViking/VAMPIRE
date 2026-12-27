@@ -13,14 +13,14 @@ test("campaign catalog has five regions and fifteen original missions", async ()
   for (const key of [
     "gothic_city", "modern_metropolis", "residential_district",
     "industrial_district", "supernatural_territory"
-  ]) assert.ok(catalog.includes(key), \`region missing: \${key}\`);
+  ]) assert.ok(catalog.includes(key));
   for (const title of [
     "Ecos no Campanário", "O Pátio dos Juramentos", "A Última Badalada",
     "Neon sem Pulso", "Linha Morta", "O Farol de Vidro",
     "Janelas que Observam", "O Quarteirão Silencioso", "A Casa sob as Raízes",
     "Caldeiras em Vigília", "Esteira dos Condenados", "O Forno que Respira",
     "A Margem do Véu", "O Labirinto Invertido", "O Coração de Cinza"
-  ]) assert.ok(catalog.includes(title), \`mission missing: \${title}\`);
+  ]) assert.ok(catalog.includes(title));
 });
 
 test("campaign director validates progression and persists separately from character save", async () => {
@@ -37,7 +37,7 @@ test("five distinct procedural region builders include physics boundaries", asyn
   for (const name of [
     "_build_gothic_city", "_build_modern_metropolis", "_build_residential_district",
     "_build_industrial_district", "_build_supernatural_territory"
-  ]) assert.ok(world.includes(name), \`map builder missing: \${name}\`);
+  ]) assert.ok(world.includes(name));
   assert.match(world, /StaticBody3D/);
   assert.match(world, /CollisionShape3D/);
 });
