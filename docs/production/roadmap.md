@@ -71,8 +71,9 @@ A decisão V5/conteúdo original não representa licença, parceria ou afiliaç�
 - [x] XP, nível e recompensa por conclusão.
 - [x] HUD e painel de ficha com status/atributos.
 - [x] Save/load local com schema e validação.
-- [ ] CI completa no HEAD final incluindo smoke de gameplay e dois clientes ENet.
-- [ ] Export Windows 0.2.0, Linux headless smoke-server, manifestos e SHA-256 verificados.
+- [x] CI completa no HEAD final incluindo smoke de gameplay e dois clientes ENet.
+- [x] Export Windows 0.2.0 e Linux headless smoke-server, manifestos e SHA-256 verificados no HEAD `2635a09fdab708c2913061dde32d41bb5246ea27`.
+- [ ] Teste manual em Windows físico e benchmark Mobile/Compatibility no hardware definido.
 - [ ] Teste manual em Windows físico.
 
 ## Fase 2 — Expansão da fatia vertical
