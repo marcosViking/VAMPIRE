@@ -152,7 +152,7 @@ float AVDWEnemyCharacter::TakeDamage(float DamageAmount, const FDamageEvent& Dam
                 FRotator::ZeroRotator);
             if (Pickup)
             {
-                Pickup->PickupType = DropType;
+                Pickup->SetPickupType(DropType);
             }
         }
 
