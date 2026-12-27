@@ -1,35 +1,47 @@
-# Visão de arquitetura
+# Visão de arquitetura — Unreal Engine 5.9
 
-## Estado
+## Estado atual da migração
 
-A fundação documental é complementada por uma primeira fatia vertical single-player na Godot 4.8.0. A gameplay 0.2.0 implementa perfil, combate local, inimigos, missão, HUD, progressão e save/load. Ainda não é arquitetura multiplayer de produção.
+A engine oficial é Unreal Engine 5.9. O diretório `Unreal/` contém o descritor do projeto, targets C++, um módulo inicial, o Pawn com duas câmeras e configuração de input/renderização.
 
-## Limites
+**Ainda não é uma fatia vertical jogável.** O projeto ainda precisa ser aberto e compilado no editor Unreal 5.9, receber um mapa inicial, assets importados, Blueprint de apresentação, animações, inimigos e sistemas de gameplay. O código Godot em `game/` é legado temporário e serve apenas como referência de comportamento até a paridade.
 
-- **Cliente de jogo:** câmeras, apresentação, input, movimento, HUD, feedback, efeitos e interação local.
-- **Domínio local:** perfil e atributos das classes, vida, recursos, dano, cooldown, progressão e objetivos da sessão.
-- **Inimigo:** entidade própria com vida, perseguição, ataque em alcance, morte idempotente e recompensa.
-- **Persistência local:** SaveSystem com schema versionado, validação de classe/valores/posição e arquivo `user://`.
-- **Servidor dedicado experimental:** export Linux headless que inicia somente o harness ENet de smoke e aceita dois clientes para validar conexão, rejeição de input inválido e sequência/posição autoritativa. Não hospeda a missão nem replica combate do jogo.
-- **Backend futuro:** identidade, sessão, autoridade multiplayer de gameplay, persistência online e sincronização; fora da build 0.2.0.
-- **Conteúdo e assets:** modelos, rigs, animações, áudio, UI, texto e manifests com origem/licença registrada.
-- **Ferramentas e qualidade:** importação, validação, testes, profiling e pipeline de build.
+## Módulos e responsabilidades
 
-## Princípios
+- **Runtime C++:** contratos de gameplay, estado, movimento, combate autoritativo e componentes reutilizáveis.
+- **Blueprints:** composição de atores, configuração de classes, inimigos, interação, VFX e iteração de conteúdo.
+- **Personagem:** um único `ACharacter` mantém identidade, posição, movimento e estado; alterna entre câmera ortográfica e câmera em perspectiva.
+- **Dados:** Data Assets tipados para classes, habilidades, itens, missões e configuração; Gameplay Tags para estados e consultas.
+- **Câmera:** Spring Arm + Camera ortográfica para isométrico; Camera em perspectiva ligada ao mesmo Pawn para primeira pessoa.
+- **Apresentação:** Skeletal Mesh, Animation Blueprint, IK/retarget, meshes modulares, materiais e Niagara; primeira pessoa pode usar braços/itens dedicados ligados à mesma ficha.
+- **Combate:** sistemas de domínio separados de animação e efeitos. Avaliar GAS para habilidades/cooldowns/efeitos e futura replicação, sem declarar integração pronta.
+- **UI:** UMG para HUD e ficha; controles e legibilidade precisam se adaptar à câmera e ao tamanho de tela.
+- **Mundo:** kits modulares, materiais PBR, decals, iluminação e PCG auxiliar. Santa Bruma será a primeira fatia de produção.
+- **Persistência:** save versionado com validação e migração de schema; nenhum dado de personagem depende de aparência ou animação.
+- **Rede futura:** servidor valida comandos, habilidades, dano, recursos, inventário e progressão; replicar resultados autoritativos.
+- **Backend:** autenticação, contas, sessões e persistência online ficam fora do runtime do cliente.
 
-1. Uma única entidade CharacterBody3D mantém movimento, vida, classe, recursos, XP e posição nas duas câmeras.
-2. A câmera muda apresentação/controle, não cria estado paralelo.
-3. Valores de dano, custo e recursos são validados no controlador local; no multiplayer de produção deverão ser recalculados/autorizados pelo servidor.
-4. Inimigos concedem XP uma única vez; estado de morte impede ataques/recompensas duplicados.
-5. Saves locais têm versão e rejeitam payload inválido; persistência online requer contratos/migrações e backend próprios.
-6. Conteúdo narrativo, dados e assets do jogo devem ser originais ou ter licença documentada.
+## Princípios invariantes
 
-## Fluxo local da fatia vertical
+1. Uma ficha, um personagem lógico, um inventário e uma progressão nas duas câmeras.
+2. Câmera altera apresentação e input, não regras ou resultados.
+3. Classe e perspectiva são escolhas independentes.
+4. Dados de gameplay não ficam presos a widgets, animações ou Blueprints de cenário.
+5. Conteúdo narrativo, materiais, personagens, modelos, áudio e assets são originais ou licenciados.
+6. Efeitos visuais não substituem informação mecânica nem prejudicam acessibilidade.
+7. Toda feature distingue estado especificado, implementado, compilado, testado e homologado.
+8. Nenhum merge é autorizado automaticamente pela CI.
 
-Input → validação do jogador → ataque/habilidade → alvo inimigo → dano/morte → XP/recompensa → atualização do HUD → save local versionado.
+## Pipeline visual desejado
 
-## Fluxo multiplayer futuro
+Blockout → kit modular / assets originais → materiais PBR → iluminação Lumen (quando suportada) → sombras → Niagara → animação → composição de câmera → perfil de escalabilidade → revisão visual manual.
 
-Input do cliente → validação de formato → comando ao servidor → autorização e validação de regras → atualização autoritativa/transacional → evento do resultado → atualização dos clientes.
+Nanite, Lumen e PCG são ferramentas do pipeline, não substitutos de direção de arte. Usar fallback quando hardware/asset não suportar determinado recurso.
 
-O harness de dois clientes e o executável Linux dedicado validam apenas o transporte ENet e a autoridade de um round-trip sintético. Não transformam a gameplay 0.2.0 em multiplayer e não provam autenticação, combate sincronizado, reconexão, persistência online, segurança de sessão ou escala.
+## Estado e evidência
+
+- O código em `Unreal/Source` é um bootstrap C++ inicial, não um jogo completo.
+- `Unreal/Content/README.md` define a estrutura e os padrões para os assets.
+- `game/` contém o protótipo Godot legado, ainda não portado.
+- A CI atual pode validar estrutura e regressões do protótipo legado; isso não constitui build nem homologação Unreal.
+- A build real do projeto Unreal depende de uma instalação autorizada do Unreal Engine 5.9 e do toolchain C++ compatível. Até existir runner com a engine, não declarar build Unreal automatizada.
