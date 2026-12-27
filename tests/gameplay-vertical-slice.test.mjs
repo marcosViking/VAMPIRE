@@ -30,7 +30,7 @@ test("player owns shared health, resource, combat, class abilities, progression 
     /save_character\(/,
     /load_character\(/,
     /set_character_name\(/,
-    /character_name/
+    /character_name/,
     /health_changed/,
     /resource_changed/,
     /experience_changed/
