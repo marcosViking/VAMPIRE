@@ -65,7 +65,7 @@ for (const contract of ["PerformBasicAttack", "ActivateClassAbility", "BuildProf
 assert(characterSource.includes("FirstPersonPivot") && characterHeader.includes("FirstPersonPivot"), "First-person pitch must be isolated to a camera pivot.");
 assert(characterSource.includes("GetHitResultUnderCursor") && characterSource.includes("MoveDestination") && characterSource.includes("CommandTarget"), "Isometric point-and-click commands are required.");
 assert(characterSource.includes("UseHealthPotion") && characterSource.includes("UseResourcePotion") && characterSource.includes("HealthPotions"), "Quick-use potion inventory is required.");
-assert(characterSource.includes("virtual void PossessedBy(AController* NewController) override;"), "Cursor input must be initialized after player possession.");
+assert(characterHeader.includes("virtual void PossessedBy(AController* NewController) override;") && characterSource.includes("AVDWCharacter::PossessedBy"), "Cursor input must be initialized after player possession.");
 assert(characterSource.includes("Toque Predatório") && characterSource.includes("Disparo Tático") && characterSource.includes("Ruptura Feral"), "Class ability names are missing.");
 assert(characterSource.includes("SaveGameToSlot") && characterSource.includes("LoadGameFromSlot"), "Local save/load implementation is missing.");
 assert(characterSource.includes("SchemaVersion") && characterSource.includes("CharacterClassId"), "Save schema validation and class mapping are missing.");
