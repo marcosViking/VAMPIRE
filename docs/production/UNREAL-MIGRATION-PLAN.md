@@ -2,114 +2,157 @@
 
 ## Objetivo
 
-Substituir o protótipo Godot por uma fatia vertical Unreal com qualidade visual de produção, preservando as regras aprovadas de VAMPIRE — DARK WORLD: três classes, uma ficha/entidade, duas câmeras, combate de ação, campanha, progressão e horror gótico.
+Substituir o protótipo Godot por uma fatia vertical Unreal com direção visual de produção, preservando as regras aprovadas: três classes, uma ficha/entidade, duas câmeras, combate de ação, campanha, progressão e horror gótico.
 
-## Estado de partida\n\n**Status: bootstrap técnico; ainda não é uma fatia vertical jogável.** O descritor e o código C++ precisam ser abertos/compilados no Unreal Editor 5.9.\n\n
-- [x] Decisão oficial alterada para Unreal Engine 5.9.
-- [x] Criado descritor `VampireDarkWorld.uproject` e módulo C++.
-- [x] Criados Game/Editor targets.
-- [x] Criado Pawn C++ com câmera isométrica ortográfica e primeira pessoa no mesmo personagem.
-- [x] Registradas teclas de movimento, salto, troca de câmera, classes, ataque e habilidade.
-- [x] Configuração inicial de renderer desktop e projeto.
-- [ ] Abrir projeto no Unreal Editor 5.9.
-- [ ] Gerar arquivos de projeto/compilar C++ no toolchain Windows.
-- [ ] Criar mapa de entrada e Blueprint do personagem.
-- [ ] Validar a alternância real das câmeras com modelo/mesh.
-- [ ] Criar primeira captura gráfica com assets reais.
+## Estado atual — 27/12/2026
+
+<badge>Port inicial em código-fonte; build Unreal pendente</badge>
+
+### Estrutura e runtime C++
+
+- [x] ADR-0001 alterada: Unreal Engine 5.9 é a engine oficial.
+- [x] Descritor `VampireDarkWorld.uproject`, módulo e targets Game/Editor.
+- [x] `AVDWGameMode` e `AVDWCharacter`.
+- [x] Câmera isométrica ortográfica e primeira pessoa no mesmo Pawn.
+- [x] Primeiro pivô de câmera para pitch isolado na primeira pessoa.
+- [x] Perfis de Humano, Vampiro e Lobisomem com atributos e recursos.
+- [x] Ataque básico, custos/cooldowns e habilidades iniciais das três classes.
+- [x] Regeneração de recursos, cura do Toque Predatório e estado feral temporário.
+- [x] `AVDWEnemyCharacter`: perseguição direta simples, ataque, vida, morte e recompensa XP.
+- [x] XP/nível e evolução inicial dos atributos.
+- [x] Save/load local versionado e validação dos campos.
+- [x] Smoke de fonte estática Node e testes de contrato do projeto Unreal.
+- [ ] Compilar Editor e Game no Unreal Engine 5.9.
+- [ ] Testar runtime com um Pawn possuído e inimigos em mapa.
+- [ ] Criar e configurar Blueprints de apresentação/personagens.
+
+### Conteúdo visual e mundo
+
+- [ ] Criar mapa Unreal de entrada.
+- [ ] Criar blockout navegável de Santa Bruma.
+- [ ] Produzir kit modular gótico, catedral, ruas, interiores e pontos focais.
+- [ ] Integrar modelos esqueléticos, rigs e animações das três classes.
+- [ ] Criar materiais PBR, iluminação, decals, Niagara e composição.
+- [ ] Criar HUD/ficha UMG e telas de menu.
+- [ ] Produzir captura do runtime e obter aprovação visual manual.
+
+### Sistemas ainda não portados
+
+- [ ] Catálogo da campanha (cinco regiões/quinze missões) em Data Assets.
+- [ ] Save da campanha e migrações de schema.
+- [ ] IA com navegação/obstáculos e comportamento tático.
+- [ ] Interação, inventário, equipamentos e criação de personagem completa.
+- [ ] Multiplayer autoritativo de gameplay e backend.
 
 ## Fases
 
-### Fase 0 — congelamento e preservação
-- Godot passa a ser legado de referência.
-- Não adicionar novas funcionalidades no runtime Godot.
-- Preservar regras, dados de campanha e testes como fonte de comportamento até a migração passar.
-- Não apagar a implementação antiga enquanto não houver paridade comprovada.
+### Fase 0 — preservação do legado
 
-### Fase 1 — projeto Unreal compilável
+- Godot 4.8 fica congelado como referência temporária.
+- Não adicionar novas funcionalidades ao runtime Godot.
+- Preservar regras, dados de campanha e testes como fonte de comportamento até a paridade Unreal.
+- Não remover a implementação antiga antes dos gates de migração.
+
+### Fase 1 — build nativa Unreal
+
 - Abrir `Unreal/VampireDarkWorld.uproject` no UE 5.9.
-- Gerar Visual Studio project files e compilar Editor/Development.
-- Resolver incompatibilidades do toolchain e validar GameMode/Pawn.
-- Criar mapa de entrada vazio, GameInstance se necessário e fluxo de boot.
-- Substituir chamadas de input de protótipo por Enhanced Input com Input Actions/Mapping Contexts versionados.
+- Gerar arquivos de projeto e compilar Editor/Development e Game/Development.
+- Corrigir erros reais de UHT/UBT, toolchain, API e configuração.
+- Criar mapa de entrada, PlayerStart e configuração de GameMode/Pawn.
+- Confirmar que o Pawn é possuído e que as duas câmeras alternam sem duplicar estado.
 
-**Aceite:** Editor abre, projeto compila e o Pawn pode ser possuído no mapa de teste.
+**Aceite:** builds Editor e Game passam em Win64; log, engine version, toolchain e commit anexados; runtime inicia e possui o personagem.
 
-### Fase 2 — personagem e câmeras
-- Blueprint derivado do `AVDWCharacter`.
-- Mesh esquelético temporário licenciado/original com material consistente.
-- Câmera isométrica com enquadramento/zoom/oclusão.
+### Fase 2 — personagem, câmeras e input
+
+- Blueprint derivado de `AVDWCharacter`.
+- Mesh esquelético e materiais temporários originais/licenciados.
+- Câmera isométrica com zoom, oclusão, limites e enquadramento.
 - Primeira pessoa com braços/itens, sway e opções de conforto.
-- Um único Pawn, cápsula, posição e estado; troca sem duplicação ou reset.
+- Migrar Axis/Action Mappings iniciais para Enhanced Input com Input Actions/Mapping Contexts.
+- Validar movimento, colisão, yaw e pitch em ambos os modos.
 
-**Aceite:** gravação de teste mostra a mesma entidade em ambos os modos; movimento/colisão continuam consistentes.
+**Aceite:** gravação do runtime mostra a mesma entidade e o mesmo estado nas duas perspectivas.
 
 ### Fase 3 — Santa Bruma visual
-- Blockout do centro histórico e escala de navegação.
-- Kit modular gótico: fachada, catedral, torres, portões, ruas, telhados, interiores e props.
-- Materiais PBR e decals de desgaste/umidade.
-- Lumen, Nanite e Virtual Shadow Maps em perfil High/Epic, com fallback validado.
-- PCG para variação de detritos/vegetação/props secundários, não para pontos focais.
-- Composição, névoa, iluminação prática, cor e pós-processamento com revisão artística.
 
-**Aceite:** cena com assets artísticos aprovada por revisão visual manual; geometria de debug não pode representar a imagem final.
+- Blockout do centro histórico, navegação e escala.
+- Kit modular gótico: fachadas, catedral, torres, portões, ruas, telhados, interiores e props.
+- Materiais PBR, variações, decals de desgaste/umidade e texturas com escala correta.
+- Lumen, Nanite e Virtual Shadow Maps em perfil High/Epic, com fallback validado.
+- PCG para vegetação/detritos/props secundários; pontos focais compostos manualmente.
+- Névoa, iluminação prática, pós-processamento, cor e composição com revisão artística.
+
+**Aceite:** cena artística aprovada manualmente; geometria de debug não pode representar imagem final.
 
 ### Fase 4 — identidade das classes
-- Três silhuetas/modelos diferenciados.
-- Rigs e Animation Blueprints.
-- Equipamentos e roupas modulares.
+
+- Modelos/rigs/Animation Blueprints distintos para Humano, Vampiro e Lobisomem.
+- Roupas, equipamentos e acessórios modulares.
 - Transformação de Lobisomem preservando identidade e estado.
 - Animações de locomoção, combate, poderes e reação.
-- Niagara para efeitos de poderes com opções de intensidade.
+- Niagara para efeitos com opções de intensidade.
 
-**Aceite:** as classes são reconhecíveis em isométrico e primeira pessoa e podem ser trocadas no ambiente de teste sem criar personagem paralelo.
+**Aceite:** três classes reconhecíveis nas duas câmeras, sem criar personagem lógico paralelo.
 
 ### Fase 5 — combate e gameplay
-- Portar atributos, vida, recursos e progressão.
-- Ataque básico e habilidade distinta por classe.
-- IA de inimigos com percepção, navegação, perseguição, ataque e morte.
-- Feedback de dano, telegraphs, hit reactions e áudio.
-- Avaliar GAS para cooldowns, custo, efeitos e replicação.
 
-**Aceite:** loop de combate simples executável com inimigos e resultado determinístico dos sistemas de domínio.
+- Validar no runtime os perfis, recursos, ataque, habilidades, cooldowns, cura e forma feral já portados em C++.
+- Substituir a perseguição direta inicial por AIController, NavMesh e comportamento de combate adequado.
+- Adicionar feedback, telegraphs, hit reactions e áudio.
+- Avaliar GAS para custos, cooldowns, efeitos e replicação.
 
-### Fase 6 — campanha, save e interface
-- Portar catálogo das cinco regiões e quinze missões.
-- Criar Data Assets de regiões, missões e encontros.
-- Save versionado e migrações.
-- HUD, ficha e telas de menu em UMG.
-- Controles de teclado/mouse e acessibilidade.
+**Aceite:** loop executável e testado com inimigos e resultados determinísticos dos sistemas de domínio.
 
-**Aceite:** missão inicia, conclui, salva, retoma e atualiza ficha/objetivo sem perda de estado.
+### Fase 6 — campanha, save e UI
+
+- Portar cinco regiões/quinze missões para Data Assets.
+- Criar encontros, objetivos e progressão de campanha.
+- Save versionado de campanha e migrações.
+- HUD/ficha UMG e menus.
+- Acessibilidade e controles configuráveis.
+
+**Aceite:** missão inicia, conclui, salva, retoma e atualiza ficha/objetivos sem perda de estado.
 
 ### Fase 7 — qualidade e distribuição
+
 - Perfis Low/Medium/High/Epic e benchmark.
-- Build Windows x86_64 no editor/BuildGraph ou runner com Unreal instalado/licenciado.
-- Testes C++/Automation e smoke tests de runtime.
-- Capturas e vídeo de gameplay do build exato.
+- Build Windows x86_64 reproduzível.
+- Testes C++/Automation e smoke de runtime.
+- Capturas/vídeo do build exato.
 - Revisão de segurança, licenças e checklist de distribuição.
 
-**Aceite:** build reproduzível, logs/testes anexados e aprovação manual. CI sem Unreal instalado não será reportada como compilação Unreal.
+**Aceite:** build reproduzível, logs/testes anexados, homologação manual e autorização de release.
 
-## Estratégia técnica inicial
+## CI e build nativa
+
+- A CI comum executa testes Node e valida contratos de fonte/estrutura; também mantém testes do protótipo Godot como regressão histórica.
+- `npm run validate:unreal` **não é compilação UnrealBuildTool**.
+- `.github/workflows/unreal-build.yml` compila targets Editor/Game somente quando há runner Windows self-hosted com label `unreal-5.9` e variável `VAMPIRE_UNREAL_RUNNER_ENABLED=true`.
+- O runner deve ter Unreal Engine 5.9 licenciado/instalado e toolchain compatível. Sem runner, a etapa não comprova build.
+
+## Estratégia técnica
 
 - Unreal Engine 5.9.
-- C++ para classes base e regras compartilhadas.
-- Blueprints para apresentação, composição, protótipos de conteúdo e UI.
-- Enhanced Input para mapeamento contextual.
+- C++ para domínio, estado, combate e sistemas críticos.
+- Blueprints para apresentação, composição, VFX e conteúdo.
 - UMG para HUD/ficha.
-- Data Assets e Gameplay Tags para dados.
-- Nanite, Lumen, Virtual Shadow Maps e PCG como recursos opcionais do perfil visual desktop.
-- Niagara para VFX.
+- Data Assets e Gameplay Tags para dados de jogo.
+- Enhanced Input como objetivo do input contextual.
+- Niagara para efeitos.
+- Nanite/Lumen/Virtual Shadow Maps/PCG conforme suporte e orçamento.
 - GAS será avaliado após a primeira habilidade vertical.
 
 ## Riscos
 
-- **Hardware:** recursos UE5 de alto nível exigem GPU compatível com DX12/SM6 e memória; definir requisitos mínimos por benchmark.
-- **Tempo de migração:** GDScript não é convertido automaticamente em C++/Blueprints.
-- **Assets:** a engine não corrige arte genérica; a qualidade depende de arte, rig, animação, materiais, iluminação e composição.
-- **Licença:** Unreal usa EULA proprietário e possíveis royalties, diferente da licença MIT da Godot. Revisar os termos da 5.9 antes de distribuição.
-- **CI:** runner Linux comum não inclui editor/compilador Unreal. Não simular build Unreal por checagem de arquivos.
+- **Build:** código C++ ainda precisa de compilação UHT/UBT e correções na engine real.
+- **Hardware:** recursos UE5 de alto nível exigem GPU compatível; definir requisitos mínimos por benchmark.
+- **Migração:** GDScript não é convertido automaticamente; preservar legado até paridade.
+- **Arte:** engine não corrige arte genérica; qualidade depende de assets, rig, animação, materiais, iluminação e composição.
+- **IA:** a perseguição C++ atual é simples e não navega por obstáculos.
+- **Licença:** Unreal usa EULA proprietário e possíveis royalties. Revisar termos e restrições de assets antes de distribuição.
+- **CI:** runner Linux comum não inclui Unreal Editor/toolchain. Não simular build Unreal por checagem de arquivos.
 
 ## Regra de corte
 
-Só marcar a migração concluída quando houver build real do Unreal 5.9, runtime jogável, paridade de mecânicas mínimas e captura verificável do executável. A implementação Godot não deve ser removida antes desse gate.
+Só marcar a migração concluída quando houver build real Unreal 5.9, runtime jogável, paridade mínima de gameplay, mapa/arte revisados e captura verificável do executável. A implementação Godot não deve ser removida antes desse gate.
