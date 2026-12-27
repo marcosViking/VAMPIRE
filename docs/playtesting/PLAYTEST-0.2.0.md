@@ -55,7 +55,7 @@ Trocar a câmera não cria outro personagem. A troca de classe é apenas um atal
 
 - **Humano — Disparo Tático:** escolhe o inimigo elegível mais próximo no alcance, aplica dano de precisão e consome Foco.
 - **Vampiro — Toque Predatório:** atinge um inimigo próximo, consome Sangue e recupera parte da vida.
-- **Lobisomem — Ruptura Feral:** causa dano em área, consome Fúria e ativa uma forma feral temporária que aumenta a velocidade e o dano corpo a corpo.
+- **Lobisomem — Ruptura Feral:** causa dano em área, consome Fúria e ativa um estado feral temporário de gameplay que aumenta velocidade e dano corpo a corpo. Nesta build, o modelo não muda visualmente; transformação, animações e VFX finais ainda não foram implementados.
 
 Os valores atuais são parâmetros iniciais de teste, não balanceamento final.
 
@@ -65,7 +65,7 @@ Os valores atuais são parâmetros iniciais de teste, não balanceamento final.
 2. Aproxime-se de uma Sentinela; pressione F para atacar.
 3. Pressione Q para usar Disparo Tático. Observe o consumo de Foco.
 4. Alterne para Vampiro com 2. Reduza a vida recebendo ataques e use Toque Predatório para verificar a cura.
-5. Alterne para Lobisomem com 3; reúna inimigos próximos e use Ruptura Feral para observar o dano em área e a transformação temporária.
+5. Alterne para Lobisomem com 3; reúna inimigos próximos e use Ruptura Feral para conferir o dano em área e os bônus temporários de movimento/ataque. A silhueta não se transforma visualmente nesta build.
 6. Derrote os três inimigos e confirme a conclusão da missão e a recompensa de XP.
 7. Pressione C para conferir atributos, nível, recurso e habilidade na ficha.
 8. Pressione F5, feche o jogo e abra novamente. Pressione F9 para restaurar o último salvamento.
