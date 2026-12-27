@@ -109,6 +109,12 @@ AVDWCharacter::AVDWCharacter()
     ApplyClassProfile(true, false);
 }
 
+void AVDWCharacter::PossessedBy(AController* NewController)
+{
+    Super::PossessedBy(NewController);
+    SetCameraMode(CameraMode);
+}
+
 void AVDWCharacter::BeginPlay()
 {
     Super::BeginPlay();
@@ -765,6 +771,7 @@ bool AVDWCharacter::LoadCharacter(const FString& SlotName, int32 UserIndex)
     }
 
     BP_OnCharacterClassChanged(CharacterClass);
+    UpdateClassVisuals();
     BP_OnHealthChanged(Health, MaxHealth);
     BP_OnResourceChanged(Resource, MaxResource, ResourceName);
     BP_OnExperienceChanged(Experience, Level);
