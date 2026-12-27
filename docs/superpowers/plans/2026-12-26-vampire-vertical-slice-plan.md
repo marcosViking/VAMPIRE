@@ -80,7 +80,7 @@
 - [x] Display HP, class resource, level/XP, enemies remaining and ability feedback.
 - [x] Add a toggleable character sheet with class name, attributes, derived stats and resource.
 - [x] Add key mappings for F attack, Q ability, C sheet, F5 save, F9 load and keep existing V/1/2/3 controls.
-- [ ] Verify HUD reads actual gameplay state and both cameras remain the same player in the new Godot integration smoke.
+- [x] Verify HUD bars/status/ficha read actual gameplay state, the mission completes with the exact XP reward, and camera modes share the same player.
 
 ## Task 6 — CI, documentation and Playtest 0.2.0
 
@@ -88,7 +88,8 @@
 - [x] Update project docs with implemented scope and explicit remaining external/production gates.
 - [x] Add Playtest 0.2.0 guide and set project version to `0.2.0-playtest.1`.
 - [x] Update build script/pipeline to make version configurable and export 0.2.0 ZIP from this branch.
-- [x] Run the entire CI: validation, 29 Node tests, Godot import, camera/gait smoke, gameplay edge-case smoke, boot, two-client ENet and both exports.
+- [x] Run CI: validation, 31 Node tests, Godot import, camera/gait smoke, gameplay/AI/HUD/mission/save regressions, boot and two-client ENet.
+- [x] Run the exported Windows executable on a native Windows runner: checksum/provenance verification, exported camera test, exported gameplay test and main-scene boot.
 - [x] Inspect both package contents, Windows PE32+ x86-64 and Linux ELF x86-64, both embedded SHA256SUMS manifests, and both BUILD-INFO commit values.
 - [x] Update this plan with verified evidence and leave PR Draft; do not merge.
 
@@ -100,18 +101,12 @@
 - Hardware/manual test, benchmark, rights review, final assets, and production multiplayer remain open until evidence exists.
 
 
-## Execução — estado atual
+## Execução — estado após auditoria técnica
 
-- TDD RED observado na execução Playtest Build #8 no commit `d07980693baa711acb22d2d799c05cb7ce0a19d7`: os 6 novos testes de contrato falharam pelos módulos/recursos ainda ausentes; 23 testes existentes passaram.
-- Módulos de perfil, save versionado, inimigo/IA, cena de inimigo, Player, missão/HUD/ficha, testes e guia 0.2.0 foram adicionados à branch.
-- **HEAD final verificado:** `2635a09fdab708c2913061dde32d41bb5246ea27`.
-- CI #? (pull request): https://github.com/marcosViking/VAMPIRE/actions/runs/52048723164 — sucesso.
-- Playtest Build (pull request): https://github.com/marcosViking/VAMPIRE/actions/runs/52048723057 — sucesso.
-- Playtest Build #118 (push): https://github.com/marcosViking/VAMPIRE/actions/runs/52048721235 — sucesso. Validador: 11 diretórios/111 arquivos; Node: 29 testes, 29 pass, 0 fail; Godot 4.8.0: import, câmera/gait, gameplay, boot, ENet e exportações aprovados.
-- Smoke do servidor Linux exportado: `NETWORK_SERVER_PASS`, dois clientes concorrentes, entradas inválidas rejeitadas e duas sequências autoritativas recebidas.
-- Artefatos (retenção até 2027-01-26): Windows ID `17950998696`, 33.630.551 bytes; Linux dedicated smoke ID `17952045320`, 29.814.834 bytes.
-- Proveniência nos dois manifestos: `2635a09fdab708c2913061dde32d41bb5246ea27`. Ambos os `SHA256SUMS.txt` passaram.
-- SHA-256 dos ZIPs baixados: Windows `2b16d59ac47ccabdf72b8d4947cbc03132d54af93b7c618dc4509267a000a6e1`; Linux `e682ea7aaa5b0df94bc54ee108031d22d733809c144759b7cc170f939b66ed9a`.
-- SHA-256 dos executáveis: Windows `88b00522afbfee153c8a39739bd2aca03b614ba524f9dd770b7784ef9b0e9815`; Linux `c33a7756e24c42a0462ca325db12fa05cfa2057f88f934312e3ec6f6464757a9`.
-- PR #4 permanece Draft e aberta; nenhum merge foi feito.
-- Gates externos seguem abertos: teste em Windows físico, revisão independente, direitos/licenças, assets finais, benchmark/hardware e multiplayer de gameplay em produção. O executável Linux é apenas servidor de smoke ENet, não backend de produção.
+- A primeira fatia vertical single-player foi implementada na branch `feat/vertical-slice-0.2.0`.
+- A auditoria regressiva corrigiu troca de classe que restaurava recursos, cooldowns apagados, divergência entre dano exibido e aplicado, limite de XP no nível 99, validação numérica/Unicode do save e sincronização do nome na interface.
+- O teste Godot agora cobre perseguição/ataque da Sentinela, combate por classe, cooldown, progressão, dano da ficha, persistência, HUD, ficha, missão e recompensa.
+- A CI verifica o cliente exportado no runner Windows e o servidor de smoke Linux com dois clientes ENet. Os checks e artefatos atuais devem ser consultados na [PR #4](https://github.com/marcosViking/VAMPIRE/pull/4), vinculados ao HEAD corrente.
+- Os manifestos registram o commit de build, o commit de origem e o tree SHA. A validação final precisa permanecer associada ao mesmo HEAD e aos artefatos daquela execução.
+- PR #4 continua Draft e aberta; nenhuma PR foi mesclada.
+- Continuam pendentes: teste manual no Windows/hardware final, inspeção visual e de controles, benchmark, revisão independente, direitos de terceiros, assets finais e multiplayer de produção.
