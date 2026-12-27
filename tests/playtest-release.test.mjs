@@ -101,3 +101,15 @@ test("release notices, guide and build manifest sources are present", async () =
   assert.match(validator, /docs\/playtesting\/PLAYTEST-0\.2\.0\.md/);
   assert.match(validator, /game\/scripts\/character_profile\.gd/);
 });
+
+
+test("build provenance distinguishes checkout commit, PR source commit and source tree", async () => {
+  const script = await read("scripts/build-playtest.sh");
+  const workflow = await read(".github/workflows/playtest-build.yml");
+  assert.match(script, /BUILD_SOURCE_COMMIT=/);
+  assert.match(script, /BUILD_TREE=/);
+  assert.match(script, /source_commit=%s/);
+  assert.match(script, /tree=%s/);
+  assert.match(workflow, /VAMPIRE_BUILD_BRANCH:/);
+  assert.match(workflow, /VAMPIRE_BUILD_SOURCE_COMMIT:/);
+});
