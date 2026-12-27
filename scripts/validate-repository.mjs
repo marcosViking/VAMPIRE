@@ -21,6 +21,7 @@ const requiredFiles = [
   "docs/narrative/source-and-edition-governance.md",
   "docs/playtesting/PLAYTEST-0.2.0.md",
   "docs/playtesting/PLAYTEST-0.3.0.md",
+  "docs/visual/VISUAL-PASS-0.3.0.md",
   "docs/playtesting/THIRD-PARTY-NOTICES.md",
   "game/project.godot",
   "game/export_presets.cfg",
