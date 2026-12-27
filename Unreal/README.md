@@ -23,7 +23,7 @@ O `AVDWGameMode` cria um ambiente atmosférico quando o mapa ainda não contém 
 - `DirectionalLight` configurada como sol atmosférico, com intensidade física e temperatura de cor;
 - `SkyLight` móvel com captura em tempo real para iluminação indireta do ambiente.
 
-Se o mapa já tiver qualquer ator `SkyAtmosphere`, `DirectionalLight` ou `SkyLight`, o bootstrap não cria outro conjunto. Para a arte final, a equipe deve posicionar e calibrar esses atores no mapa, configurar exposição pós-processada e validar o custo da captura em tempo real. Esta implementação é um céu atmosférico HDR dinâmico, não uma panorâmica HDRI importada.
+Cada tipo de ator é verificado separadamente: o bootstrap preserva os que já existem no mapa e cria somente os que faltam. O renderer habilita Sky Atmosphere e o caminho de Volumetric Clouds, mas nuvens visíveis ainda exigem um ator `VolumetricCloud` com material volumétrico configurado no Editor. A lua, o céu dramático avermelhado, a névoa e a exposição artística também dependem da composição e dos assets do mapa. Esta implementação é um céu atmosférico HDR dinâmico, não uma panorâmica HDRI importada; ainda precisa de compilação C++ e validação visual no Unreal Editor 5.9.
 
 ## Ambiente de desenvolvimento
 
