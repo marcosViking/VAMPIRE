@@ -10,7 +10,7 @@ test("Playtest 0.1.0 is explicitly versioned as an experimental build", async ()
 
   assert.match(project, /config\/name="VAMPIRE — DARK WORLD \| Playtest 0\.1\.0"/);
   assert.match(project, /config\/version="0\.1\.0-playtest\.1"/);
-  assert.match(project, /config\.features=PackedStringArray\("4\.8"\)/);
+  assert.match(project, /config\/features=PackedStringArray\("4\.8"\)/);
   assert.match(guide, /build experimental/i);
   assert.match(guide, /não é uma demo completa/i);
 });
