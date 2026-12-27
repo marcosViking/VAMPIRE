@@ -41,7 +41,7 @@ jobs:
 
       - name: Render and save a gameplay screenshot
         env:
-          GITHUB_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          VAMPIRE_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
           VAMPIRE_SCREENSHOT_OUTPUT: ${{ github.workspace }}/artifacts/VAMPIRE-DARK-WORLD-0.3.0-runtime.png
         run: |
           mkdir -p artifacts
