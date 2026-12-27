@@ -127,7 +127,11 @@ func _run() -> void:
 	player.set("_ability_cooldown_left", 0.0)
 	var werewolf_target := _spawn_enemy(Vector3(2.0, 0.0, -2.0))
 	var werewolf_initial: float = float(werewolf_target.get("health"))
-	player.call("activate_class_ability")
+	var werewolf_targets: Array = player.call("_get_enemies_in_radius", float(werewolf.ability_range))
+	if not _expect(werewolf_targets.size() == 1, "Ruptura Feral deve encontrar exatamente um inimigo dentro do raio. Jogador=%s Alvo=%s Distância=%s" % [str(player.global_position), str(werewolf_target.global_position), str(player.global_position.distance_to(werewolf_target.global_position))]):
+		return
+	if not _expect(bool(player.call("activate_class_ability")), "Ruptura Feral deve ativar com Fúria suficiente. Recurso=%s Custo=%s Cooldown=%s" % [str(player.get("resource")), str(werewolf.ability_cost), str(player.get("_ability_cooldown_left"))]):
+		return
 	await process_frame
 	if not _expect(werewolf_target.health < werewolf_initial, "Ruptura Feral deve atingir alvos em área."):
 		return
