@@ -9,6 +9,7 @@ var _gait_clock: float = 0.0
 var _animation_intensity: float = 0.0
 var _view_model_root: Node3D
 var _feral_state: bool = false
+var _show_view_model: bool = false
 
 
 func _ready() -> void:
@@ -59,10 +60,11 @@ func set_feral_state(active: bool) -> void:
 
 
 func set_first_person_visible(visible: bool) -> void:
+	_show_view_model = visible
 	if not is_instance_valid(_view_model_root):
 		_build_view_model()
 	if is_instance_valid(_view_model_root):
-		_view_model_root.visible = visible
+		_view_model_root.visible = _show_view_model
 
 
 var archetype: StringName = ARCHETYPE_HUMAN
@@ -217,7 +219,7 @@ func _build_view_model() -> void:
 	_view_model_root = Node3D.new()
 	_view_model_root.name = "FirstPersonArmsAndHands"
 	_view_model_root.position = Vector3(0.0, 0.0, 0.0)
-	_view_model_root.visible = false
+	_view_model_root.visible = _show_view_model
 	camera.add_child(_view_model_root)
 	var sleeve_color := Color("#27252c")
 	var skin_color := Color("#977261")
