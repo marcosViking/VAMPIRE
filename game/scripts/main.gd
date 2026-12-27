@@ -319,7 +319,7 @@ func _update_hud() -> void:
 	if _campaign_complete:
 		_objective_label.text = "CAMPANHA CONCLUÍDA — O Coração de Cinza foi derrotado."
 	elif mission_completed:
-		_objective_label.text = "CAPÍTULO %d/5 • %s | %s concluída — pressione ENTER." % [
+		_objective_label.text = "MISSÃO CONCLUÍDA — CAPÍTULO %d/5 • %s | %s — pressione ENTER." % [
 			chapter_number, chapter_title, mission_title
 		]
 	else:
