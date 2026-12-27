@@ -31,11 +31,6 @@ func _process(_delta: float) -> void:
 	_update_hud()
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_C:
-		_toggle_character_sheet()
-
-
 func _build_world() -> void:
 	var world_environment := WorldEnvironment.new()
 	var environment := Environment.new()
