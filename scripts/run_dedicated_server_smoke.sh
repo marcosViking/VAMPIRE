@@ -71,8 +71,21 @@ if [[ "$CLIENT1_STATUS" -ne 0 || "$CLIENT2_STATUS" -ne 0 ]]; then
   exit 1
 fi
 
-if ! grep -q "NETWORK_SERVER_PASS" "$SERVER_LOG"; then
-  echo "Exported server did not confirm the two-client authority test." >&2
+server_pass=0
+for _ in $(seq 1 20); do
+  if grep -q "NETWORK_SERVER_PASS" "$SERVER_LOG"; then
+    server_pass=1
+    break
+  fi
+  if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+    break
+  fi
+  sleep 0.25
+done
+
+if [[ "$server_pass" -ne 1 ]]; then
+  echo "Exported server did not confirm the two-client authority test within the grace window." >&2
+  cat "$SERVER_LOG" >&2
   exit 1
 fi
 grep -q "NETWORK_CLIENT_PASS" "$CLIENT1_LOG"
