@@ -103,11 +103,16 @@ void AVDWGameMode::BuildPrototypeArena()
         return;
     }
 
+    // This GameMode is the playable prototype bootstrap. Replace it with a level-specific
+    // GameMode when the authored campaign maps are introduced.
     TArray<AActor*> ExistingStarts;
     UGameplayStatics::GetAllActorsOfClass(World, APlayerStart::StaticClass(), ExistingStarts);
-    if (!ExistingStarts.IsEmpty())
+    for (AActor* ExistingStart : ExistingStarts)
     {
-        return;
+        if (IsValid(ExistingStart))
+        {
+            ExistingStart->Destroy();
+        }
     }
 
     UStaticMesh* Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
