@@ -55,8 +55,25 @@ SERVER_BINARY_NAME="VAMPIRE-DARK-WORLD-${PLAYTEST_VERSION}-Dedicated-Server-Linu
 SERVER_BINARY="$SERVER_DIR/$SERVER_BINARY_NAME"
 SERVER_ZIP_NAME="VAMPIRE-DARK-WORLD-${PLAYTEST_VERSION}-Dedicated-Server-Linux-x86_64.zip"
 
+echo "Exporting Linux dedicated server to: $SERVER_BINARY"
+set +e
 "$GODOT_BIN" --headless --path "$ROOT_DIR/game" --export-debug "Linux Dedicated Server" "$SERVER_BINARY"
-test -s "$SERVER_BINARY"
+SERVER_EXPORT_STATUS=$?
+set -e
+echo "Linux export exit code: $SERVER_EXPORT_STATUS"
+if [[ -e "$SERVER_BINARY" ]]; then
+  ls -lh "$SERVER_BINARY"
+  file "$SERVER_BINARY"
+else
+  echo "Linux server executable was not created at the requested export path." >&2
+fi
+if [[ "$SERVER_EXPORT_STATUS" -ne 0 ]]; then
+  exit "$SERVER_EXPORT_STATUS"
+fi
+if [[ ! -s "$SERVER_BINARY" ]]; then
+  echo "Linux dedicated server export is missing or empty." >&2
+  exit 1
+fi
 chmod +x "$SERVER_BINARY"
 
 # Verifica o executável Linux exportado, não apenas o harness executado pelo editor.
