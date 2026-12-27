@@ -52,13 +52,13 @@
 - [x] Add `tests/gameplay-vertical-slice.test.mjs` asserting required modules/scenes, key methods, class skill names, save schema, objective/HUD and CI invocation.
 - [x] Add `game/tests/gameplay_vertical_slice_test.gd` asserting actual class defaults, melee damage, Human ranged ability, Vampire heal/ability cost, Werewolf AoE/feral state, enemy death/XP, and save/load.
 - [x] Add gameplay test invocation to CI workflows.
-- [ ] Run `npm test` and confirm expected failures are caused by absent gameplay modules/contracts.
+- [x] Run `npm test` and confirm expected failures (RED) were caused by absent gameplay modules/contracts.
 
 ## Task 2 — Class profile and save system
 
 - [x] Implement typed class defaults and derived attributes in `character_profile.gd`.
 - [x] Implement versioned ConfigFile save/load, directory creation and payload/range validation in `save_system.gd`.
-- [ ] Run focused Node and Godot tests; invalid schema/class/range must be rejected.
+- [x] Run Node and Godot integration tests; invalid class/schema and out-of-range save data are rejected.
 
 ## Task 3 — Enemy controller and scene
 
@@ -72,7 +72,7 @@
 - [x] Implement front-cone melee attack with cooldown and damage.
 - [x] Implement Human Disparo Tático, Vampire Toque Predatório, Werewolf Ruptura Feral and temporary damage buff.
 - [x] Implement XP/level thresholds and clamp health/resources on level-up.
-- [ ] Test insufficient resources, cooldown, invalid class, no target, dead player, and no double rewards in full regression CI.
+- [x] Test insufficient resources, cooldown, invalid class, no target, dead player and no double rewards in full regression CI.
 
 ## Task 5 — Mission, HUD and character sheet
 
@@ -88,9 +88,9 @@
 - [x] Update project docs with implemented scope and explicit remaining external/production gates.
 - [x] Add Playtest 0.2.0 guide and set project version to `0.2.0-playtest.1`.
 - [x] Update build script/pipeline to make version configurable and export 0.2.0 ZIP from this branch.
-- [ ] Run the entire CI: validate, all Node tests, Godot import, camera smoke, gameplay smoke, boot, ENet and Windows export.
-- [ ] Inspect artifact contents, PE architecture and all SHA-256 checksums.
-- [ ] Update this plan with verified evidence and leave PR Draft; do not merge.
+- [x] Run the entire CI: validation, 29 Node tests, Godot import, camera/gait smoke, gameplay edge-case smoke, boot, two-client ENet and both exports.
+- [x] Inspect both package contents, Windows PE32+ x86-64 and Linux ELF x86-64, both embedded SHA256SUMS manifests, and both BUILD-INFO commit values.
+- [x] Update this plan with verified evidence and leave PR Draft; do not merge.
 
 ## Completion gates
 
@@ -104,5 +104,14 @@
 
 - TDD RED observado na execução Playtest Build #8 no commit `d07980693baa711acb22d2d799c05cb7ce0a19d7`: os 6 novos testes de contrato falharam pelos módulos/recursos ainda ausentes; 23 testes existentes passaram.
 - Módulos de perfil, save versionado, inimigo/IA, cena de inimigo, Player, missão/HUD/ficha, testes e guia 0.2.0 foram adicionados à branch.
-- **Ainda não declarar GREEN:** a CI precisa compilar/executar os scripts GDScript e exportar o pacote no HEAD final. Corrigir todos os erros de parser/runtime antes de marcar este plano completo.
-- Gates externos (teste Windows físico, revisão independente, direitos/licenças, assets finais, benchmark e multiplayer de produção) continuam abertos.
+- **HEAD final verificado:** `2635a09fdab708c2913061dde32d41bb5246ea27`.
+- CI #? (pull request): https://github.com/marcosViking/VAMPIRE/actions/runs/52048723164 — sucesso.
+- Playtest Build (pull request): https://github.com/marcosViking/VAMPIRE/actions/runs/52048723057 — sucesso.
+- Playtest Build #118 (push): https://github.com/marcosViking/VAMPIRE/actions/runs/52048721235 — sucesso. Validador: 11 diretórios/111 arquivos; Node: 29 testes, 29 pass, 0 fail; Godot 4.8.0: import, câmera/gait, gameplay, boot, ENet e exportações aprovados.
+- Smoke do servidor Linux exportado: `NETWORK_SERVER_PASS`, dois clientes concorrentes, entradas inválidas rejeitadas e duas sequências autoritativas recebidas.
+- Artefatos (retenção até 2027-01-26): Windows ID `17950998696`, 33.630.551 bytes; Linux dedicated smoke ID `17952045320`, 29.814.834 bytes.
+- Proveniência nos dois manifestos: `2635a09fdab708c2913061dde32d41bb5246ea27`. Ambos os `SHA256SUMS.txt` passaram.
+- SHA-256 dos ZIPs baixados: Windows `2b16d59ac47ccabdf72b8d4947cbc03132d54af93b7c618dc4509267a000a6e1`; Linux `e682ea7aaa5b0df94bc54ee108031d22d733809c144759b7cc170f939b66ed9a`.
+- SHA-256 dos executáveis: Windows `88b00522afbfee153c8a39739bd2aca03b614ba524f9dd770b7784ef9b0e9815`; Linux `c33a7756e24c42a0462ca325db12fa05cfa2057f88f934312e3ec6f6464757a9`.
+- PR #4 permanece Draft e aberta; nenhum merge foi feito.
+- Gates externos seguem abertos: teste em Windows físico, revisão independente, direitos/licenças, assets finais, benchmark/hardware e multiplayer de gameplay em produção. O executável Linux é apenas servidor de smoke ENet, não backend de produção.
