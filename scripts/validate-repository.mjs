@@ -58,6 +58,7 @@ const requiredFiles = [
   "game/tests/visual_presentation_test.gd",
   "scripts/build-playtest.sh",
   "scripts/run_dedicated_server_smoke.sh",
+  "THIRD_PARTY_NOTICES/UNREAL_ENGINE.txt",
   "THIRD_PARTY_NOTICES/GODOT_LICENSE.txt",
   "THIRD_PARTY_NOTICES/GODOT_COPYRIGHT.txt",
   "tests/narrative-governance.test.mjs",
