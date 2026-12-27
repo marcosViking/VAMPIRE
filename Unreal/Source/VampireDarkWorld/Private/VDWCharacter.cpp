@@ -211,6 +211,7 @@ void AVDWCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 
     PlayerInputComponent->BindAction(TEXT("Jump"), IE_Pressed, this, &AVDWCharacter::HandleJumpPressed);
     PlayerInputComponent->BindAction(TEXT("CommandClick"), IE_Pressed, this, &AVDWCharacter::IssueCommandAtCursor);
+    PlayerInputComponent->BindAction(TEXT("ClassAbilityAlt"), IE_Pressed, this, &AVDWCharacter::RequestClassAbility);
     PlayerInputComponent->BindAction(TEXT("UseHealthPotion"), IE_Pressed, this, &AVDWCharacter::RequestUseHealthPotion);
     PlayerInputComponent->BindAction(TEXT("UseResourcePotion"), IE_Pressed, this, &AVDWCharacter::RequestUseResourcePotion);
     PlayerInputComponent->BindAction(TEXT("SaveGame"), IE_Pressed, this, &AVDWCharacter::RequestSaveGame);
