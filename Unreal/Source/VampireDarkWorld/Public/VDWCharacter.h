@@ -288,7 +288,7 @@ private:
     FClassProfile BuildProfile(EVDWCharacterClass ForClass) const;
     void ApplyClassProfile(bool bRefillVitals, bool bPreserveRatios);
     AVDWEnemyCharacter* FindNearestEnemy(float MaxDistance, bool bRequireForward) const;
-    AVDWEnemyCharacter* FindEnemyInView(float MaxDistance) const;
+    AVDWEnemyCharacter* FindEnemyInView(float MaxDistance);
     TArray<AVDWEnemyCharacter*> FindEnemiesInRadius(float Radius) const;
     float GetCurrentMeleeDamage() const;
     void ApplyDamageToEnemy(AVDWEnemyCharacter* Target, float Damage);
