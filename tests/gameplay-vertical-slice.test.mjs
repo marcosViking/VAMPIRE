@@ -92,7 +92,7 @@ test("Playtest 0.2.0 docs describe implemented scope and external gates honestly
   assert.match(guide, /combate/i);
   assert.match(guide, /salvamento/i);
   assert.match(guide, /não.*multiplayer de produção/i);
-  assert.match(roadmap, /Fatia vertical 0\.2\.0/);
+  assert.match(roadmap, /Fatia vertical Godot 0[.]2[.]0.*protótipo Godot legado/i);
 });
 
 
