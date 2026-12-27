@@ -11,37 +11,44 @@ Três classes com regras e identidade próprias:
 - **Vampiros:** capacidades sobrenaturais; V5 é baseline interna de pesquisa, com adaptação de ação em tempo real original.
 - **Lobisomens:** poderes e transformação de um sistema original.
 
-O mesmo personagem pode alternar entre:
-- câmera isométrica/aérea ortográfica;
-- câmera em primeira pessoa.
-
-Classe e perspectiva são independentes. Alternar câmeras não cria ficha, inventário, posição ou progressão paralelos.
+O mesmo personagem alterna entre câmera isométrica/aérea ortográfica e câmera em primeira pessoa. Classe e perspectiva são independentes: a troca de câmera não cria ficha, inventário, posição ou progressão paralelos.
 
 ## Engine e projeto
 
 - **Engine oficial:** Unreal Engine 5.9.
 - **Projeto:** `Unreal/VampireDarkWorld.uproject`.
-- **Runtime:** C++ para contratos e sistemas centrais; Blueprints para composição, visual e iteração de conteúdo.
-- **Renderização desktop:** baseline Deferred com Lumen, Nanite e Virtual Shadow Maps quando o hardware permitir; criar perfis escaláveis e fallback.
-- **Assets:** modelos, rigs, animações, materiais, ambientes e VFX originais ou licenciados, com registro de procedência.
-- **Godot 4.8:** protótipo legado em `game/`, preservado temporariamente como referência de regras e comportamento. Não é mais o alvo de novas funcionalidades.
+- **Runtime:** C++ para domínio, estado e sistemas de gameplay; Blueprints para composição, apresentação, UI e conteúdo.
+- **Renderização desktop:** Deferred com Lumen, Nanite e Virtual Shadow Maps quando o hardware permitir; criar perfis escaláveis e fallback.
+- **Assets:** modelos, rigs, animações, materiais, ambientes e VFX originais ou licenciados, com procedência registrada.
+- **Godot 4.8:** protótipo legado em `game/`, congelado como fonte temporária de comportamento/testes. Não recebe novas funcionalidades e não é o runtime oficial.
 
-O projeto Unreal contém um bootstrap inicial do módulo C++, GameMode e Pawn de duas câmeras. **Ainda não é uma build jogável validada:** precisa ser aberto/compilado no Unreal Editor 5.9, receber mapa, assets, Blueprint de personagem e sistemas de gameplay portados. Consulte [Plano de migração](docs/production/UNREAL-MIGRATION-PLAN.md).
+## Estado técnico da migração
+
+O projeto Unreal já contém:
+- módulo C++ e targets Game/Editor;
+- `AVDWGameMode` e `AVDWCharacter` com as duas câmeras no mesmo Pawn;
+- perfis de Humano, Vampiro e Lobisomem, atributos, saúde, recursos e regeneração;
+- ataque básico, habilidades iniciais por classe, custos, cooldowns e forma feral;
+- inimigo com perseguição simples, ataque, dano, morte e XP;
+- progressão de nível e save/load local versionado.
+
+**Limite importante:** esses sistemas foram portados em código-fonte, mas ainda não foram compilados no UnrealBuildTool nem homologados em runtime Unreal. Ainda faltam mapa Unreal, Blueprint de apresentação, meshes esqueléticas, rigs/animações, UMG, VFX finais, campanha portável e captura gráfica do runtime. Consulte [Plano de migração](docs/production/UNREAL-MIGRATION-PLAN.md).
 
 ## Direção visual
 
-A meta é um RPG gótico de alta qualidade, com ambientes modulares artísticos, materiais PBR, iluminação narrativa, neblina, interiores, personagens rigados, animações e VFX Niagara. Lumen/Nanite/PCG são ferramentas do pipeline; não substituem direção de arte nem assets finais.
+A meta é um RPG gótico de alta qualidade: kits arquitetônicos modulares, materiais PBR, iluminação narrativa, névoa, interiores, personagens rigados, animações e Niagara. Lumen/Nanite/PCG são ferramentas, não substitutos de direção de arte nem de assets finais. A primeira reconstrução procedural Godot foi arquivada porque não atingiu o padrão visual desejado.
 
 ## Desenvolvimento
 
-Requisitos iniciais:
-- Unreal Engine 5.9.
-- Visual Studio/toolchain C++ suportado pela versão do Unreal ou Rider.
+Requisitos de referência:
+- Unreal Engine 5.9;
+- Windows compatível com UE 5.9;
+- Visual Studio 2022 17.14+ ou Visual Studio 2026 18.0+, com toolchain MSVC/Windows SDK compatível, ou Rider;
 - Node.js 22+ para validação e testes do repositório.
 
-Abrir o projeto pelo Unreal Editor: `Unreal/VampireDarkWorld.uproject`.
+Abrir `Unreal/VampireDarkWorld.uproject` pelo Unreal Editor 5.9. Para compilar manualmente, use os targets `VampireDarkWorldEditor` e `VampireDarkWorld` em Win64/Development.
 
-Validação documental e testes do repositório:
+Validação local:
 ```bash
 npm ci
 npm run validate
@@ -49,14 +56,14 @@ npm run validate:unreal
 npm test
 ```
 
-A CI do GitHub valida metadados/contratos de fonte e mantém testes do protótipo Godot como regressão legada. Sem um runner com Unreal Engine 5.9 instalado e autorizado, a CI não declara compilação ou build Unreal aprovada.
+A CI comum valida metadados/contratos de fonte e regressões do protótipo Godot. A compilação nativa Unreal é um job separado que exige runner Windows self-hosted com Unreal 5.9 instalado/licenciado. Sem essa máquina, não declarar build Unreal aprovada.
 
 ## Diretrizes de engenharia
 
 - uma entidade de personagem, uma ficha e duas câmeras;
 - separação entre domínio, apresentação, UI e persistência;
-- C++ para contratos de runtime e sistemas críticos; Blueprints para composição e conteúdo;
-- Data Assets e Gameplay Tags para configuração de jogo;
+- dano, custo, cooldown, progressão e estado não dependem de animação/VFX;
+- C++ para sistemas centrais; Blueprints para composição e conteúdo;
 - autoridade de servidor para dano, recursos, inventário, progressão e estado persistente quando multiplayer for iniciado;
 - evidência antes de conclusão: especificado, implementado, compilado, testado e homologado são estados diferentes.
 
@@ -67,3 +74,4 @@ Consulte:
 - `docs/production/UNREAL-MIGRATION-PLAN.md`
 - `docs/production/roadmap.md`
 - `docs/visual/art-direction.md`
+- `docs/assets/ASSET-REGISTER.md`
