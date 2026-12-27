@@ -4,14 +4,14 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(path, "utf8");
 
-test("visão do produto e roadmap identificam Godot 4.8 como engine oficial", async () => {
+test("visão do produto e roadmap identificam Unreal 5.9 como engine oficial e Godot como legado", async () => {
   const vision = await read("docs/product/vision.md");
   const roadmap = await read("docs/production/roadmap.md");
   const adr = await read("docs/decisions/ADR-0001-engine-selection.md");
 
-  assert.match(vision, /Godot Engine 4\.8/);
+  assert.match(vision, /Unreal Engine 5\.9/);
   assert.doesNotMatch(vision, /engine ainda não foi escolhida/i);
-  assert.match(roadmap, /Godot Engine 4\.8/);
+  assert.match(roadmap, /Godot 4\.8.*legado/i);
   assert.match(adr, /Status:\*\* Aceita/i);
 });
 
