@@ -7,21 +7,32 @@ const requiredFiles = [
   "SECURITY.md",
   "package.json",
   ".github/workflows/ci.yml",
+  ".github/workflows/playtest-build.yml",
   ".github/pull_request_template.md",
   "docs/product/vision.md",
   "docs/architecture/system-overview.md",
   "docs/decisions/ADR-0001-engine-selection.md",
   "docs/decisions/ADR-0002-narrative-baseline.md",
   "docs/production/roadmap.md",
+  "docs/production/release-process.md",
   "docs/quality/definition-of-done.md",
   "docs/narrative/source-and-edition-governance.md",
+  "docs/playtesting/PLAYTEST-0.1.0.md",
+  "docs/playtesting/THIRD-PARTY-NOTICES.md",
+  "game/project.godot",
+  "game/export_presets.cfg",
+  "scripts/build-playtest.sh",
+  "THIRD_PARTY_NOTICES/GODOT_LICENSE.txt",
+  "THIRD_PARTY_NOTICES/GODOT_COPYRIGHT.txt",
   "tests/narrative-governance.test.mjs",
-  "tests/repository-foundation.test.mjs"
+  "tests/repository-foundation.test.mjs",
+  "tests/playtest-release.test.mjs"
 ];
 
 const requiredDirectories = [
   ".github", "assets", "backend", "config", "docs",
-  "game", "scripts", "tests", "tools"
+  "docs/playtesting", "game", "scripts", "tests",
+  "tools", "THIRD_PARTY_NOTICES"
 ];
 
 async function exists(target) {
