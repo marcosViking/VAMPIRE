@@ -202,8 +202,6 @@ func attack_nearby() -> bool:
 		return false
 
 	var damage: float = _get_melee_damage()
-	if is_feral_form:
-		damage *= float(_profile.get("feral_damage_multiplier", 1.0))
 	target.call("take_damage", damage, self)
 	_attack_cooldown_left = float(_profile.get("melee_cooldown", 0.6))
 	status_message.emit("Ataque acertou: %.0f de dano." % damage)
@@ -355,7 +353,10 @@ func load_character(file_path: String = DEFAULT_SAVE_PATH) -> bool:
 
 
 func _get_melee_damage() -> float:
-	return float(_profile.get("melee_damage", 0.0)) + float(maxi(0, level - 1)) * 2.0
+	var damage := float(_profile.get("melee_damage", 0.0)) + float(maxi(0, level - 1)) * 2.0
+	if is_feral_form:
+		damage *= float(_profile.get("feral_damage_multiplier", 1.0))
+	return damage
 
 
 func get_character_sheet() -> Dictionary:
