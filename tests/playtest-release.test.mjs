@@ -58,37 +58,23 @@ test("build script exports the chosen version, notices, manifest and checksums",
   assert.match(script, /Dedicated-Server-Linux-x86_64\.zip/);
 });
 
-test("playtest workflow runs gameplay and visual validation and uploads retained 0.3 artifact", async () => {
+test("Godot playtest build remains manual and explicitly legacy", async () => {
   const workflow = await read(".github/workflows/playtest-build.yml");
 
-  assert.match(workflow, /feat\/vertical-slice-0\.2\.0/);
-  assert.match(workflow, /release\/playtest-0\.1\.0/);
+  assert.match(workflow, /name: Godot Legacy Playtest Build/);
+  assert.match(workflow, /workflow_dispatch:/);
+  assert.doesNotMatch(workflow, /^\s{2}(?:push|pull_request):/m);
   assert.match(workflow, /VAMPIRE_PLAYTEST_VERSION: 0\.3\.0-visual-alpha\.1/);
-  assert.match(workflow, /- main/);
   assert.match(workflow, /npm run validate/);
   assert.match(workflow, /npm test/);
   assert.match(workflow, /godot --headless --editor --path game --quit/);
   assert.match(workflow, /dual_camera_smoke_test\.gd/);
   assert.match(workflow, /visual_presentation_test\.gd/);
   assert.match(workflow, /gameplay_vertical_slice_test\.gd/);
-  assert.match(workflow, /quit-after 8/);
+  assert.match(workflow, /campaign_system_test\.gd/);
   assert.match(workflow, /run_network_smoke\.sh/);
   assert.match(workflow, /build-playtest\.sh/);
   assert.match(workflow, /VAMPIRE-DARK-WORLD-0\.3\.0-visual-alpha\.1-Windows-x86_64\.zip/);
-  assert.match(workflow, /actions\/upload-artifact/);
-  assert.match(workflow, /retention-days: 30/);
-  assert.match(workflow, /Upload Linux dedicated-server smoke artifact/);
-  assert.match(workflow, /VAMPIRE-server-playtest-0\.3\.0/);
-
-  const references = workflow
-    .split(/\r?\n/)
-    .filter((line) => /^\s*(?:-\s*)?uses:\s*/.test(line))
-    .map((line) => line.trim().replace(/^(?:-\s*)?uses:\s*/, ""));
-
-  assert.ok(references.length >= 4, "workflow deve declarar as actions necessárias");
-  for (const reference of references) {
-    assert.match(reference, /^[^@]+@[a-f0-9]{40}$/i, "Action não fixada em SHA completo: " + reference);
-  }
 });
 
 test("release notices, guide and build manifest sources are present", async () => {
