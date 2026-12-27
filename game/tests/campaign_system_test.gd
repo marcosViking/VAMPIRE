@@ -3,7 +3,7 @@ extends SceneTree
 const CATALOG = preload("res://scripts/campaign_catalog.gd")
 const DIRECTOR = preload("res://scripts/campaign_director.gd")
 const WORLD = preload("res://scripts/campaign_world.gd")
-const TEST_SAVE = "user://campaign-system-test.cfg"
+const TEST_SAVE = "user://campaign-system-test/nested/campaign.cfg"
 
 
 func _initialize() -> void:
@@ -83,6 +83,17 @@ func _run() -> void:
 		return
 	if not _expect(not bool(director.call("advance_to_next_mission", TEST_SAVE)), "Não pode existir missão 16."):
 		return
+
+	var completed_restore := DIRECTOR.new() as Node
+	root.add_child(completed_restore)
+	if not _expect(bool(completed_restore.call("load_progress", TEST_SAVE)), "Campanha concluída deve sobreviver ao reinício."):
+		return
+	if not _expect(bool(completed_restore.get("campaign_complete")), "Load deve restaurar o estado de campanha concluída."):
+		return
+	if not _expect(completed_restore.get("completed_mission_ids").size() == 15, "Load deve restaurar as quinze missões concluídas."):
+		return
+	completed_restore.queue_free()
+	await process_frame
 
 	var invalid := ConfigFile.new()
 	invalid.set_value("meta", "schema_version", 999)
