@@ -20,6 +20,9 @@ var mission_completed: bool = false
 
 
 func _ready() -> void:
+	if OS.has_feature("dedicated_server") or "--server" in OS.get_cmdline_user_args():
+		get_tree().change_scene_to_file("res://scenes/dedicated_server.tscn")
+		return
 	_build_world()
 	_spawn_player()
 	_spawn_enemies()
