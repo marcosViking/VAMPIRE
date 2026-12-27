@@ -11,4 +11,10 @@ class VAMPIREDARKWORLD_API AVDWGameMode : public AGameModeBase
 
 public:
     AVDWGameMode();
+
+protected:
+    virtual void BeginPlay() override;
+
+private:
+    void SpawnDynamicHDRSky();
 };
