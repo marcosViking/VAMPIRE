@@ -8,8 +8,8 @@ test("Visual Alpha 0.3.0 is explicitly versioned as the gothic visual reconstruc
   const project = await read("game/project.godot");
   const guide = await read("docs/playtesting/PLAYTEST-0.3.0.md");
 
-  assert.match(project, /config\/name="VAMPIRE — DARK WORLD \\| Visual Alpha 0\\.3\\.0"/);
-  assert.match(project, /config\/version="0\\.3\\.0"/);
+  assert.match(project, /config\/name="VAMPIRE — DARK WORLD \| Visual Alpha 0\.3\.0"/);
+  assert.match(project, /config\/version="0\.3\.0"/);
   assert.match(project, /config\/features=PackedStringArray\("4\.8"\)/);
   assert.match(guide, /build experimental/i);
   assert.match(guide, /combate/i);
@@ -39,9 +39,9 @@ test("Windows export preset is tracked, x86_64 and does not carry export credent
 test("build script exports the chosen version, notices, manifest and checksums", async () => {
   const script = await read("scripts/build-playtest.sh");
 
-  assert.match(script, /VAMPIRE_PLAYTEST_VERSION:-0\\.3\\.0-visual-alpha\\.1/);
+  assert.match(script, /VAMPIRE_PLAYTEST_VERSION:-0\.3\.0-visual-alpha\.1/);
   assert.match(script, /--export-debug "Windows Desktop"/);
-  assert.match(script, /PLAYTEST-0\.2\.0\.md/);
+  assert.match(script, /PLAYTEST-0\.3\.0\.md/);
   assert.match(script, /GODOT_LICENSE\.txt/);
   assert.match(script, /GODOT_COPYRIGHT\.txt/);
   assert.match(script, /BUILD-INFO\.txt/);
@@ -63,22 +63,22 @@ test("playtest workflow runs gameplay and visual validation and uploads retained
 
   assert.match(workflow, /feat\/vertical-slice-0\.2\.0/);
   assert.match(workflow, /release\/playtest-0\.1\.0/);
-  assert.match(workflow, /VAMPIRE_PLAYTEST_VERSION: 0\\.3\\.0-visual-alpha\\.1/);
+  assert.match(workflow, /VAMPIRE_PLAYTEST_VERSION: 0\.3\.0-visual-alpha\.1/);
+  assert.match(workflow, /- main/);
   assert.match(workflow, /npm run validate/);
   assert.match(workflow, /npm test/);
   assert.match(workflow, /godot --headless --editor --path game --quit/);
   assert.match(workflow, /dual_camera_smoke_test\.gd/);
   assert.match(workflow, /visual_presentation_test\.gd/);
-  assert.match(workflow, /- main/);
   assert.match(workflow, /gameplay_vertical_slice_test\.gd/);
   assert.match(workflow, /quit-after 8/);
   assert.match(workflow, /run_network_smoke\.sh/);
   assert.match(workflow, /build-playtest\.sh/);
-  assert.match(workflow, /VAMPIRE-DARK-WORLD-0\.2\.0-playtest\.1-Windows-x86_64\.zip/);
+  assert.match(workflow, /VAMPIRE-DARK-WORLD-0\.3\.0-visual-alpha\.1-Windows-x86_64\.zip/);
   assert.match(workflow, /actions\/upload-artifact/);
   assert.match(workflow, /retention-days: 30/);
   assert.match(workflow, /Upload Linux dedicated-server smoke artifact/);
-  assert.match(workflow, /VAMPIRE-server-playtest-0\.2\.0/);
+  assert.match(workflow, /VAMPIRE-server-playtest-0\.3\.0/);
 
   const references = workflow
     .split(/\r?\n/)
@@ -87,7 +87,7 @@ test("playtest workflow runs gameplay and visual validation and uploads retained
 
   assert.ok(references.length >= 4, "workflow deve declarar as actions necessárias");
   for (const reference of references) {
-    assert.match(reference, /^[^@]+@[a-f0-9]{40}$/i, `Action não fixada em SHA completo: ${reference}`);
+    assert.match(reference, /^[^@]+@[a-f0-9]{40}$/i, "Action não fixada em SHA completo: " + reference);
   }
 });
 
@@ -102,7 +102,7 @@ test("release notices, guide and build manifest sources are present", async () =
   assert.match(notices, /COPYRIGHT\.txt/);
   assert.match(guide, /não assinada/i);
   assert.match(guide, /multiplayer de produção/i);
-  assert.match(validator, /docs\/playtesting\/PLAYTEST-0\.2\.0\.md/);
+  assert.match(validator, /docs\/playtesting\/PLAYTEST-0\.3\.0\.md/);
   assert.match(validator, /game\/scripts\/character_profile\.gd/);
 });
 
