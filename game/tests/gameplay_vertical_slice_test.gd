@@ -27,7 +27,7 @@ func _run() -> void:
 	root.add_child(player)
 	await process_frame
 
-	var ai_enemy := _spawn_enemy(Vector3(0.0, 0.0, -4.0))
+	var ai_enemy := _spawn_enemy(Vector3(0.0, 0.0, -4.0)) as CharacterBody3D
 	ai_enemy.call("_update_combat_intent", 0.016, player)
 	if not _expect(float(ai_enemy.velocity.z) > 0.0, "Sentinela deve gerar movimento de perseguição em direção ao jogador."):
 		return
