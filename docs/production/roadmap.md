@@ -1,123 +1,65 @@
 # Roadmap de produção
 
-## Organização por diretorias
+## Decisões atuais
 
-1. **Narrativa e Conteúdo:** universo, baseline V5 para o domínio Vampiro, classes, personagens, ficha original, missões e continuidade.
-2. **Arte e Tecnologia Visual:** identidade visual original, visuais de classe, câmeras, gráficos e engine.
-3. **Engenharia e Gameplay:** arquitetura, criação funcional da ficha, combate em tempo real, IA, mundo, recursos, progressão, persistência e multiplayer.
+- **Engine oficial:** Unreal Engine 5.9, conforme ADR-0001.
+- **Implementação oficial:** projeto C++/Blueprint em `Unreal/`.
+- **Protótipo legado:** Godot 4.8 em `game/`, congelado para referência e regressão temporária.
+- **Conteúdo:** original; V5 permanece apenas como baseline interna de pesquisa do domínio Vampiro.
+- **Plataforma inicial:** Windows x86_64 desktop; requisitos mínimos finais dependem de benchmark.
 
-## Decisões de produto registradas
+A decisão editorial não declara licença, parceria ou afiliação oficial. Direitos de marcas, cenário e elementos identificadores seguem como gate antes de distribuição.
 
-- **Referência editorial Vampiro:** V5, somente como baseline interna do domínio Vampiro.
-- **Política de conteúdo:** original; Humanos e Lobisomens têm sistemas próprios.
-- **Engine oficial:** Godot Engine 4.8, conforme ADR-0001.
+## Histórico preservado
 
-A decisão editorial V5/conteúdo original não representa licença, parceria ou afiliação oficial. Direitos de marcas, cenário e elementos identificadores seguem como gate antes de distribuição.
+| Marco | Situação |
+|---|---|
+| PR #1 — Narrativa e conteúdo | Base documental, classes, ficha original e governança de conteúdo. |
+| PR #2 — Direção visual e engine | Primeira decisão Godot e protótipo de duas câmeras; decisão de engine agora substituída pela ADR-0001. |
+| PR #4 — Fatia vertical Godot 0.2.0 | Combate local, habilidades iniciais, inimigos, missão, HUD, progressão e save/load. |
+| PR #8 — Visual Alpha 0.3.0 | Reconstrução gótica procedural e representação de classes no protótipo legado. Não é arte final. |
+| Migração UE 5.9 | Nova linha oficial; bootstrap C++ criado, ainda não compilado no Unreal Editor. |
 
-## PRs e marcos de implementação
+## Estado da migração Unreal
 
-| Marco | Escopo | Entrega |
-|---|---|---|
-| PR 01 | Narrativa e Conteúdo | Base documental, três classes, ficha original e governança de conteúdo. GitHub PR #1. |
-| PR 02 | Arte e Tecnologia Visual | Direção visual documentada, Godot 4.8 e protótipo de duas câmeras com silhuetas temporárias. GitHub PR #2. |
-| PR 03 | Engenharia e Gameplay | Primeira fatia vertical single-player 0.2.0: combate, habilidades, inimigos, missão, HUD, progressão e save/load. Implementação no GitHub PR #4. |
-| Base de playtest | Build técnica anterior 0.1.0 | Pipeline e preset Windows usados como base; GitHub PR #3. Não confundir com a fatia 0.2.0. |
+- [x] Registrar a decisão oficial Unreal Engine 5.9.
+- [x] Criar descritor `.uproject`, módulo e targets C++.
+- [x] Criar `AVDWGameMode` e `AVDWCharacter`.
+- [x] Preparar câmera isométrica ortográfica e primeira pessoa no mesmo Pawn.
+- [x] Preparar configuração inicial de input e renderização desktop.
+- [ ] Abrir o projeto no Unreal Editor 5.9.
+- [ ] Compilar targets Editor e Game com toolchain suportado.
+- [ ] Criar mapa de teste e Blueprint de personagem.
+- [ ] Validar troca de câmera, movimento, colisão e visibilidade.
+- [ ] Criar primeira captura com assets artísticos reais.
 
-## Fase 0 — Fundação
+## Fases de produção
 
-- [x] Estrutura inicial, documentação, templates e CI mínima.
-- [ ] Revisão independente dos diffs.
-- [ ] Homologação aplicável e autorização explícita para merge.
+1. **Fatia técnica:** compilar o projeto Unreal, criar o mapa de entrada, validar Pawn/câmeras e input.
+2. **Vertical slice visual:** produzir kit modular gótico, catedral e ruas de Santa Bruma, materiais PBR, Lumen/Nanite/Virtual Shadow Maps quando suportados, névoa, iluminação e composição artística.
+3. **Personagens:** modelos esqueléticos, rigs, animações, roupas/equipamentos modulares, três identidades de classe e transformação.
+4. **Gameplay:** portar atributos, recursos, ataque, habilidades, IA inimiga, morte, feedback, XP e progressão; avaliar GAS.
+5. **Campanha:** portar cinco regiões/quinze missões, dados, encontros e save versionado.
+6. **UI:** HUD, ficha, menus, feedback, acessibilidade e suporte às duas câmeras.
+7. **Multiplayer:** arquitetura de servidor autoritativo, validação e replicação de gameplay, após o loop single-player estabilizar.
+8. **Qualidade:** perfis Low/Medium/High/Epic, benchmark, build Windows, testes, captura e homologação.
 
-## Fase 1 — Definição do produto
+Detalhes, gates e responsáveis estão em `docs/production/UNREAL-MIGRATION-PLAN.md`.
 
-- [x] Definir V5 como baseline editorial interna para o domínio Vampiro.
-- [x] Definir política de conteúdo original e separar os sistemas das três classes.
-- [x] Registrar ADR-0002 e governança de fontes/conteúdo original.
-- [ ] Inventariar a fonte primária V5 efetivamente consultada, versão/errata e localizadores.
-- [ ] Avaliar direitos de marcas, cenário e elementos identificadores antes de distribuição.
-- [ ] Homologar a Bíblia Narrativa, ficha e catálogos originais.
-- [ ] Fechar direção visual final para classes, personagens e transformações.
-- [x] Selecionar Godot Engine 4.8 e registrar decisão aprovada.
-- [ ] Definir plataformas, requisitos mínimos e orçamento de desempenho em hardware.
-- [x] Implementar e testar tecnicamente as duas perspectivas no mesmo personagem.
-- [x] Criar silhuetas procedurais placeholder para as três classes.
-- [ ] Homologar visualmente enquadramento, legibilidade, animações e controles.
+## Regras de avanço
 
-## Protótipo técnico Godot 4.8
+- Não remover o protótipo Godot antes da paridade mínima no Unreal.
+- Não declarar o bootstrap como jogo jogável ou como compilado sem build real.
+- Não declarar a CI como build Unreal enquanto não houver runner com Unreal 5.9 instalado e autorizado.
+- Não usar primitivas de debug como apresentação visual final.
+- Uma fase só termina com critérios atendidos, evidência verificável e revisão.
+- Nenhum merge é autorizado automaticamente pela CI.
 
-- [x] Projeto Godot 4.8 e importação headless reproduzível.
-- [x] Uma entidade com câmera isométrica e primeira pessoa.
-- [x] Alternância e movimento básico.
-- [x] CI de importação, câmeras, movimento, boot e ENet local.
-- [ ] Inspeção visual em ambiente gráfico e homologação de controles.
-- [ ] Benchmark Mobile versus Compatibility no hardware-alvo.
+## Gates externos
 
-## Fatia vertical 0.2.0
-
-- [x] Perfis de Humano, Vampiro e Lobisomem com atributos e recurso.
-- [x] Ataque básico com alcance e cooldown.
-- [x] Uma habilidade original com custo por classe.
-- [x] Inimigo inicial com perseguição, ataque e morte.
-- [x] Missão curta de arena com três alvos.
-- [x] XP, nível e recompensa por conclusão.
-- [x] HUD e painel de ficha com status/atributos.
-- [x] Save/load local com schema e validação.
-- [x] CI headless de gameplay, câmeras, boot e dois clientes ENet na PR #4.
-- [x] Export Windows e Linux smoke-server, com manifesto e SHA-256 verificados na pipeline.
-- [ ] Teste interativo em Windows físico.
-- [ ] Inspeção visual, benchmark Mobile/Compatibility e homologação de controles.
-- [ ] Revisão independente da PR #4 e autorização para merge.
-
-## Campanha dos cinco territórios — branch feat/campaign-five-maps
-
-- [x] Estruturar cinco capítulos, cinco regiões e quinze missões originais.
-- [x] Gerar cinco mapas 3D greybox com geometria, landmarks, paletas e colisões próprias.
-- [x] Integrar encontros escalonados, recompensas de XP, chefes greybox e avanço manual.
-- [x] Persistir o progresso da campanha em arquivo separado do personagem, com schema validado.
-- [x] Testes estáticos e integração Godot headless para catálogo, mapas, progressão e save/load.
-- [ ] Revisão independente, teste visual interativo e aprovação de gameplay.
-- [ ] Substituir greybox por arte final, desenvolver IA/padrões exclusivos para chefes e conteúdo narrativo interativo.
-
-## Visual Alpha 0.3.0 — primeira passagem
-
-- [x] Estabelecer o kit reutilizável de materiais, geometria arquitetônica e iluminação gótica procedural.
-- [x] Reconstruir a Cidade Velha como primeira região demonstrativa.
-- [x] Dar identidade visual mais detalhada às três classes, com view models de primeira pessoa.
-- [x] Redesenhar a Sentinela Corrompida e apresentar visualmente o estado feral do Lobisomem.
-- [x] Adicionar teste de apresentação visual à CI e ao pipeline de build.
-- [ ] Produzir e integrar modelos 3D finais, rigs e animações esqueléticas.
-- [ ] Levar o mesmo nível de acabamento às outras quatro regiões.
-- [ ] Fazer inspeção gráfica manual, benchmark e homologação em hardware-alvo.
-
-## Fase 2 — Expansão da fatia vertical
-
-- [ ] Criador completo de ficha para cada classe e validação editorial.
-- [ ] Inventário, armas/equipamentos e itens.
-- [ ] Combate expandido: bloqueio, esquiva, dano por tipo, alvos, feedback e balanceamento.
-- [ ] Poderes adicionais, progressão e transformação avançada.
-- [ ] IA com navegação, percepção, estados e tática.
-- [ ] Uma área representativa com interação, NPCs, diálogos e consequências.
-- [ ] Missões narrativas, escolhas, objetivos e recompensas.
-- [ ] Modelos, rigs, animações, roupas, VFX e áudio finais.
-- [ ] Save slots, backup e migração de schema.
-- [x] Harness Linux de transporte ENet para smoke com dois clientes (não é runtime de jogo multiplayer).
-- [ ] Servidor de jogo autoritativo com replicação de personagem/combate, múltiplos clientes de gameplay, autenticação, reconexão, persistência online e segurança de sessão.
-- [ ] Benchmark Mobile versus Compatibility na mesma máquina/cena e em hardware-alvo.
-
-## Fase 3 — Produção
-
-Expandir conteúdo, mapas, personagens, facções originais, poderes e sistemas depois de a fatia vertical passar pelos critérios de qualidade e gates de direitos. Os cinco mapas foram prototipados em greybox na branch `feat/campaign-five-maps`; produção de arte final, conteúdo interativo e validação individual continuam pendentes.
-
-## Gates externos que não podem ser marcados como concluídos por código
-
-- Fonte primária V5, edição/errata e localizadores efetivamente usados.
-- Avaliação qualificada e autorização para marcas, cenário e elementos de terceiros quando necessárias.
-- Homologação editorial da bíblia/ficha/conteúdo original.
-- Assinatura de binário e distribuição pública.
-- Homologação manual em hardware, benchmark e acessibilidade.
+- Revisão editorial do universo, ficha e conteúdo original.
+- Avaliação de direitos/licenças de marcas, cenário e assets.
+- Revisão do EULA Unreal e dos termos dos assets antes de distribuição.
+- Benchmark em hardware mínimo definido.
+- Homologação manual de gameplay, visual e acessibilidade.
 - Revisão independente e autorização explícita para merge.
-
-## Regra de avanço
-
-Uma fase só é concluída com evidência verificável, critérios de aceite atendidos e decisão registrada. Documentação e protótipos não devem ser reportados como funcionalidades de produção.
