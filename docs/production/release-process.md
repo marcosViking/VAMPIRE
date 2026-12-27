@@ -10,10 +10,10 @@
 
 ## Builds de teste
 
-O Playtest 0.1.0 é uma prévia técnica, não uma release de produção. A branch `release/playtest-0.1.0` aciona `.github/workflows/playtest-build.yml` em cada push. O workflow executa validação Node.js, importação Godot 4.8.0, os testes headless de câmera/movimento, o boot da cena e o smoke test ENet; depois exporta o preset Windows Desktop em modo debug e envia o ZIP com `actions/upload-artifact`.
+O Playtest 0.1.0 é a prova técnica de duas câmeras/movimento. O Playtest 0.2.0 é uma fatia vertical single-player com combate, classes, IA inicial, missão, XP, ficha e save/load local.
 
-O artefato é retido por 30 dias na execução da GitHub Actions. O manifesto registra versão, SHA do commit, versão da engine e hashes SHA-256. A build não é assinada e ainda precisa ser testada em hardware real. Não publicar como release de produção nem promover a tag sem homologação funcional, revisão independente, verificação de direitos e autorização explícita.
+A branch `feat/vertical-slice-0.2.0` aciona `.github/workflows/playtest-build.yml`. O workflow executa validação Node.js, testes, importação Godot 4.8.0, smoke de câmeras, gameplay, boot da cena e ENet local; depois exporta Windows Desktop em modo debug e envia o ZIP com `actions/upload-artifact`.
 
-O preset `game/export_presets.cfg` pode ser versionado e não deve conter credenciais. `.godot/export_credentials.cfg` permanece local e não deve ser enviado ao Git.
+O artefato é retido por 30 dias. O manifesto registra versão, SHA do commit, engine e hashes SHA-256. A build não é assinada e precisa de teste em hardware real. Não publicar como release de produção nem promover tag sem homologação funcional, revisão independente, verificação de direitos e autorização explícita.
 
-A fundação do repositório não produz nem declara uma build jogável; o Playtest 0.1.0 limita-se ao protótipo técnico descrito no seu guia.
+O preset `game/export_presets.cfg` pode ser versionado e não deve conter credenciais. `.godot/export_credentials.cfg` permanece local.
