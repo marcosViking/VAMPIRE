@@ -23,6 +23,34 @@ test("C++ player keeps one Pawn with isometric and first-person cameras", async 
   assert.match(source, /SetCameraMode\(NewMode\)/);
 });
 
+test("the C++ player implements all three class profiles, combat and versioned persistence", async () => {
+  const header = await read("Unreal/Source/VampireDarkWorld/Public/VDWCharacter.h");
+  const source = await read("Unreal/Source/VampireDarkWorld/Private/VDWCharacter.cpp");
+  const save = await read("Unreal/Source/VampireDarkWorld/Public/VDWCharacterSaveGame.h");
+  for (const ability of ["Disparo Tático", "Toque Predatório", "Ruptura Feral"]) {
+    assert.ok(source.includes(ability), `Class ability missing: ${ability}`);
+  }
+  for (const behavior of ["PerformBasicAttack", "ActivateClassAbility", "GainExperience", "SaveCharacter", "LoadCharacter", "TakeDamage"]) {
+    assert.ok(header.includes(behavior) || source.includes(behavior), `Gameplay behavior missing: ${behavior}`);
+  }
+  assert.match(source, /FeralDamageMultiplier/);
+  assert.match(source, /AbilityHealing/);
+  assert.match(source, /SaveGameToSlot/);
+  assert.match(source, /LoadGameFromSlot/);
+  assert.match(source, /SchemaVersion/);
+  assert.match(save, /CurrentSchemaVersion = 1/);
+});
+
+test("enemy C++ class chases, attacks, dies once and awards XP", async () => {
+  const header = await read("Unreal/Source/VampireDarkWorld/Public/VDWEnemyCharacter.h");
+  const source = await read("Unreal/Source/VampireDarkWorld/Private/VDWEnemyCharacter.cpp");
+  assert.match(header, /class VAMPIREDARKWORLD_API AVDWEnemyCharacter/);
+  assert.match(source, /AddMovementInput/);
+  assert.match(source, /ApplyDamage/);
+  assert.match(source, /GainExperience/);
+  assert.match(source, /bIsDead/);
+});
+
 test("GameMode selects the one dual-camera character class", async () => {
   const gameMode = await read("Unreal/Source/VampireDarkWorld/Private/VDWGameMode.cpp");
   assert.match(gameMode, /DefaultPawnClass = AVDWCharacter::StaticClass\(\)/);
