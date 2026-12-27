@@ -218,8 +218,6 @@ AVDWCharacter::AVDWCharacter()
     FirstPersonMagicLight->SetVisibility(false);
     FirstPersonWeaponLight->SetVisibility(false);
 
-    ApplyClassProfile(true, false);
-    UpdateClassVisuals();
 }
 
 void AVDWCharacter::PossessedBy(AController* NewController)
@@ -231,11 +229,9 @@ void AVDWCharacter::PossessedBy(AController* NewController)
 void AVDWCharacter::BeginPlay()
 {
     Super::BeginPlay();
+    ApplyClassProfile(true, false);
     SetCameraMode(CameraMode);
     BP_OnCharacterClassChanged(CharacterClass);
-    BP_OnHealthChanged(Health, MaxHealth);
-    BP_OnResourceChanged(Resource, MaxResource, ResourceName);
-    BP_OnExperienceChanged(Experience, Level);
     UpdateClassVisuals();
 }
 
@@ -347,6 +343,11 @@ void AVDWCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 
 void AVDWCharacter::SetCameraMode(EVDWCameraMode NewMode)
 {
+    if (static_cast<uint8>(NewMode) > static_cast<uint8>(EVDWCameraMode::FirstPerson))
+    {
+        NewMode = EVDWCameraMode::Isometric;
+    }
+
     CameraMode = NewMode;
     const bool bUseFirstPerson = CameraMode == EVDWCameraMode::FirstPerson;
 
@@ -383,6 +384,9 @@ void AVDWCharacter::SetCameraMode(EVDWCameraMode NewMode)
         PlayerController->SetShowMouseCursor(!bUseFirstPerson);
         if (bUseFirstPerson)
         {
+            // Isometric movement rotates the actor independently of controller yaw.
+            // Synchronize before enabling controller-driven yaw to avoid a camera snap.
+            PlayerController->SetControlRotation(FRotator(LookPitch, GetActorRotation().Yaw, 0.0f));
             PlayerController->SetInputMode(FInputModeGameOnly());
         }
         else
@@ -853,11 +857,19 @@ void AVDWCharacter::GainExperience(int32 Amount)
 
 bool AVDWCharacter::SaveCharacter(const FString& SlotName, int32 UserIndex)
 {
+    const FVector CharacterLocation = GetActorLocation();
     if (SlotName.IsEmpty() || SlotName.Len() > 32 || SlotName != SlotName.TrimStartAndEnd() ||
-        SlotName.Contains(TEXT("/")) || UserIndex < 0 ||
-        !FMath::IsFinite(Health) || !FMath::IsFinite(Resource) ||
-        Health < 0.0f || Resource < 0.0f || Level < 1 || Level > 99 ||
-        Experience < 0 || Experience > 99 || !bIsAlive)
+        SlotName.Contains(TEXT("/")) || SlotName.Contains(TEXT("\\")) || SlotName.Contains(TEXT("..")) ||
+        UserIndex < 0 || CharacterName.Len() < 2 || CharacterName.Len() > 24 ||
+        CharacterName != CharacterName.TrimStartAndEnd() ||
+        static_cast<uint8>(CharacterClass) > static_cast<uint8>(EVDWCharacterClass::Werewolf) ||
+        !FMath::IsFinite(Health) || !FMath::IsFinite(MaxHealth) ||
+        !FMath::IsFinite(Resource) || !FMath::IsFinite(MaxResource) ||
+        !FMath::IsFinite(CharacterLocation.X) || !FMath::IsFinite(CharacterLocation.Y) ||
+        !FMath::IsFinite(CharacterLocation.Z) || MaxHealth <= 0.0f || MaxResource <= 0.0f ||
+        Health < 0.0f || Health > MaxHealth || Resource < 0.0f || Resource > MaxResource ||
+        HealthPotions < 0 || HealthPotions > 20 || ResourcePotions < 0 || ResourcePotions > 20 ||
+        Level < 1 || Level > 99 || Experience < 0 || Experience > 99 || !bIsAlive)
     {
         return false;
     }
@@ -877,7 +889,7 @@ bool AVDWCharacter::SaveCharacter(const FString& SlotName, int32 UserIndex)
     SaveData->Resource = Resource;
     SaveData->HealthPotions = HealthPotions;
     SaveData->ResourcePotions = ResourcePotions;
-    SaveData->CharacterLocation = GetActorLocation();
+    SaveData->CharacterLocation = CharacterLocation;
 
     return UGameplayStatics::SaveGameToSlot(SaveData, SlotName, UserIndex);
 }
@@ -885,8 +897,8 @@ bool AVDWCharacter::SaveCharacter(const FString& SlotName, int32 UserIndex)
 bool AVDWCharacter::LoadCharacter(const FString& SlotName, int32 UserIndex)
 {
     if (SlotName.IsEmpty() || SlotName.Len() > 32 || SlotName != SlotName.TrimStartAndEnd() ||
-        SlotName.Contains(TEXT("/")) || UserIndex < 0 ||
-        !UGameplayStatics::DoesSaveGameExist(SlotName, UserIndex))
+        SlotName.Contains(TEXT("/")) || SlotName.Contains(TEXT("\\")) || SlotName.Contains(TEXT("..")) ||
+        UserIndex < 0 || !UGameplayStatics::DoesSaveGameExist(SlotName, UserIndex))
     {
         return false;
     }
@@ -897,6 +909,7 @@ bool AVDWCharacter::LoadCharacter(const FString& SlotName, int32 UserIndex)
         SaveData->SchemaVersion < 1 || SaveData->SchemaVersion > UVDWCharacterSaveGame::CurrentSchemaVersion ||
         SaveData->CharacterClassId > static_cast<uint8>(EVDWCharacterClass::Werewolf) ||
         SaveData->CharacterName.Len() < 2 || SaveData->CharacterName.Len() > 24 ||
+        SaveData->CharacterName != SaveData->CharacterName.TrimStartAndEnd() ||
         SaveData->Level < 1 || SaveData->Level > 99 ||
         SaveData->Experience < 0 || SaveData->Experience > 99 ||
         (SaveData->SchemaVersion >= 2 && (SaveData->HealthPotions < 0 || SaveData->HealthPotions > 20 ||
@@ -929,6 +942,9 @@ bool AVDWCharacter::LoadCharacter(const FString& SlotName, int32 UserIndex)
     HealthPotions = SaveData->SchemaVersion >= 2 ? SaveData->HealthPotions : 3;
     ResourcePotions = SaveData->SchemaVersion >= 2 ? SaveData->ResourcePotions : 2;
     bIsAlive = Health > 0.0f;
+    CommandTarget.Reset();
+    MoveDestination = FVector::ZeroVector;
+    bHasMoveDestination = false;
     bIsFeralForm = false;
     FeralTimeRemaining = 0.0f;
     AttackCooldownRemaining = 0.0f;
@@ -1134,7 +1150,7 @@ void AVDWCharacter::AddHealthPotion(int32 Quantity)
     {
         return;
     }
-    HealthPotions = FMath::Clamp(HealthPotions + Quantity, 0, 20);
+    HealthPotions = FMath::Min(20, HealthPotions + FMath::Clamp(Quantity, 0, 20));
     BP_OnCombatMessage(NSLOCTEXT("VAMPIRE", "HealthPotionPicked", "Poção de vida recolhida."));
 }
 
@@ -1144,7 +1160,7 @@ void AVDWCharacter::AddResourcePotion(int32 Quantity)
     {
         return;
     }
-    ResourcePotions = FMath::Clamp(ResourcePotions + Quantity, 0, 20);
+    ResourcePotions = FMath::Min(20, ResourcePotions + FMath::Clamp(Quantity, 0, 20));
     BP_OnCombatMessage(NSLOCTEXT("VAMPIRE", "ResourcePotionPicked", "Poção de recurso recolhida."));
 }
 
