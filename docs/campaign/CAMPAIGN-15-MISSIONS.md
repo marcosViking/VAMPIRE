@@ -1,4 +1,6 @@
-# VAMPIRE — DARK WORLD | Campanha dos Cinco Territórios
+# Campanha dos cinco territórios — especificação e protótipo legado
+
+> **Estado:** o catálogo narrativo e a estrutura de cinco capítulos/quinze missões continuam válidos. A implementação de mapas e testes citada neste documento foi feita em Godot 4.8 e ainda não foi portada para Unreal Engine 5.9. Não tratar os mapas Godot como conteúdo executável do cliente oficial.
 
 ## Estrutura
 
@@ -67,10 +69,21 @@ Nesta primeira implementação, a narrativa é apresentada por briefings curtos 
 - Escalonamento de vida, dano, recompensa de XP e escala visual por encontro.
 - Controle de campanha, conclusão idempotente, progressão sequencial e save/load separado.
 - HUD com região, capítulo, missão, objetivos, alvos restantes e instrução para avançar.
-- Testes Godot headless para catálogo, integridade, progressão, save/load, rejeição de schema e geração dos cinco mapas.
+- **Histórico legado:** testes Godot headless validavam catálogo, integridade, progressão, save/load, rejeição de schema e geração dos cinco mapas. Na migração Unreal, esses contratos precisam ser reimplementados/testados em Data Assets e Automation Tests.
 
 ## Limites conhecidos
 
 Esta entrega fornece uma campanha jogável em greybox com loop de combate de eliminação. Os cinco territórios têm composição espacial e paletas distintas, porém ainda usam geometria procedural temporária. Não há ainda arte final, texturas PBR, malhas de produção, navegação avançada, missões de investigação/interação, NPCs, diálogos, cinematics, puzzles, áudio, dublagem, chefes com padrões exclusivos ou escolhas narrativas. Cada chefe usa a base de IA de sentinela com atributos escalonados; não deve ser descrito como comportamento de chefe final exclusivo.
 
 O modo permanece single-player local. O harness ENet da versão anterior não foi convertido em servidor multiplayer de gameplay.
+
+
+## Estado na engine oficial
+
+- [x] Catálogo narrativo de cinco capítulos/quinze missões preservado como especificação.
+- [ ] Criar Data Assets para capítulos, regiões, missões e encontros no Unreal Engine 5.9.
+- [ ] Portar objetivos, progressão, recompensas e persistência da campanha.
+- [ ] Criar mapas Unreal e navegação da campanha.
+- [ ] Executar testes de integração no runtime Unreal.
+
+A pasta `game/` contém o protótipo Godot legado; não representa mapas da versão Unreal.
