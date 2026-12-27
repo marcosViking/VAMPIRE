@@ -613,6 +613,8 @@ AVDWEnemyCharacter* AVDWCharacter::FindEnemyInView(float MaxDistance)
             }
         }
     }
+
+    CommandTarget.Reset();
     return nullptr;
 }
 
