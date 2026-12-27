@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      VAMPIRE_PLAYTEST_VERSION: 0.2.0-playtest.1
+      VAMPIRE_PLAYTEST_VERSION: 0.3.0-visual-alpha.1
       VAMPIRE_BUILD_BRANCH: ${{ github.head_ref || github.ref_name }}
       VAMPIRE_BUILD_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
@@ -87,7 +87,7 @@ jobs:
       - name: Upload Windows playtest artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: VAMPIRE-playtest-0.2.0-${{ github.sha }}
+          name: VAMPIRE-playtest-0.3.0-${{ github.sha }}
           path: dist/VAMPIRE-DARK-WORLD-0.2.0-playtest.1-Windows-x86_64.zip
           if-no-files-found: error
           retention-days: 30
@@ -95,7 +95,7 @@ jobs:
       - name: Upload Linux dedicated-server smoke artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: VAMPIRE-server-playtest-0.2.0-${{ github.sha }}
+          name: VAMPIRE-server-playtest-0.3.0-${{ github.sha }}
           path: dist/dedicated-server/VAMPIRE-DARK-WORLD-0.2.0-playtest.1-Dedicated-Server-Linux-x86_64.zip
           if-no-files-found: error
           retention-days: 30
@@ -115,7 +115,7 @@ jobs:
       - name: Download the Windows build from this run
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: VAMPIRE-playtest-0.2.0-${{ github.sha }}
+          name: VAMPIRE-playtest-0.3.0-${{ github.sha }}
           path: ${{ runner.temp }}/vampire-download
 
       - name: Verify manifest and checksums, then run native Windows smoke tests
@@ -135,7 +135,7 @@ jobs:
             if ($line -match "^([^=]+)=(.*)$") { $manifest[$Matches[1]] = $Matches[2] }
           }
 
-          if ($manifest["playtest_version"] -ne "0.2.0-playtest.1") { throw "Unexpected playtest version." }
+          if ($manifest["playtest_version"] -ne "0.3.0-visual-alpha.1") { throw "Unexpected playtest version." }
           if ($manifest["platform"] -ne "Windows x86_64") { throw "Artifact is not a Windows x86_64 build." }
           if ($manifest["source_commit"] -ne $env:VAMPIRE_EXPECTED_SOURCE_COMMIT) { throw "Source commit does not match this workflow event." }
           if ($manifest["branch"] -ne $env:VAMPIRE_EXPECTED_BRANCH) { throw "Branch provenance does not match this workflow event." }
@@ -154,7 +154,7 @@ jobs:
             if ($actual -ne $expected) { throw "Checksum mismatch: $relativePath" }
           }
 
-          $gameExe = Join-Path $payloadDir "VAMPIRE-DARK-WORLD-0.2.0-playtest.1-Windows-x86_64.exe"
+          $gameExe = Join-Path $payloadDir "VAMPIRE-DARK-WORLD-0.3.0-visual-alpha.1-Windows-x86_64.exe"
           if (-not (Test-Path -LiteralPath $gameExe -PathType Leaf)) { throw "Windows game executable not found." }
 
           & $gameExe --headless --script res://tests/dual_camera_smoke_test.gd
