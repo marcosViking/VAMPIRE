@@ -118,6 +118,7 @@ void AVDWGameMode::BuildPrototypeArena()
 
     UStaticMesh* Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
     UStaticMesh* Cylinder = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+    UStaticMesh* Sphere = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere"));
     if (!Cube)
     {
         return;
@@ -164,6 +165,25 @@ void AVDWGameMode::BuildPrototypeArena()
         FLinearColor(0.08f, 0.06f, 0.065f, 1.0f), true, FRotator(0.0f, 0.0f, 28.0f));
     SpawnBlock(World, Cube, FVector(2175.0f, 1120.0f, 1490.0f), FVector(2.6f, 1.5f, 4.0f),
         FLinearColor(0.08f, 0.06f, 0.065f, 1.0f), true, FRotator(0.0f, 0.0f, -28.0f));
+
+    // Moon disc in the forward skyline gives the first-person view a readable night focal point.
+    if (Sphere)
+    {
+        SpawnBlock(World, Sphere, FVector(3000.0f, -850.0f, 1450.0f), FVector(26.0f, 26.0f, 26.0f),
+            FLinearColor(0.48f, 0.60f, 0.78f, 1.0f), false);
+    }
+
+    APointLight* MoonDiscGlow = World->SpawnActor<APointLight>(
+        APointLight::StaticClass(), FVector(2970.0f, -850.0f, 1450.0f), FRotator::ZeroRotator);
+    if (MoonDiscGlow)
+    {
+        UPointLightComponent* Glow = MoonDiscGlow->GetLightComponent();
+        Glow->SetMobility(EComponentMobility::Movable);
+        Glow->SetLightColor(FLinearColor(0.48f, 0.62f, 0.88f));
+        Glow->SetIntensity(14500.0f);
+        Glow->SetAttenuationRadius(2400.0f);
+        Glow->SetCastShadows(false);
+    }
 
     // Dark blue patches break up the floor and catch the warm torch palette as puddle-like marks.
     for (const FVector& Puddle : {
