@@ -37,7 +37,7 @@ func start(role: String, address: String, port: int) -> int:
 	var error: int = OK
 
 	if _role == "server":
-		peer.set_bind_ip(address if not address.is_empty() else "0.0.0.0")
+		peer.set_bind_ip(address if not address.is_empty() else "127.0.0.1")
 		error = peer.create_server(port, MAX_CLIENTS, ENET_CHANNELS)
 		if error != OK:
 			_finish(false, "SERVER_ERROR: create_server retornou %s." % error)
