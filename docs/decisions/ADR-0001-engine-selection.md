@@ -59,7 +59,7 @@ A versão 5.9 foi anunciada como disponível em 10 de dezembro de 2026. A Epic d
 - **Arte:** substituir geometrias de debug por modelos autorais, kits modulares, texturas PBR, decals, rigs, animações e Niagara VFX. Primitivas ficam restritas a blockout e testes.
 - **Meta de performance:** definida por benchmark da cena real; orçamento de FPS, CPU, GPU, RAM e VRAM ainda precisa de aprovação.
 
-A documentação da Epic recomenda Windows 11, 32 GB de RAM, GPU DirectX 12 e 8 GB ou mais de VRAM para desenvolvimento. Lumen e Nanite possuem requisitos adicionais de GPU/DirectX 12/Shader Model 6. Isso é uma referência do fabricante, não a especificação final do jogo. Fontes:
+A documentação da Epic para a versão 5.9 recomenda Windows 11, Visual Studio 2022 17.14+ ou Visual Studio 2026 18.0+ com MSVC/Windows SDK compatíveis, 32 GB de RAM e GPU DirectX 12 com 8 GB ou mais de VRAM para desenvolvimento. Windows 10 22H2 também aparece na matriz de suporte do Editor; confirmar a combinação exata de OS/toolchain no ambiente alvo. Lumen e Nanite possuem requisitos adicionais de GPU/DirectX 12/Shader Model 6. Isso é uma referência do fabricante, não a especificação final do jogo. Fontes:
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/hardware-and-software-specifications-for-unreal-engine?application_version=5.9
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-technical-details-in-unreal-engine?application_version=5.9
 
@@ -73,7 +73,7 @@ A documentação da Epic recomenda Windows 11, 32 GB de RAM, GPU DirectX 12 e 8 
 
 ## Licenciamento
 
-Unreal Engine não é licenciada sob MIT. Aplicam-se o EULA da Epic e as condições de uso da versão adotada. Para jogos distribuídos a terceiros que usem o runtime da engine, o licenciamento padrão é baseado em royalties: 5% da receita bruta vitalícia diretamente atribuível ao produto após o primeiro US$ 1 milhão; vendas na Epic Games Store são isentas conforme a página de licenciamento. A Epic anunciou alterações no EULA com a 5.9, em vigor desde 10 de dezembro de 2026. Os limites de licença por assento dependem do tipo de uso e do faturamento da empresa. Revisar o EULA oficial antes de qualquer distribuição comercial.
+Unreal Engine não é licenciada sob MIT. Aplicam-se o EULA da Epic e as condições de uso da versão adotada. Para jogos distribuídos a terceiros que usem o runtime da engine, o licenciamento padrão é baseado em royalties: 5% da receita bruta vitalícia diretamente atribuível ao produto após o primeiro US$ 1 milhão; vendas na Epic Games Store são isentas conforme a página de licenciamento. A Epic anunciou alterações no EULA com a 5.9, em vigor desde 10 de dezembro de 2026. O limite de receita bruta para a categoria de licença por assento foi elevado para US$ 10 milhões em condições descritas pela Epic; as condições de royalties, isenções e categorias de uso variam. Confirmar o EULA e a opção de licença aplicável ao projeto com a Epic antes da distribuição. Revisar o EULA oficial antes de qualquer distribuição comercial.
 
 Fontes oficiais:
 - https://www.unrealengine.com/license
@@ -81,7 +81,7 @@ Fontes oficiais:
 
 O código do jogo desenvolvido pela equipe continua sendo propriedade do projeto conforme seus termos próprios; código-fonte da engine não deve ser republicado sob MIT/GPL nem confundido com o código do jogo.
 
-## Critérios de aprovação da migração
+## Toolchain e hardware de referência\n\n- Windows 10 22H2 ou Windows 11, de acordo com a matriz oficial da versão 5.9.\n- Visual Studio 2022 17.14+ ou Visual Studio 2026 18.0+, com MSVC e Windows SDK dentro das versões suportadas.\n- 32 GB RAM e GPU DirectX 12 com 8 GB+ VRAM como recomendação de workstation do fabricante; não representa o requisito mínimo do jogo.\n- A build automatizada depende de runner Windows self-hosted que possua Unreal Engine 5.9 instalado/licenciado e toolchain correspondente.\n\nFontes oficiais: https://dev.epicgames.com/documentation/en-us/unreal-engine/hardware-and-software-specifications-for-unreal-engine?application_version=5.9 e https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-visual-studio-for-unreal-engine?application_version=5.9.\n\n## Critérios de aprovação da migração
 
 - [ ] Projeto abre no Unreal Engine 5.9 sem erro de carregamento.
 - [ ] Build C++ de Editor e Game concluída com toolchain suportada.
