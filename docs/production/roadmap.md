@@ -71,8 +71,8 @@ A decisão V5/conteúdo original não representa licença, parceria ou afiliaç�
 - [x] XP, nível e recompensa por conclusão.
 - [x] HUD e painel de ficha com status/atributos.
 - [x] Save/load local com schema e validação.
-- [ ] CI completa no HEAD final incluindo smoke de gameplay.
-- [ ] Export Windows 0.2.0, manifesto e SHA-256 verificados.
+- [ ] CI completa no HEAD final incluindo smoke de gameplay e dois clientes ENet.
+- [ ] Export Windows 0.2.0, Linux headless smoke-server, manifestos e SHA-256 verificados.
 - [ ] Teste manual em Windows físico.
 
 ## Fase 2 — Expansão da fatia vertical
@@ -86,7 +86,8 @@ A decisão V5/conteúdo original não representa licença, parceria ou afiliaç�
 - [ ] Missões narrativas, escolhas, objetivos e recompensas.
 - [ ] Modelos, rigs, animações, roupas, VFX e áudio finais.
 - [ ] Save slots, backup e migração de schema.
-- [ ] Servidor dedicado, múltiplos clientes, autenticação, reconexão, persistência e segurança de sessão.
+- [x] Exportação Linux headless de um harness ENet dedicado para smoke com dois clientes (não é runtime de jogo multiplayer).
+- [ ] Servidor de jogo autoritativo com replicação de personagem/combate, múltiplos clientes de gameplay, autenticação, reconexão, persistência online e segurança de sessão.
 - [ ] Benchmark Mobile versus Compatibility na mesma máquina/cena e em hardware-alvo.
 
 ## Fase 3 — Produção
