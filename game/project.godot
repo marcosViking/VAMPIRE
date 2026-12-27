@@ -1,11 +1,11 @@
 ; VAMPIRE — DARK WORLD | Godot 4.8
-; Playtest 0.1.0: protótipo de câmeras, movimento e silhuetas.
+; Playtest 0.2.0: first single-player vertical slice.
 
 config_version=5
 
 [application]
-config/name="VAMPIRE — DARK WORLD | Playtest 0.1.0"
-config/version="0.1.0-playtest.1"
+config/name="VAMPIRE — DARK WORLD | Playtest 0.2.0"
+config/version="0.2.0-playtest.1"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.8")
 
