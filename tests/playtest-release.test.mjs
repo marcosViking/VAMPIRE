@@ -9,7 +9,7 @@ test("Playtest 0.2.0 is explicitly versioned as a vertical slice", async () => {
   const guide = await read("docs/playtesting/PLAYTEST-0.2.0.md");
 
   assert.match(project, /config\/name="VAMPIRE — DARK WORLD \| Playtest 0\.2\.0"/);
-  assert.match(project, /config\/version="0\.2\.0-playtest\.1"/);
+  assert.match(project, /config\\/version="0\\.2\\.0"/);
   assert.match(project, /config\/features=PackedStringArray\("4\.8"\)/);
   assert.match(guide, /build experimental/i);
   assert.match(guide, /combate/i);
