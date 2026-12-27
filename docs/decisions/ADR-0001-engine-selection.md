@@ -13,7 +13,7 @@ VAMPIRE — DARK WORLD é um RPG de ação e horror sobrenatural 3D, com três c
 1. câmera isométrica/aérea, ortográfica;
 2. câmera em primeira pessoa, em perspectiva.
 
-A primeira tentativa visual na Godot 4.8 usou principalmente geometria e materiais procedurais criados em runtime. A captura de dezembro de 2026 comprovou que a cena podia ser renderizada, mas a direção visual não atingiu o padrão de qualidade desejado. A decisão de mudar de engine foi explícita da direção do projeto.
+A branch experimental da PR #8 tentou uma primeira passagem visual na Godot 4.8 usando geometria e materiais procedurais em runtime. A captura de dezembro de 2026 comprovou renderização, mas a direção visual não atingiu o padrão de qualidade desejado; essa proposta não foi integrada à linha principal. A decisão de mudar de engine foi explícita da direção do projeto.
 
 A mudança não parte da premissa de que uma engine, sozinha, cria arte bonita. O objetivo é adotar um fluxo de produção com ferramentas de ambiente, iluminação, materiais, geometria, animação, rigging e composição visual mais adequadas à meta de fidelidade. A qualidade continuará dependendo de direção de arte, assets, iluminação, composição, animação e revisão humana.
 
