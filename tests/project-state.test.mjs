@@ -74,6 +74,7 @@ test("protótipo multiplayer autoritativo rejeita entrada vertical e vetores for
   assert.match(dedicated, /NETWORK_HARNESS_SCRIPT/);
   assert.match(dedicated, /127\.0\.0\.1/);
   assert.doesNotMatch(dedicated, /0\.0\.0\.0/);
+  assert.doesNotMatch(await read("game/tests/network_harness.gd"), /0\.0\.0\.0/);
   assert.match(serverScene, /dedicated_server\.gd/);
   assert.match(harness, /EXPECTED_CLIENTS: int = 2/);
   assert.match(harness, /ENET_CHANNELS: int = 2/);
