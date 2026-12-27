@@ -25,6 +25,8 @@ Requer Godot **4.8.0 stable**.
     godot --editor --path game
     godot --path game
 
+Trocar classe é um atalho de avaliação desta build: preserva a proporção atual de vida e recurso, mantém os cooldowns ativos e conserva nível/XP. Não representa uma mecânica final de troca de classe. Trocar câmera mantém a mesma entidade e os mesmos dados.
+
 Controles:
 - WASD mover; Espaço pular.
 - V alternar perspectiva.
