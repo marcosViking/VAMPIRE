@@ -59,8 +59,9 @@ test("build script exports the chosen version, notices, manifest and checksums",
 test("legacy Godot playtest workflow is manual-only and uploads the retained 0.2 artifact", async () => {
   const workflow = await read(".github/workflows/playtest-build.yml");
 
-  assert.match(workflow, /feat\/vertical-slice-0\.2\.0/);
-  assert.match(workflow, /release\/playtest-0\.1\.0/);
+  assert.match(workflow, /name: Godot Legacy Playtest Build/);
+  assert.match(workflow, /workflow_dispatch:/);
+  assert.doesNotMatch(workflow, /^\\s{2}(?:push|pull_request):/m);
   assert.match(workflow, /VAMPIRE_PLAYTEST_VERSION: 0\.2\.0-playtest\.1/);
   assert.match(workflow, /npm run validate/);
   assert.match(workflow, /npm test/);
