@@ -93,23 +93,56 @@ void AVDWHUD::DrawHUD()
             FLinearColor(0.94f, 0.88f, 0.75f, 1.0f), PanelX + 12.0f, PanelY + 16.0f, SmallFont, 0.86f, false);
     }
 
-    DrawRect(FLinearColor(0.02f, 0.015f, 0.02f, 0.82f), ScreenW - 290.0f, 24.0f, 266.0f, 82.0f);
+    DrawRect(FLinearColor(0.02f, 0.015f, 0.02f, 0.82f), ScreenW - 290.0f, 178.0f, 266.0f, 82.0f);
     DrawText(TEXT("OBJETIVO"), FLinearColor(0.92f, 0.76f, 0.52f, 1.0f),
-        ScreenW - 276.0f, 34.0f, Font, 0.85f, false);
+        ScreenW - 276.0f, 188.0f, Font, 0.85f, false);
     DrawText(TEXT("Elimine as aberrações"), FLinearColor::White,
-        ScreenW - 276.0f, 62.0f, SmallFont, 0.95f, false);
+        ScreenW - 276.0f, 216.0f, SmallFont, 0.95f, false);
     DrawText(TEXT("e sobreviva ao cemitério."), FLinearColor::White,
-        ScreenW - 276.0f, 82.0f, SmallFont, 0.95f, false);
+        ScreenW - 276.0f, 236.0f, SmallFont, 0.95f, false);
+
+    // Lightweight gameplay radar: north-up player marker and live enemy pips.
+    const float RadarSize = 142.0f;
+    const float RadarX = ScreenW - RadarSize - 24.0f;
+    const float RadarY = 24.0f;
+    const float RadarCenterX = RadarX + RadarSize * 0.5f;
+    const float RadarCenterY = RadarY + RadarSize * 0.5f;
+    DrawRect(FLinearColor(0.015f, 0.018f, 0.025f, 0.88f), RadarX, RadarY, RadarSize, RadarSize);
+    DrawRect(FLinearColor(0.40f, 0.25f, 0.15f, 0.95f), RadarX, RadarY, RadarSize, 2.0f);
+    DrawRect(FLinearColor(0.23f, 0.20f, 0.17f, 0.70f), RadarCenterX - 1.0f, RadarY + 13.0f, 2.0f, RadarSize - 26.0f);
+    DrawRect(FLinearColor(0.23f, 0.20f, 0.17f, 0.70f), RadarX + 13.0f, RadarCenterY - 1.0f, RadarSize - 26.0f, 2.0f);
+    DrawText(TEXT("N"), FLinearColor(0.92f, 0.76f, 0.52f, 1.0f),
+        RadarCenterX - 4.0f, RadarY + 3.0f, SmallFont, 0.75f, false);
+    DrawRect(FLinearColor(0.95f, 0.76f, 0.42f, 1.0f), RadarCenterX - 4.0f, RadarCenterY - 4.0f, 8.0f, 8.0f);
+
+    TArray<AActor*> RadarActors;
+    UGameplayStatics::GetAllActorsOfClass(GetWorld(), AVDWEnemyCharacter::StaticClass(), RadarActors);
+    for (AActor* Actor : RadarActors)
+    {
+        const AVDWEnemyCharacter* Enemy = Cast<AVDWEnemyCharacter>(Actor);
+        if (!IsValid(Enemy) || Enemy->IsDead())
+        {
+            continue;
+        }
+        const FVector Relative = Enemy->GetActorLocation() - Player->GetActorLocation();
+        if (FMath::Abs(Relative.X) > 1900.0f || FMath::Abs(Relative.Y) > 1900.0f)
+        {
+            continue;
+        }
+        const float DotX = RadarCenterX + Relative.Y * 0.030f;
+        const float DotY = RadarCenterY - Relative.X * 0.030f;
+        DrawRect(FLinearColor(0.86f, 0.08f, 0.10f, 1.0f), DotX - 3.0f, DotY - 3.0f, 6.0f, 6.0f);
+    }
 
     if (AVDWEnemyCharacter* Target = Player->GetCommandTarget())
     {
-        DrawRect(FLinearColor(0.02f, 0.015f, 0.02f, 0.9f), ScreenW - 290.0f, 118.0f, 266.0f, 46.0f);
+        DrawRect(FLinearColor(0.02f, 0.015f, 0.02f, 0.9f), ScreenW - 290.0f, 272.0f, 266.0f, 46.0f);
         const float Ratio = Target->GetMaxHealth() > 0.0f
             ? FMath::Clamp(Target->GetHealth() / Target->GetMaxHealth(), 0.0f, 1.0f) : 0.0f;
-        DrawRect(FLinearColor(0.15f, 0.02f, 0.03f, 1.0f), ScreenW - 278.0f, 144.0f, 242.0f, 10.0f);
-        DrawRect(FLinearColor(0.7f, 0.06f, 0.08f, 1.0f), ScreenW - 278.0f, 144.0f, 242.0f * Ratio, 10.0f);
+        DrawRect(FLinearColor(0.15f, 0.02f, 0.03f, 1.0f), ScreenW - 278.0f, 298.0f, 242.0f, 10.0f);
+        DrawRect(FLinearColor(0.7f, 0.06f, 0.08f, 1.0f), ScreenW - 278.0f, 298.0f, 242.0f * Ratio, 10.0f);
         DrawText(TEXT("ABERRAÇÃO"), FLinearColor::White,
-            ScreenW - 278.0f, 124.0f, SmallFont, 0.9f, false);
+            ScreenW - 278.0f, 278.0f, SmallFont, 0.9f, false);
     }
 
     if (!Player->IsAlive())
