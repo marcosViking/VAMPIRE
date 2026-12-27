@@ -71,8 +71,27 @@ void AVDWHUD::DrawHUD()
     const float PanelY = ScreenH - 76.0f;
     DrawRect(FLinearColor(0.02f, 0.015f, 0.02f, 0.88f), PanelX, PanelY, PanelW, 52.0f);
     DrawRect(FLinearColor(0.36f, 0.12f, 0.10f, 1.0f), PanelX, PanelY, PanelW, 2.0f);
-    DrawText(TEXT("CLIQUE ESQ: mover / atacar    DIR: habilidade    F: golpe    4/5: poções"),
-        FLinearColor(0.94f, 0.88f, 0.75f, 1.0f), PanelX + 12.0f, PanelY + 16.0f, SmallFont, 0.92f, false);
+    if (Player->GetCameraMode() == EVDWCameraMode::FirstPerson)
+    {
+        DrawText(TEXT("MOUSE: olhar / mirar    CLIQUE ESQ: golpe    DIR / Q: poder    4/5: poções    V: isométrica"),
+            FLinearColor(0.94f, 0.88f, 0.75f, 1.0f), PanelX + 12.0f, PanelY + 16.0f, SmallFont, 0.86f, false);
+
+        const float CenterX = ScreenW * 0.5f;
+        const float CenterY = ScreenH * 0.5f;
+        const FLinearColor ReticleColor(0.96f, 0.82f, 0.72f, 0.92f);
+        DrawRect(ReticleColor, CenterX - 1.0f, CenterY - 10.0f, 2.0f, 7.0f);
+        DrawRect(ReticleColor, CenterX - 1.0f, CenterY + 3.0f, 2.0f, 7.0f);
+        DrawRect(ReticleColor, CenterX - 10.0f, CenterY - 1.0f, 7.0f, 2.0f);
+        DrawRect(ReticleColor, CenterX + 3.0f, CenterY - 1.0f, 7.0f, 2.0f);
+
+        DrawText(TEXT("1ª PESSOA"), FLinearColor(0.92f, 0.76f, 0.52f, 1.0f),
+            ScreenW * 0.5f - 48.0f, 28.0f, SmallFont, 0.9f, false);
+    }
+    else
+    {
+        DrawText(TEXT("CLIQUE ESQ: mover / atacar    DIR: habilidade    F: golpe    4/5: poções    V: 1ª pessoa"),
+            FLinearColor(0.94f, 0.88f, 0.75f, 1.0f), PanelX + 12.0f, PanelY + 16.0f, SmallFont, 0.86f, false);
+    }
 
     DrawRect(FLinearColor(0.02f, 0.015f, 0.02f, 0.82f), ScreenW - 290.0f, 24.0f, 266.0f, 82.0f);
     DrawText(TEXT("OBJETIVO"), FLinearColor(0.92f, 0.76f, 0.52f, 1.0f),
