@@ -114,16 +114,12 @@ jobs:
         shell: pwsh
         run: |
           $downloadDir = Join-Path $env:RUNNER_TEMP "vampire-download"
-          $outerZip = @(Get-ChildItem -LiteralPath $downloadDir -Filter "*.zip" -File)
-          if ($outerZip.Count -ne 1) { throw "Expected exactly one downloaded artifact archive." }
+          # download-artifact extracts its wrapper archive; this is the inner game package.
+          $packageZip = @(Get-ChildItem -LiteralPath $downloadDir -Filter "*.zip" -File)
+          if ($packageZip.Count -ne 1) { throw "Expected exactly one downloaded Windows game package." }
 
-          $outerDir = Join-Path $env:RUNNER_TEMP "vampire-outer"
           $payloadDir = Join-Path $env:RUNNER_TEMP "vampire-payload"
-          Expand-Archive -LiteralPath $outerZip[0].FullName -DestinationPath $outerDir -Force
-
-          $innerZip = @(Get-ChildItem -LiteralPath $outerDir -Filter "*.zip" -File)
-          if ($innerZip.Count -ne 1) { throw "Expected exactly one packaged Windows ZIP." }
-          Expand-Archive -LiteralPath $innerZip[0].FullName -DestinationPath $payloadDir -Force
+          Expand-Archive -LiteralPath $packageZip[0].FullName -DestinationPath $payloadDir -Force
 
           $manifestPath = Join-Path $payloadDir "BUILD-INFO.txt"
           $manifest = @{}
