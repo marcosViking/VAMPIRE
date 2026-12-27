@@ -26,6 +26,7 @@ AVDWCharacter::AVDWCharacter()
     IsometricBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("IsometricBoom"));
     IsometricBoom->SetupAttachment(GetRootComponent());
     IsometricBoom->TargetArmLength = 1450.0f;
+    IsometricBoom->SetUsingAbsoluteRotation(true);
     IsometricBoom->SetRelativeRotation(FRotator(-52.0f, 0.0f, 0.0f));
     IsometricBoom->bDoCollisionTest = true;
     IsometricBoom->bEnableCameraLag = true;
@@ -109,7 +110,9 @@ void AVDWCharacter::MoveForward(float Value)
         return;
     }
 
-    const float ControlYaw = Controller ? Controller->GetControlRotation().Yaw : GetActorRotation().Yaw;
+    const float ControlYaw = CameraMode == EVDWCameraMode::Isometric
+        ? IsometricBoom->GetComponentRotation().Yaw
+        : (Controller ? Controller->GetControlRotation().Yaw : GetActorRotation().Yaw);
     const FRotator YawRotation(0.0f, ControlYaw, 0.0f);
     AddMovementInput(FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X), Value);
 }
@@ -121,7 +124,9 @@ void AVDWCharacter::MoveRight(float Value)
         return;
     }
 
-    const float ControlYaw = Controller ? Controller->GetControlRotation().Yaw : GetActorRotation().Yaw;
+    const float ControlYaw = CameraMode == EVDWCameraMode::Isometric
+        ? IsometricBoom->GetComponentRotation().Yaw
+        : (Controller ? Controller->GetControlRotation().Yaw : GetActorRotation().Yaw);
     const FRotator YawRotation(0.0f, ControlYaw, 0.0f);
     AddMovementInput(FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y), Value);
 }
