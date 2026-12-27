@@ -13,6 +13,7 @@
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
+#include "Engine/Scene.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
 #include "UObject/ConstructorHelpers.h"
@@ -106,6 +107,11 @@ AVDWCharacter::AVDWCharacter()
     FirstPersonCamera->SetRelativeRotation(FRotator::ZeroRotator);
     FirstPersonCamera->FieldOfView = 88.0f;
     FirstPersonCamera->bAutoActivate = false;
+    FirstPersonCamera->PostProcessBlendWeight = 1.0f;
+    FirstPersonCamera->PostProcessSettings.bOverride_BloomIntensity = true;
+    FirstPersonCamera->PostProcessSettings.BloomIntensity = 1.15f;
+    FirstPersonCamera->PostProcessSettings.bOverride_VignetteIntensity = true;
+    FirstPersonCamera->PostProcessSettings.VignetteIntensity = 0.34f;
 
     // First-person view model: primitive placeholders arranged as gloved arms,
     // a gothic blade and a blood-magic focus. Replace with rigged meshes/animations.
