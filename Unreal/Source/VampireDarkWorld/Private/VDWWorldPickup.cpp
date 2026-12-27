@@ -42,6 +42,18 @@ void AVDWWorldPickup::BeginPlay()
     Super::BeginPlay();
     PickupCollision->OnComponentBeginOverlap.AddDynamic(this, &AVDWWorldPickup::HandleOverlap);
 
+    RefreshPickupVisual();
+    SetLifeSpan(45.0f);
+}
+
+void AVDWWorldPickup::SetPickupType(EVDWPickupType NewType)
+{
+    PickupType = NewType;
+    RefreshPickupVisual();
+}
+
+void AVDWWorldPickup::RefreshPickupVisual()
+{
     const FLinearColor Tint = PickupType == EVDWPickupType::HealthPotion
         ? FLinearColor(0.75f, 0.05f, 0.08f, 1.0f)
         : FLinearColor(0.06f, 0.28f, 0.85f, 1.0f);
@@ -49,7 +61,6 @@ void AVDWWorldPickup::BeginPlay()
     {
         Material->SetVectorParameterValue(TEXT("Color"), Tint);
     }
-    SetLifeSpan(45.0f);
 }
 
 void AVDWWorldPickup::HandleOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
