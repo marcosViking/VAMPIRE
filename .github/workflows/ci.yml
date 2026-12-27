@@ -46,6 +46,8 @@ jobs:
           godot --headless --editor --path game --quit
       - name: Run dual-camera and movement smoke test
         run: godot --headless --path game --script res://tests/dual_camera_smoke_test.gd
+      - name: Run gameplay vertical slice smoke test
+        run: godot --headless --path game --script res://tests/gameplay_vertical_slice_test.gd
       - name: Boot main scene in headless mode
         run: godot --headless --path game --quit-after 8
       - name: Run server-authoritative ENet multiplayer smoke test
