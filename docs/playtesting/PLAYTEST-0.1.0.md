@@ -1,3 +1,5 @@
+> **ARQUIVO HISTÓRICO — Godot 4.8.** Este documento descreve um pacote de protótipo legado, não um build do cliente oficial Unreal Engine 5.9. Não distribuir como versão atual do jogo.
+
 # VAMPIRE — DARK WORLD | Playtest 0.1.0
 
 <aside> </aside>
