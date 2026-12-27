@@ -172,3 +172,13 @@ test("gothic HUD is anchored at the bottom and separates XP from action slots", 
   assert.match(hud, /3ª PESSOA ISOMÉTRICA/);
   assert.match(hud, /1ª PESSOA \/ FPS/);
 });
+
+
+test("damage application translation units explicitly include UDamageType", async () => {
+  const player = await read("Unreal/Source/VampireDarkWorld/Private/VDWCharacter.cpp");
+  const enemy = await read("Unreal/Source/VampireDarkWorld/Private/VDWEnemyCharacter.cpp");
+  assert.match(player, /#include "GameFramework\/DamageType\.h"/);
+  assert.match(enemy, /#include "GameFramework\/DamageType\.h"/);
+  assert.match(player, /UDamageType::StaticClass\(\)/);
+  assert.match(enemy, /UDamageType::StaticClass\(\)/);
+});
