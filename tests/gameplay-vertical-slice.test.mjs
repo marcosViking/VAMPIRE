@@ -29,6 +29,8 @@ test("player owns shared health, resource, combat, class abilities, progression 
     /gain_experience\(/,
     /save_character\(/,
     /load_character\(/,
+    /set_character_name\(/,
+    /character_name/
     /health_changed/,
     /resource_changed/,
     /experience_changed/
@@ -36,6 +38,9 @@ test("player owns shared health, resource, combat, class abilities, progression 
   assert.match(controller, /CLASS_HUMAN/);
   assert.match(controller, /CLASS_VAMPIRE/);
   assert.match(controller, /CLASS_WEREWOLF/);
+  const save = await read("game/scripts/save_system.gd");
+  assert.match(save, /display_name/);
+  assert.match(save, /SAVE_VERSION: int = 2/);
 });
 
 test("each class exposes a distinct original active ability and resource", async () => {
