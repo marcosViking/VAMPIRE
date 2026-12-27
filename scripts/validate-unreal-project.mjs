@@ -10,6 +10,7 @@ const requiredFiles = [
   "Unreal/Source/VampireDarkWorldEditor.Target.cs",
   "Unreal/Source/VampireDarkWorld/Public/VDWGameMode.h",
   "Unreal/Source/VampireDarkWorld/Private/VDWGameMode.cpp",
+  ".github/workflows/unreal-build.yml",
   "Unreal/Source/VampireDarkWorld/Public/VDWEnemyCharacter.h",
   "Unreal/Source/VampireDarkWorld/Private/VDWEnemyCharacter.cpp",
   "Unreal/Source/VampireDarkWorld/Public/VDWCharacterSaveGame.h",
@@ -60,11 +61,15 @@ for (const contract of ["PerformBasicAttack", "ActivateClassAbility", "BuildProf
 assert(characterSource.includes("FirstPersonPivot") && characterHeader.includes("FirstPersonPivot"), "First-person pitch must be isolated to a camera pivot.");
 assert(characterSource.includes("Toque Predatório") && characterSource.includes("Disparo Tático") && characterSource.includes("Ruptura Feral"), "Class ability names are missing.");
 assert(characterSource.includes("SaveGameToSlot") && characterSource.includes("LoadGameFromSlot"), "Local save/load implementation is missing.");
+assert(characterSource.includes("SchemaVersion") && characterSource.includes("CharacterClassId"), "Save schema validation and class mapping are missing.");
+assert(characterSource.includes("IsFinite") && characterSource.includes("SetActorLocation"), "Save payload must validate finite values and restore location.");
+assert(characterSource.includes("#include \"Engine/World.h\"") && characterSource.includes("#include \"CollisionQueryParams.h\""), "Explicit world/collision query includes are required.");
 
 const enemyHeader = await read("Unreal/Source/VampireDarkWorld/Public/VDWEnemyCharacter.h");
 const enemySource = await read("Unreal/Source/VampireDarkWorld/Private/VDWEnemyCharacter.cpp");
 assert(enemyHeader.includes("AVDWEnemyCharacter") && enemySource.includes("AVDWEnemyCharacter::TakeDamage"), "Enemy actor contract is missing.");
 assert(enemySource.includes("ApplyDamage") && enemySource.includes("GainExperience") && enemySource.includes("AddMovementInput"), "Enemy chase/combat/reward implementation is incomplete.");
+assert(enemySource.includes("AttackCooldownRemaining") && enemySource.includes("bIsDead"), "Enemy attack cooldown and idempotent death are missing.");
 
 const gameMode = await read("Unreal/Source/VampireDarkWorld/Private/VDWGameMode.cpp");
 assert(gameMode.includes("DefaultPawnClass = AVDWCharacter::StaticClass()"), "GameMode must use the shared dual-camera character.");
