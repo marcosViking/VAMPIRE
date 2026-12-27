@@ -72,7 +72,8 @@ test("protótipo multiplayer autoritativo rejeita entrada vertical e vetores for
   const dedicated = await read("game/scripts/dedicated_server.gd");
   const serverScene = await read("game/scenes/dedicated_server.tscn");
   assert.match(dedicated, /NETWORK_HARNESS_SCRIPT/);
-  assert.match(dedicated, /0\.0\.0\.0/);
+  assert.match(dedicated, /127\.0\.0\.1/);
+  assert.doesNotMatch(dedicated, /0\.0\.0\.0/);
   assert.match(serverScene, /dedicated_server\.gd/);
   assert.match(harness, /EXPECTED_CLIENTS: int = 2/);
   assert.match(harness, /ENET_CHANNELS: int = 2/);
