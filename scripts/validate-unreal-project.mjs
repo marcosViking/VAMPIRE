@@ -10,6 +10,10 @@ const requiredFiles = [
   "Unreal/Source/VampireDarkWorldEditor.Target.cs",
   "Unreal/Source/VampireDarkWorld/Public/VDWGameMode.h",
   "Unreal/Source/VampireDarkWorld/Private/VDWGameMode.cpp",
+  "Unreal/Source/VampireDarkWorld/Public/VDWEnemyCharacter.h",
+  "Unreal/Source/VampireDarkWorld/Private/VDWEnemyCharacter.cpp",
+  "Unreal/Source/VampireDarkWorld/Public/VDWCharacterSaveGame.h",
+  "Unreal/Source/VampireDarkWorld/Private/VDWCharacterSaveGame.cpp",
   "Unreal/Config/DefaultEngine.ini",
   "Unreal/Config/DefaultInput.ini",
   "Unreal/Content/README.md"
@@ -50,7 +54,17 @@ assert(characterHeader.includes("IsometricCamera") && characterHeader.includes("
 assert(characterSource.includes("ProjectionMode = ECameraProjectionMode::Orthographic"), "Isometric camera must use orthographic projection.");
 assert(characterSource.includes("FirstPersonCamera->FieldOfView"), "First-person camera must use perspective FOV.");
 assert(characterSource.includes("IsometricCamera->SetActive(!bUseFirstPerson)") && characterSource.includes("FirstPersonCamera->SetActive(bUseFirstPerson)"), "Camera switching must activate only one camera.");
-assert(characterSource.includes("BP_OnCharacterClassChanged") && characterSource.includes("BP_OnBasicAttackRequested") && characterSource.includes("BP_OnClassAbilityRequested"), "Blueprint extension events are missing.");
+for (const contract of ["PerformBasicAttack", "ActivateClassAbility", "BuildProfile", "GainExperience", "SaveCharacter", "LoadCharacter", "TakeDamage", "FindEnemiesInRadius"]) {
+  assert(characterHeader.includes(contract) || characterSource.includes(contract), `Player gameplay contract missing: ${contract}`);
+}
+assert(characterSource.includes("FirstPersonPivot") && characterHeader.includes("FirstPersonPivot"), "First-person pitch must be isolated to a camera pivot.");
+assert(characterSource.includes("Toque Predatório") && characterSource.includes("Disparo Tático") && characterSource.includes("Ruptura Feral"), "Class ability names are missing.");
+assert(characterSource.includes("SaveGameToSlot") && characterSource.includes("LoadGameFromSlot"), "Local save/load implementation is missing.");
+
+const enemyHeader = await read("Unreal/Source/VampireDarkWorld/Public/VDWEnemyCharacter.h");
+const enemySource = await read("Unreal/Source/VampireDarkWorld/Private/VDWEnemyCharacter.cpp");
+assert(enemyHeader.includes("AVDWEnemyCharacter") && enemySource.includes("AVDWEnemyCharacter::TakeDamage"), "Enemy actor contract is missing.");
+assert(enemySource.includes("ApplyDamage") && enemySource.includes("GainExperience") && enemySource.includes("AddMovementInput"), "Enemy chase/combat/reward implementation is incomplete.");
 
 const gameMode = await read("Unreal/Source/VampireDarkWorld/Private/VDWGameMode.cpp");
 assert(gameMode.includes("DefaultPawnClass = AVDWCharacter::StaticClass()"), "GameMode must use the shared dual-camera character.");
