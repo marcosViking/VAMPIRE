@@ -22,6 +22,7 @@ cleanup() {
 trap cleanup EXIT
 
 chmod +x "$SERVER_BIN"
+echo "Starting exported dedicated server: $SERVER_BIN --headless -- --port=$PORT"
 "$SERVER_BIN" --headless -- --port="$PORT" >"$SERVER_LOG" 2>&1 &
 SERVER_PID=$!
 
@@ -32,30 +33,48 @@ for _ in $(seq 1 60); do
     break
   fi
   if ! kill -0 "$SERVER_PID" 2>/dev/null; then
-    cat "$SERVER_LOG"
-    echo "Exported dedicated server exited before readiness." >&2
-    exit 1
+    break
   fi
   sleep 0.25
 done
 
 if [[ "$ready" -ne 1 ]]; then
-  cat "$SERVER_LOG"
-  echo "Exported dedicated server did not become ready." >&2
+  echo "Dedicated server failed to become ready. Server log:" >&2
+  cat "$SERVER_LOG" >&2
   exit 1
 fi
 
+echo "Starting two concurrent clients against exported server."
 godot --headless --path game --script res://tests/network_smoke_test.gd -- client 127.0.0.1 "$PORT" >"$CLIENT1_LOG" 2>&1 &
 CLIENT1_PID=$!
 godot --headless --path game --script res://tests/network_smoke_test.gd -- client 127.0.0.1 "$PORT" >"$CLIENT2_LOG" 2>&1 &
 CLIENT2_PID=$!
 
+set +e
 wait "$CLIENT1_PID"
+CLIENT1_STATUS=$?
 CLIENT1_PID=""
 wait "$CLIENT2_PID"
+CLIENT2_STATUS=$?
 CLIENT2_PID=""
+set -e
 
-grep -q "NETWORK_SERVER_PASS" "$SERVER_LOG"
+echo "===== EXPORTED SERVER LOG ====="
+cat "$SERVER_LOG"
+echo "===== CLIENT 1 LOG (exit $CLIENT1_STATUS) ====="
+cat "$CLIENT1_LOG"
+echo "===== CLIENT 2 LOG (exit $CLIENT2_STATUS) ====="
+cat "$CLIENT2_LOG"
+
+if [[ "$CLIENT1_STATUS" -ne 0 || "$CLIENT2_STATUS" -ne 0 ]]; then
+  echo "One or more clients exited unsuccessfully." >&2
+  exit 1
+fi
+
+if ! grep -q "NETWORK_SERVER_PASS" "$SERVER_LOG"; then
+  echo "Exported server did not confirm the two-client authority test." >&2
+  exit 1
+fi
 grep -q "NETWORK_CLIENT_PASS" "$CLIENT1_LOG"
 grep -q "NETWORK_CLIENT_PASS" "$CLIENT2_LOG"
 
@@ -63,7 +82,4 @@ kill "$SERVER_PID" 2>/dev/null || true
 wait "$SERVER_PID" 2>/dev/null || true
 SERVER_PID=""
 
-cat "$SERVER_LOG"
-cat "$CLIENT1_LOG"
-cat "$CLIENT2_LOG"
 echo "PASS: exported Linux dedicated-server binary accepted two concurrent smoke clients."
