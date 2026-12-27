@@ -35,7 +35,7 @@ WASD mover | Espaço pular | V câmera | F ataque | Q habilidade
 4. A habilidade de classe tem custo/efeito independente:
    - **Humano — Disparo Tático:** golpe de precisão à distância contra o inimigo elegível mais próximo.
    - **Vampiro — Toque Predatório:** dano próximo e recuperação de vida.
-   - **Lobisomem — Ruptura Feral:** dano em área e forma feral temporária que aumenta dano corpo a corpo.
+   - **Lobisomem — Ruptura Feral:** dano em área e estado feral temporário de gameplay que aumenta velocidade/dano corpo a corpo; transformação visual não integra esta build.
 5. Cada inimigo derrotado concede experiência; ao atingir 100 XP o personagem sobe de nível, melhora atributos derivados e recupera parte dos recursos.
 6. A ficha mostra atributos/recursos; salvar/carregar preserva classe, nível, XP, vida, recurso e posição.
 7. Derrotar os três inimigos conclui a missão local.
