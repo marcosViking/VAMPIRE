@@ -88,7 +88,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: VAMPIRE-playtest-0.3.0-${{ github.sha }}
-          path: dist/VAMPIRE-DARK-WORLD-0.2.0-playtest.1-Windows-x86_64.zip
+          path: dist/VAMPIRE-DARK-WORLD-0.3.0-visual-alpha.1-Windows-x86_64.zip
           if-no-files-found: error
           retention-days: 30
 
@@ -96,7 +96,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: VAMPIRE-server-playtest-0.3.0-${{ github.sha }}
-          path: dist/dedicated-server/VAMPIRE-DARK-WORLD-0.2.0-playtest.1-Dedicated-Server-Linux-x86_64.zip
+          path: dist/dedicated-server/VAMPIRE-DARK-WORLD-0.3.0-visual-alpha.1-Dedicated-Server-Linux-x86_64.zip
           if-no-files-found: error
           retention-days: 30
 
