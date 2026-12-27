@@ -285,8 +285,9 @@ static func add_arch(
 			var mesh := BoxMesh.new()
 			mesh.size = Vector3(tangent.length() + 0.055, thickness, depth)
 			block.mesh = mesh
+			var slope := atan2(tangent.y, tangent.x) * (-side)
 			block.position = center + Vector3(midpoint.x * side, midpoint.y, 0.0)
-			block.rotation.z = atan2(tangent.y * side, tangent.x)
+			block.rotation.z = slope
 			block.material_override = material
 			parent.add_child(block)
 	add_box(parent, node_name + "_Keystone",
