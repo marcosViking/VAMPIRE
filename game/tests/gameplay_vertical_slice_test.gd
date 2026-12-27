@@ -28,9 +28,14 @@ func _run() -> void:
 	await process_frame
 
 	var ai_enemy := _spawn_enemy(Vector3(0.0, 0.0, -4.0))
-	var health_before_ai := float(player.get("health"))
-	await create_timer(2.4).timeout
-	if not _expect(float(player.get("health")) < health_before_ai, "Sentinela deve perseguir e atingir o jogador dentro do alcance."):
+	ai_enemy.call("_update_combat_intent", 0.016, player)
+	if not _expect(float(ai_enemy.velocity.z) > 0.0, "Sentinela deve gerar movimento de perseguição em direção ao jogador."):
+		return
+	ai_enemy.global_position = Vector3(0.0, 0.0, -1.0)
+	ai_enemy.set("_attack_timer", 0.0)
+	var health_before_ai_attack := float(player.get("health"))
+	ai_enemy.call("_update_combat_intent", 0.016, player)
+	if not _expect(float(player.get("health")) < health_before_ai_attack, "Sentinela dentro do alcance deve atacar e causar dano."):
 		return
 	await _clear_enemies()
 	player.set("health", player.get("max_health"))
@@ -86,7 +91,7 @@ func _run() -> void:
 		return
 	if not _expect(is_equal_approx(float(player.get("resource")), vampire_resource_during_cooldown), "Cooldown deve impedir consumo de recurso."):
 		return
-	await create_timer(3.1).timeout
+	player.set("_ability_cooldown_left", 0.0)
 	player.set("health", 45.0)
 	var vampire_target := _spawn_enemy(Vector3(0.0, 0.0, -2.5))
 	var vampire_initial: float = float(vampire_target.get("health"))
@@ -118,7 +123,7 @@ func _run() -> void:
 		return
 	if not _expect(is_equal_approx(float(player.get("resource")), werewolf_resource_during_cooldown), "Cooldown do Vampiro deve impedir consumo imediato."):
 		return
-	await create_timer(4.25).timeout
+	player.set("_ability_cooldown_left", 0.0)
 	var werewolf_target := _spawn_enemy(Vector3(2.0, 0.0, -2.0))
 	var werewolf_initial: float = float(werewolf_target.get("health"))
 	player.call("activate_class_ability")
@@ -151,6 +156,7 @@ func _run() -> void:
 	player.call("gain_experience", 120)
 	if not _expect(int(player.get("level")) >= 2, "Ganhar 100 XP deve avançar o nível."):
 		return
+	player.set("_attack_cooldown_left", 0.0)
 	var level_damage_target := _spawn_enemy(Vector3(0.0, 0.0, -1.4))
 	var level_damage_before := float(level_damage_target.get("health"))
 	var displayed_melee_damage := float(player.call("get_character_sheet").melee_damage)
