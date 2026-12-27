@@ -137,6 +137,9 @@ func _run() -> void:
 		return
 	if not _expect(not bool(player.call("set_character_name", "   ")), "Nome vazio deve ser rejeitado."):
 		return
+	var name_with_control := "Mara" + String.chr(133) + "Vesper"
+	if not _expect(not bool(player.call("set_character_name", name_with_control)), "Nome com caractere de controle C1 deve ser rejeitado."):
+		return
 	player.call("gain_experience", 120)
 	if not _expect(int(player.get("level")) >= 2, "Ganhar 100 XP deve avançar o nível."):
 		return
