@@ -11,6 +11,8 @@
 #include "Kismet/GameplayStatics.h"
 #include "Math/RotationMatrix.h"
 #include "VDWEnemyCharacter.h"
+#include "VDWCharacterSaveGame.h"
+#include "Kismet/GameplayStatics.h"
 
 AVDWCharacter::AVDWCharacter()
 {
@@ -536,6 +538,103 @@ void AVDWCharacter::GainExperience(int32 Amount)
     }
 
     BP_OnExperienceChanged(Experience, Level);
+}
+
+bool AVDWCharacter::SaveCharacter(const FString& SlotName, int32 UserIndex)
+{
+    if (SlotName.IsEmpty() || SlotName.Len() > 32 || SlotName != SlotName.TrimStartAndEnd() ||
+        SlotName.Contains(TEXT("/")) || UserIndex < 0 ||
+        !FMath::IsFinite(Health) || !FMath::IsFinite(Resource) ||
+        Health < 0.0f || Resource < 0.0f || Level < 1 || Level > 99 ||
+        Experience < 0 || Experience > 99 || !bIsAlive)
+    {
+        return false;
+    }
+
+    UVDWCharacterSaveGame* SaveData = Cast<UVDWCharacterSaveGame>(
+        UGameplayStatics::CreateSaveGameObject(UVDWCharacterSaveGame::StaticClass()));
+    if (!IsValid(SaveData))
+    {
+        return false;
+    }
+
+    SaveData->CharacterClassId = static_cast<uint8>(CharacterClass);
+    SaveData->CharacterName = CharacterName;
+    SaveData->Level = Level;
+    SaveData->Experience = Experience;
+    SaveData->Health = Health;
+    SaveData->Resource = Resource;
+    SaveData->CharacterLocation = GetActorLocation();
+
+    return UGameplayStatics::SaveGameToSlot(SaveData, SlotName, UserIndex);
+}
+
+bool AVDWCharacter::LoadCharacter(const FString& SlotName, int32 UserIndex)
+{
+    if (SlotName.IsEmpty() || SlotName.Len() > 32 || SlotName != SlotName.TrimStartAndEnd() ||
+        SlotName.Contains(TEXT("/")) || UserIndex < 0 ||
+        !UGameplayStatics::DoesSaveGameExist(SlotName, UserIndex))
+    {
+        return false;
+    }
+
+    const UVDWCharacterSaveGame* SaveData = Cast<UVDWCharacterSaveGame>(
+        UGameplayStatics::LoadGameFromSlot(SlotName, UserIndex));
+    if (!IsValid(SaveData) ||
+        SaveData->SchemaVersion != UVDWCharacterSaveGame::CurrentSchemaVersion ||
+        SaveData->CharacterClassId > static_cast<uint8>(EVDWCharacterClass::Werewolf) ||
+        SaveData->CharacterName.Len() < 2 || SaveData->CharacterName.Len() > 24 ||
+        SaveData->Level < 1 || SaveData->Level > 99 ||
+        SaveData->Experience < 0 || SaveData->Experience > 99 ||
+        !FMath::IsFinite(SaveData->Health) || !FMath::IsFinite(SaveData->Resource) ||
+        SaveData->Health < 0.0f || SaveData->Resource < 0.0f ||
+        !FMath::IsFinite(SaveData->CharacterLocation.X) ||
+        !FMath::IsFinite(SaveData->CharacterLocation.Y) ||
+        !FMath::IsFinite(SaveData->CharacterLocation.Z))
+    {
+        return false;
+    }
+
+    for (const TCHAR Character : SaveData->CharacterName)
+    {
+        if (Character < 32 || (Character >= 127 && Character <= 159))
+        {
+            return false;
+        }
+    }
+
+    CharacterClass = static_cast<EVDWCharacterClass>(SaveData->CharacterClassId);
+    CharacterName = SaveData->CharacterName;
+    Level = SaveData->Level;
+    Experience = SaveData->Experience;
+    ApplyClassProfile(false, false);
+
+    Health = FMath::Clamp(SaveData->Health, 0.0f, MaxHealth);
+    Resource = FMath::Clamp(SaveData->Resource, 0.0f, MaxResource);
+    bIsAlive = Health > 0.0f;
+    bIsFeralForm = false;
+    FeralTimeRemaining = 0.0f;
+    AttackCooldownRemaining = 0.0f;
+    AbilityCooldownRemaining = 0.0f;
+    GetCharacterMovement()->MaxWalkSpeed = 420.0f;
+    SetActorLocation(SaveData->CharacterLocation, false, nullptr, ETeleportType::TeleportPhysics);
+
+    if (bIsAlive)
+    {
+        SetActorEnableCollision(true);
+        GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+    }
+    else
+    {
+        SetActorEnableCollision(false);
+        GetCharacterMovement()->DisableMovement();
+    }
+
+    BP_OnCharacterClassChanged(CharacterClass);
+    BP_OnHealthChanged(Health, MaxHealth);
+    BP_OnResourceChanged(Resource, MaxResource, ResourceName);
+    BP_OnExperienceChanged(Experience, Level);
+    return true;
 }
 
 bool AVDWCharacter::SetCharacterName(const FString& NewName)
