@@ -51,6 +51,12 @@ public:
     UFUNCTION(BlueprintCallable, Category = "VAMPIRE|Progression")
     void GainExperience(int32 Amount);
 
+    UFUNCTION(BlueprintCallable, Category = "VAMPIRE|Save")
+    bool SaveCharacter(const FString& SlotName = TEXT("VAMPIRECharacter"), int32 UserIndex = 0);
+
+    UFUNCTION(BlueprintCallable, Category = "VAMPIRE|Save")
+    bool LoadCharacter(const FString& SlotName = TEXT("VAMPIRECharacter"), int32 UserIndex = 0);
+
     UFUNCTION(BlueprintCallable, Category = "VAMPIRE|Character")
     bool SetCharacterName(const FString& NewName);
 
