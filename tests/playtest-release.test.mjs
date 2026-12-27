@@ -23,6 +23,9 @@ test("Windows export preset is tracked, x86_64 and does not carry export credent
 
   assert.match(ignore, /!game\/export_presets\.cfg/);
   assert.match(preset, /name="Windows Desktop"/);
+  assert.match(preset, /name="Linux Dedicated Server"/);
+  assert.match(preset, /dedicated_server=true/);
+  assert.match(preset, /custom_features="dedicated_server"/);
   assert.match(preset, /platform="Windows Desktop"/);
   assert.match(preset, /binary_format\/architecture="x86_64"/);
   assert.match(preset, /binary_format\/embed_pck=true/);
@@ -45,6 +48,9 @@ test("build script exports the chosen version, notices, manifest and checksums",
   assert.match(script, /zip -9/);
   assert.match(script, /signed=false/);
   assert.match(script, /hardware_approved=false/);
+  assert.match(script, /--export-debug "Linux Dedicated Server"/);
+  assert.match(script, /run_dedicated_server_smoke\.sh/);
+  assert.match(script, /Dedicated-Server-Linux\.x86_64\.zip/);
 });
 
 test("playtest workflow runs complete gameplay validation and uploads retained 0.2 artifact", async () => {
@@ -64,6 +70,8 @@ test("playtest workflow runs complete gameplay validation and uploads retained 0
   assert.match(workflow, /VAMPIRE-DARK-WORLD-0\.2\.0-playtest\.1-Windows-x86_64\.zip/);
   assert.match(workflow, /actions\/upload-artifact/);
   assert.match(workflow, /retention-days: 30/);
+  assert.match(workflow, /Upload Linux dedicated-server smoke artifact/);
+  assert.match(workflow, /VAMPIRE-server-playtest-0\.2\.0/);
 
   const references = workflow
     .split(/\r?\n/)
