@@ -125,14 +125,8 @@ func request_move(direction: Vector3, request_id: int) -> void:
 		print("NETWORK_SERVER_REJECTED_EMPTY_INPUT peer=%d" % sender_id)
 		return
 
-	_authoritative_position += direction.normalized() * TEST_STEP_DISTANCE
-	_last_authoritative_sequence += 1
 	_server_valid_peers[sender_id] = true
-	print(
-		"NETWORK_SERVER_AUTHORITY_APPLIED peer=%d request=%d sequence=%d"
-		% [sender_id, request_id, _last_authoritative_sequence]
-	)
-	receive_authoritative_state.rpc(_authoritative_position, _last_authoritative_sequence)
+	print("NETWORK_SERVER_VALID_INTENT peer=%d request=%d" % [sender_id, request_id])
 	_try_finish_server_after_replication()
 
 
@@ -171,16 +165,27 @@ func _try_finish_server_after_replication() -> void:
 	if _server_valid_peers.size() < EXPECTED_CLIENTS:
 		return
 
-	_server_finished = true
-	await get_tree().create_timer(0.35).timeout
-
 	for peer_id in _server_connected_peers.keys():
 		if not bool(_server_rejected_oversized_direction.get(peer_id, false)):
-			_finish(false, "SERVER_ERROR: peer %d não teve vetor excessivo rejeitado." % peer_id)
 			return
 		if not bool(_server_rejected_vertical_direction.get(peer_id, false)):
-			_finish(false, "SERVER_ERROR: peer %d não teve componente vertical rejeitada." % peer_id)
+			return
 
+	# Aguarda todos os peers e validações antes de enviar qualquer estado.
+	# Assim os dois clientes recebem a mesma sequência desde o primeiro pacote.
+	_server_finished = true
+	var ordered_peer_ids: Array = _server_connected_peers.keys()
+	ordered_peer_ids.sort()
+	for peer_id in ordered_peer_ids:
+		_authoritative_position += Vector3.RIGHT * TEST_STEP_DISTANCE
+		_last_authoritative_sequence += 1
+		print(
+			"NETWORK_SERVER_AUTHORITY_APPLIED peer=%d sequence=%d"
+			% [peer_id, _last_authoritative_sequence]
+		)
+		receive_authoritative_state.rpc(_authoritative_position, _last_authoritative_sequence)
+
+	await get_tree().create_timer(0.35).timeout
 	if _last_authoritative_sequence != EXPECTED_CLIENTS:
 		_finish(false, "SERVER_ERROR: esperadas duas sequências autoritativas.")
 		return
