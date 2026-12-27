@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GODOT_BIN="${GODOT_BIN:-godot}"
-PLAYTEST_VERSION="${VAMPIRE_PLAYTEST_VERSION:-0.1.0-playtest.1}"
+PLAYTEST_VERSION="${VAMPIRE_PLAYTEST_VERSION:-0.2.0-playtest.1}"
 OUTPUT_DIR="${1:-$ROOT_DIR/dist}"
 
 mkdir -p "$OUTPUT_DIR"
@@ -21,7 +21,8 @@ fi
 "$GODOT_BIN" --headless --path "$ROOT_DIR/game" --export-debug "Windows Desktop" "$BINARY_PATH"
 test -s "$BINARY_PATH"
 
-cp "$ROOT_DIR/docs/playtesting/PLAYTEST-0.1.0.md" "$OUTPUT_DIR/README-PLAYTEST.txt"
+cp "$ROOT_DIR/docs/playtesting/PLAYTEST-0.2.0.md" "$OUTPUT_DIR/README-PLAYTEST.txt"
+cp "$ROOT_DIR/docs/playtesting/THIRD-PARTY-NOTICES.md" "$OUTPUT_DIR/THIRD-PARTY-NOTICES.txt"
 cp "$ROOT_DIR/THIRD_PARTY_NOTICES/GODOT_LICENSE.txt" "$OUTPUT_DIR/GODOT_LICENSE.txt"
 cp "$ROOT_DIR/THIRD_PARTY_NOTICES/GODOT_COPYRIGHT.txt" "$OUTPUT_DIR/GODOT_COPYRIGHT.txt"
 
@@ -37,12 +38,13 @@ GODOT_VERSION="$("$GODOT_BIN" --version)"
   printf 'built_at_utc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   printf 'signed=false\n'
   printf 'hardware_approved=false\n'
+  printf 'multiplayer_production=false\n'
 } > "$OUTPUT_DIR/BUILD-INFO.txt"
 
 (
   cd "$OUTPUT_DIR"
-  sha256sum "$BINARY_NAME" README-PLAYTEST.txt GODOT_LICENSE.txt GODOT_COPYRIGHT.txt BUILD-INFO.txt > SHA256SUMS.txt
-  zip -9 "$ZIP_NAME" "$BINARY_NAME" README-PLAYTEST.txt GODOT_LICENSE.txt GODOT_COPYRIGHT.txt BUILD-INFO.txt SHA256SUMS.txt
+  sha256sum "$BINARY_NAME" README-PLAYTEST.txt THIRD-PARTY-NOTICES.txt GODOT_LICENSE.txt GODOT_COPYRIGHT.txt BUILD-INFO.txt > SHA256SUMS.txt
+  zip -9 "$ZIP_NAME" "$BINARY_NAME" README-PLAYTEST.txt THIRD-PARTY-NOTICES.txt GODOT_LICENSE.txt GODOT_COPYRIGHT.txt BUILD-INFO.txt SHA256SUMS.txt
   test -s "$ZIP_NAME"
 )
 
