@@ -1,3 +1,5 @@
+> **ARQUIVO HISTÓRICO — Godot 4.8.** Esta fatia vertical pertence ao protótipo legado. As mecânicas descritas são referência para a migração, não prova de paridade no cliente oficial Unreal Engine 5.9.
+
 # VAMPIRE — DARK WORLD | Playtest 0.2.0
 
 **Versão:** `0.2.0-playtest.1`  
