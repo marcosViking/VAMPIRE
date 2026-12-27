@@ -2,6 +2,8 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+BUILD_COMMIT="$(git -C "$ROOT_DIR" rev-parse HEAD)"
+BUILD_BRANCH="${GITHUB_REF_NAME:-$(git -C "$ROOT_DIR" branch --show-current)}"
 GODOT_BIN="${GODOT_BIN:-godot}"
 PLAYTEST_VERSION="${VAMPIRE_PLAYTEST_VERSION:-0.2.0-playtest.1}"
 OUTPUT_DIR="${1:-$ROOT_DIR/dist}"
@@ -33,23 +35,26 @@ GODOT_VERSION="$("$GODOT_BIN" --version)"
   printf 'godot_version=%s\n' "$GODOT_VERSION"
   printf 'platform=Windows x86_64\n'
   printf 'build_type=debug\n'
-  printf 'commit=%s\n' "${GITHUB_SHA:-local}"
-  printf 'branch=%s\n' "${GITHUB_REF_NAME:-local}"
+  printf 'commit=%s\n' "$BUILD_COMMIT"
+  printf 'branch=%s\n' "${BUILD_BRANCH:-detached}"
   printf 'built_at_utc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   printf 'signed=false\n'
   printf 'hardware_approved=false\n'
   printf 'multiplayer_production=false\n'
 } > "$OUTPUT_DIR/BUILD-INFO.txt"
+cat "$OUTPUT_DIR/BUILD-INFO.txt"
 
 (
   cd "$OUTPUT_DIR"
   sha256sum "$BINARY_NAME" README-PLAYTEST.txt THIRD-PARTY-NOTICES.txt GODOT_LICENSE.txt GODOT_COPYRIGHT.txt BUILD-INFO.txt > SHA256SUMS.txt
   sha256sum -c SHA256SUMS.txt
+  rm -f "$ZIP_NAME"
   zip -9 "$ZIP_NAME" "$BINARY_NAME" README-PLAYTEST.txt THIRD-PARTY-NOTICES.txt GODOT_LICENSE.txt GODOT_COPYRIGHT.txt BUILD-INFO.txt SHA256SUMS.txt
   test -s "$ZIP_NAME"
 )
 
 SERVER_DIR="$OUTPUT_DIR/dedicated-server"
+rm -rf "$SERVER_DIR"
 mkdir -p "$SERVER_DIR"
 SERVER_BINARY_NAME="VAMPIRE-DARK-WORLD-${PLAYTEST_VERSION}-Dedicated-Server-Linux.x86_64"
 SERVER_BINARY="$SERVER_DIR/$SERVER_BINARY_NAME"
@@ -89,16 +94,18 @@ cp "$ROOT_DIR/THIRD_PARTY_NOTICES/GODOT_COPYRIGHT.txt" "$SERVER_DIR/GODOT_COPYRI
   printf 'godot_version=%s\n' "$GODOT_VERSION"
   printf 'platform=Linux x86_64\n'
   printf 'build_type=dedicated-server-smoke\n'
-  printf 'commit=%s\n' "${GITHUB_SHA:-local}"
+  printf 'commit=%s\n' "$BUILD_COMMIT"
   printf 'built_at_utc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   printf 'purpose=ENet transport and two-client authority smoke only\n'
   printf 'production_multiplayer=false\n'
 } > "$SERVER_DIR/BUILD-INFO.txt"
+cat "$SERVER_DIR/BUILD-INFO.txt"
 
 (
   cd "$SERVER_DIR"
   sha256sum "$SERVER_BINARY_NAME" README-PLAYTEST.txt THIRD-PARTY-NOTICES.txt GODOT_LICENSE.txt GODOT_COPYRIGHT.txt BUILD-INFO.txt > SHA256SUMS.txt
   sha256sum -c SHA256SUMS.txt
+  rm -f "$SERVER_ZIP_NAME"
   zip -9 "$SERVER_ZIP_NAME" "$SERVER_BINARY_NAME" README-PLAYTEST.txt THIRD-PARTY-NOTICES.txt GODOT_LICENSE.txt GODOT_COPYRIGHT.txt BUILD-INFO.txt SHA256SUMS.txt
   test -s "$SERVER_ZIP_NAME"
 )
