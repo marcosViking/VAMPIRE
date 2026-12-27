@@ -4,9 +4,9 @@ import { readFile, access } from "node:fs/promises";
 
 const read = (path) => readFile(path, "utf8");
 
-test("Playtest 0.2.0 is explicitly versioned as a vertical slice", async () => {
+test("Visual Alpha 0.3.0 is explicitly versioned as the gothic visual reconstruction", async () => {
   const project = await read("game/project.godot");
-  const guide = await read("docs/playtesting/PLAYTEST-0.2.0.md");
+  const guide = await read("docs/playtesting/PLAYTEST-0.3.0.md");
 
   assert.match(project, /config\/name="VAMPIRE — DARK WORLD \| Playtest 0\.2\.0"/);
   assert.match(project, /config\/version="0\.2\.0"/);
@@ -14,6 +14,8 @@ test("Playtest 0.2.0 is explicitly versioned as a vertical slice", async () => {
   assert.match(guide, /build experimental/i);
   assert.match(guide, /combate/i);
   assert.match(guide, /salvamento/i);
+  assert.match(guide, /Cidade Velha/i);
+  assert.match(guide, /primeira pessoa/i);
 });
 
 test("Windows export preset is tracked, x86_64 and does not carry export credentials", async () => {
@@ -56,7 +58,7 @@ test("build script exports the chosen version, notices, manifest and checksums",
   assert.match(script, /Dedicated-Server-Linux-x86_64\.zip/);
 });
 
-test("playtest workflow runs complete gameplay validation and uploads retained 0.2 artifact", async () => {
+test("playtest workflow runs gameplay and visual validation and uploads retained 0.3 artifact", async () => {
   const workflow = await read(".github/workflows/playtest-build.yml");
 
   assert.match(workflow, /feat\/vertical-slice-0\.2\.0/);
@@ -66,6 +68,8 @@ test("playtest workflow runs complete gameplay validation and uploads retained 0
   assert.match(workflow, /npm test/);
   assert.match(workflow, /godot --headless --editor --path game --quit/);
   assert.match(workflow, /dual_camera_smoke_test\.gd/);
+  assert.match(workflow, /visual_presentation_test\.gd/);
+  assert.match(workflow, /- main/);
   assert.match(workflow, /gameplay_vertical_slice_test\.gd/);
   assert.match(workflow, /quit-after 8/);
   assert.match(workflow, /run_network_smoke\.sh/);
@@ -88,7 +92,7 @@ test("playtest workflow runs complete gameplay validation and uploads retained 0
 });
 
 test("release notices, guide and build manifest sources are present", async () => {
-  const guide = await read("docs/playtesting/PLAYTEST-0.2.0.md");
+  const guide = await read("docs/playtesting/PLAYTEST-0.3.0.md");
   const notices = await read("docs/playtesting/THIRD-PARTY-NOTICES.md");
   const validator = await read("scripts/validate-repository.mjs");
 
