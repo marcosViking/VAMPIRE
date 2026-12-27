@@ -8,6 +8,7 @@ class UCameraComponent;
 class USpringArmComponent;
 class USceneComponent;
 class AVDWEnemyCharacter;
+class UStaticMeshComponent;
 
 UENUM(BlueprintType)
 enum class EVDWCameraMode : uint8
@@ -58,6 +59,21 @@ public:
     UFUNCTION(BlueprintCallable, Category = "VAMPIRE|Save")
     bool LoadCharacter(const FString& SlotName = TEXT("VAMPIRECharacter"), int32 UserIndex = 0);
 
+    UFUNCTION(BlueprintCallable, Category = "VAMPIRE|Command")
+    void IssueCommandAtCursor();
+
+    UFUNCTION(BlueprintCallable, Category = "VAMPIRE|Items")
+    void UseHealthPotion();
+
+    UFUNCTION(BlueprintCallable, Category = "VAMPIRE|Items")
+    void UseResourcePotion();
+
+    UFUNCTION(BlueprintCallable, Category = "VAMPIRE|Items")
+    void AddHealthPotion(int32 Quantity = 1);
+
+    UFUNCTION(BlueprintCallable, Category = "VAMPIRE|Items")
+    void AddResourcePotion(int32 Quantity = 1);
+
     UFUNCTION(BlueprintCallable, Category = "VAMPIRE|Character")
     bool SetCharacterName(const FString& NewName);
 
@@ -97,6 +113,15 @@ public:
     UFUNCTION(BlueprintPure, Category = "VAMPIRE|Character")
     FText GetAbilityName() const { return AbilityName; }
 
+    UFUNCTION(BlueprintPure, Category = "VAMPIRE|Items")
+    int32 GetHealthPotionCount() const { return HealthPotions; }
+
+    UFUNCTION(BlueprintPure, Category = "VAMPIRE|Items")
+    int32 GetResourcePotionCount() const { return ResourcePotions; }
+
+    UFUNCTION(BlueprintPure, Category = "VAMPIRE|Command")
+    AVDWEnemyCharacter* GetCommandTarget() const { return CommandTarget.Get(); }
+
 protected:
     virtual void BeginPlay() override;
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
@@ -112,6 +137,15 @@ protected:
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "VAMPIRE|Camera", meta = (AllowPrivateAccess = "true"))
     TObjectPtr<UCameraComponent> FirstPersonCamera;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "VAMPIRE|Visual", meta = (AllowPrivateAccess = "true"))
+    TObjectPtr<UStaticMeshComponent> BodyVisual;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "VAMPIRE|Visual", meta = (AllowPrivateAccess = "true"))
+    TObjectPtr<UStaticMeshComponent> HeadVisual;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "VAMPIRE|Visual", meta = (AllowPrivateAccess = "true"))
+    TObjectPtr<UStaticMeshComponent> CloakVisual;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "VAMPIRE|Camera", meta = (ClampMin = "0.001", ClampMax = "1.0"))
     float MouseSensitivity = 0.08f;
@@ -210,6 +244,11 @@ private:
     float LookPitch = 0.0f;
     bool bIsAlive = true;
     bool bIsFeralForm = false;
+    int32 HealthPotions = 3;
+    int32 ResourcePotions = 2;
+    FVector MoveDestination = FVector::ZeroVector;
+    bool bHasMoveDestination = false;
+    TWeakObjectPtr<AVDWEnemyCharacter> CommandTarget;
 
     FClassProfile BuildProfile(EVDWCharacterClass ForClass) const;
     void ApplyClassProfile(bool bRefillVitals, bool bPreserveRatios);
@@ -228,4 +267,10 @@ private:
     void SelectWerewolf();
     void RequestBasicAttack();
     void RequestClassAbility();
+    void RequestUseHealthPotion();
+    void RequestUseResourcePotion();
+    void RequestSaveGame();
+    void RequestLoadGame();
+    void ZoomCamera(float Value);
+    void UpdateClassVisuals();
 };
