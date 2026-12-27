@@ -77,8 +77,16 @@ func progress_summary() -> Dictionary:
 
 
 func save_progress(save_path: String = SAVE_PATH) -> bool:
-	var directory := ProjectSettings.globalize_path("user://saves")
-	if DirAccess.make_dir_recursive_absolute(directory) != OK and not DirAccess.dir_exists_absolute(directory):
+	if save_path.strip_edges().is_empty():
+		return false
+	var parent_directory := save_path.get_base_dir()
+	if parent_directory.is_empty():
+		return false
+	var absolute_directory := ProjectSettings.globalize_path(parent_directory)
+	if (
+		DirAccess.make_dir_recursive_absolute(absolute_directory) != OK
+		and not DirAccess.dir_exists_absolute(absolute_directory)
+	):
 		return false
 	var config := ConfigFile.new()
 	config.set_value("meta", "schema_version", SAVE_VERSION)
