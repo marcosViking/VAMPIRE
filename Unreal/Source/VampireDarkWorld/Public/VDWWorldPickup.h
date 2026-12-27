@@ -22,6 +22,8 @@ class VAMPIREDARKWORLD_API AVDWWorldPickup : public AActor
 public:
     AVDWWorldPickup();
 
+    void SetPickupType(EVDWPickupType NewType);
+
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "VAMPIRE|Loot")
     EVDWPickupType PickupType = EVDWPickupType::HealthPotion;
 
