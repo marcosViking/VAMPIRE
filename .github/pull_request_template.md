@@ -1,20 +1,29 @@
 ## Objetivo
-Descreva o problema e o resultado esperado.
 
-## Escopo
-- 
+<!-- Descreva a mudança e o motivo. -->
 
-## Fora do escopo
-- 
+## Alterações
 
-## Verificação
-- [ ] Testes relevantes executados.
-- [ ] Validação/lint/build executados quando aplicáveis.
-- [ ] Documentação atualizada.
-- [ ] Sem segredos, dados pessoais ou assets sem licença confirmada.
+<!-- Liste as alterações técnicas/funcionais relevantes. -->
 
-## Riscos e rollback
-Descreva riscos, migrações e como reverter.
+## Validação obrigatória
+
+- [ ] `npm run validate`
+- [ ] `npm run validate:unreal`
+- [ ] `npm test`
+- [ ] Para código Unreal: compilar targets Editor e Game no Unreal Engine 5.9 (ou indicar explicitamente por que o runner nativo está indisponível).
+- [ ] Testar no runtime Unreal as mudanças de gameplay/câmera, quando aplicável.
+- [ ] Não apresentar testes do protótipo Godot como validação do runtime Unreal.
+
+## Assets e licenças
+
+- [ ] Assets/plugins têm origem, versão e licença registradas em `docs/assets/ASSET-REGISTER.md`.
+- [ ] Nenhum conteúdo de terceiros sem autorização foi incluído.
+
+## Riscos e pendências
+
+<!-- Declare limitações, requisitos de hardware, migrações e follow-ups. -->
 
 ## Evidências
-Inclua logs, screenshots ou resultados de teste quando relevantes.
+
+<!-- Inclua links para CI no HEAD exato, logs de compilação, capturas do runtime e checksums, quando aplicável. -->
