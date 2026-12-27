@@ -46,6 +46,7 @@ test("protótipo multiplayer autoritativo rejeita entrada vertical e vetores for
   const runner = await read("game/tests/network_smoke_test.gd");
   const workflow = await read(".github/workflows/ci.yml");
 
+  assert.match(harness, /EXPECTED_CLIENTS:\\s*int\\s*=\\s*2/);
   assert.match(harness, /create_server/);
   assert.match(harness, /create_client/);
   assert.match(harness, /@rpc\("any_peer"/);
@@ -58,6 +59,10 @@ test("protótipo multiplayer autoritativo rejeita entrada vertical e vetores for
   assert.match(harness, /_last_authoritative_sequence \+= 1/);
   assert.match(harness, /receive_authoritative_state\.rpc\(_authoritative_position, _last_authoritative_sequence\)/);
   assert.match(runner, /OS\.get_cmdline_user_args\(\)/);
+  const launcher = await read("game/tests/run_network_smoke.sh");
+  assert.match(launcher, /CLIENT1_PID/);
+  assert.match(launcher, /CLIENT2_PID/);
+  assert.match(launcher, /NETWORK_CLIENT_PASS/);
   assert.match(workflow, /run_network_smoke\.sh/);
 });
 
