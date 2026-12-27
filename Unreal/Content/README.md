@@ -1,6 +1,6 @@
 # Conteúdo Unreal
 
-Assets do cliente Unreal Engine 5.9 ficam nesta pasta.
+Assets do cliente Unreal Engine 5.9 ficam nesta pasta. A primeira fatia jogável usa meshes primitivas da própria Engine como placeholders de runtime; elas não representam arte final.
 
 ## Estrutura-alvo
 

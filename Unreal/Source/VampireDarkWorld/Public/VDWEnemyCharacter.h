@@ -4,6 +4,8 @@
 #include "GameFramework/Character.h"
 #include "VDWEnemyCharacter.generated.h"
 
+class UStaticMeshComponent;
+
 UCLASS(Blueprintable)
 class VAMPIREDARKWORLD_API AVDWEnemyCharacter : public ACharacter
 {
@@ -58,6 +60,12 @@ private:
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "VAMPIRE|Enemy", meta = (AllowPrivateAccess = "true"))
     bool bIsDead = false;
+
+    UPROPERTY(VisibleAnywhere, Category = "VAMPIRE|Enemy")
+    TObjectPtr<UStaticMeshComponent> BodyVisual;
+
+    UPROPERTY(VisibleAnywhere, Category = "VAMPIRE|Enemy")
+    TObjectPtr<UStaticMeshComponent> HeadVisual;
 
     float AttackCooldownRemaining = 0.0f;
     TWeakObjectPtr<class AVDWCharacter> TargetPlayer;
