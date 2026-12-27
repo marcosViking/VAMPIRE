@@ -3,6 +3,24 @@ import path from "node:path";
 
 const requiredFiles = [
   "README.md",
+  "Unreal/VampireDarkWorld.uproject",
+  "Unreal/README.md",
+  "Unreal/Source/VampireDarkWorld/VampireDarkWorld.Build.cs",
+  "Unreal/Source/VampireDarkWorld/VampireDarkWorld.Target.cs",
+  "Unreal/Source/VampireDarkWorld/VampireDarkWorldEditor.Target.cs",
+  "Unreal/Source/VampireDarkWorld/VampireDarkWorld.cpp",
+  "Unreal/Source/VampireDarkWorld/Public/VDWCharacter.h",
+  "Unreal/Source/VampireDarkWorld/Private/VDWCharacter.cpp",
+  "Unreal/Source/VampireDarkWorld/Public/VDWGameMode.h",
+  "Unreal/Source/VampireDarkWorld/Private/VDWGameMode.cpp",
+  "Unreal/Config/DefaultEngine.ini",
+  "Unreal/Config/DefaultInput.ini",
+  "Unreal/Config/DefaultGame.ini",
+  "Unreal/Content/README.md",
+  "docs/assets/ASSET-REGISTER.md",
+  "docs/production/UNREAL-MIGRATION-PLAN.md",
+  "scripts/validate-unreal-project.mjs",
+  "tests/unreal-project.test.mjs",
   "CONTRIBUTING.md",
   "SECURITY.md",
   "package.json",
@@ -50,7 +68,7 @@ const requiredFiles = [
 ];
 
 const requiredDirectories = [
-  ".github", "assets", "backend", "config", "docs",
+  ".github", "assets", "backend", "config", "docs", "docs/assets", "Unreal", "Unreal/Config", "Unreal/Content", "Unreal/Source", "Unreal/Source/VampireDarkWorld", "Unreal/Source/VampireDarkWorld/Public", "Unreal/Source/VampireDarkWorld/Private",
   "docs/playtesting", "docs/campaign", "game", "scripts", "tests",
   "tools", "THIRD_PARTY_NOTICES"
 ];
