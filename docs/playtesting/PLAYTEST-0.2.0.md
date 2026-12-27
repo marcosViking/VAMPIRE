@@ -49,7 +49,7 @@ O binário não é assinado digitalmente; o Windows pode exibir um alerta SmartS
 | Clique esquerdo | Capturar o cursor na primeira pessoa |
 | Esc | Liberar o cursor |
 
-Trocar a câmera não cria outro personagem. Trocar a classe altera o perfil e restaura vida/recurso; nível e XP são preservados nesta build de avaliação.
+Trocar a câmera não cria outro personagem. A troca de classe é apenas um atalho de avaliação: preserva a proporção atual de vida e recurso, mantém os cooldowns ativos e conserva nível/XP. Não deve ser interpretada como mecânica final de troca de classe.
 
 ## Habilidades das classes
 
