@@ -105,7 +105,7 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: VAMPIRE-playtest-0.2.0-${{ github.sha }}
-          path: ${{ runner.temp }}\\vampire-download
+          path: ${{ runner.temp }}/vampire-download
 
       - name: Verify manifest and checksums, then run native Windows smoke tests
         shell: pwsh
@@ -135,7 +135,7 @@ jobs:
           if ($manifest["tree"] -notmatch "^[0-9a-f]{40}$") { throw "Missing or invalid Git tree hash." }
 
           foreach ($line in Get-Content -LiteralPath (Join-Path $payloadDir "SHA256SUMS.txt")) {
-            if ($line -notmatch "^([0-9a-fA-F]{64})\\s+(.+)$") { throw "Invalid checksum entry: $line" }
+            if ($line -notmatch "^([0-9a-fA-F]{64})\s+(.+)$") { throw "Invalid checksum entry: $line" }
             $expected = $Matches[1].ToLowerInvariant()
             $relativePath = $Matches[2]
             $filePath = Join-Path $payloadDir $relativePath
