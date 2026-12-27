@@ -183,11 +183,10 @@ func set_character_class(selected_class: StringName) -> bool:
 		return true
 
 	character_class = selected_class
-	_apply_profile(PROFILE_SCRIPT.defaults_for(character_class), true)
+	_apply_profile(PROFILE_SCRIPT.defaults_for(character_class), false, true)
 	visual_root.call("set_archetype", character_class)
 	is_feral_form = false
 	_feral_time_left = 0.0
-	_ability_cooldown_left = 0.0
 	character_class_changed.emit(character_class)
 	status_message.emit("Classe alterada: %s." % String(_profile.get("class_name", "Desconhecida")))
 	return true
@@ -202,7 +201,7 @@ func attack_nearby() -> bool:
 	if not is_instance_valid(target):
 		return false
 
-	var damage: float = float(_profile.get("melee_damage", 10.0))
+	var damage: float = _get_melee_damage()
 	if is_feral_form:
 		damage *= float(_profile.get("feral_damage_multiplier", 1.0))
 	target.call("take_damage", damage, self)
@@ -286,6 +285,10 @@ func gain_experience(amount: int) -> void:
 		level += 1
 		leveled_up = true
 
+	# XP never exceeds the persistence schema once the level cap is reached.
+	if level >= 99:
+		experience = mini(experience, 99)
+
 	if leveled_up:
 		_apply_profile(PROFILE_SCRIPT.defaults_for(character_class), false)
 		health = minf(max_health, health + 10.0)
@@ -351,6 +354,10 @@ func load_character(file_path: String = DEFAULT_SAVE_PATH) -> bool:
 	return true
 
 
+func _get_melee_damage() -> float:
+	return float(_profile.get("melee_damage", 0.0)) + float(maxi(0, level - 1)) * 2.0
+
+
 func get_character_sheet() -> Dictionary:
 	return {
 		"character_name": character_name,
@@ -367,12 +374,18 @@ func get_character_sheet() -> Dictionary:
 		"agility": agility,
 		"endurance": endurance,
 		"intelligence": intelligence,
-		"melee_damage": float(_profile.get("melee_damage", 0.0)) + (level - 1) * 2.0,
+		"melee_damage": _get_melee_damage(),
 		"is_feral_form": is_feral_form
 	}
 
 
-func _apply_profile(profile: Dictionary, refill: bool) -> void:
+func _apply_profile(
+	profile: Dictionary,
+	refill: bool,
+	preserve_ratios: bool = false
+) -> void:
+	var health_ratio := clampf(health / max_health, 0.0, 1.0) if max_health > 0.0 else 1.0
+	var resource_ratio := clampf(resource / max_resource, 0.0, 1.0) if max_resource > 0.0 else 1.0
 	_profile = profile.duplicate(true)
 	var level_bonus := level - 1
 	max_health = float(profile.get("max_health", 100.0)) + level_bonus * 10.0
@@ -386,6 +399,9 @@ func _apply_profile(profile: Dictionary, refill: bool) -> void:
 	if refill:
 		health = max_health
 		resource = max_resource
+	elif preserve_ratios:
+		health = max_health * health_ratio
+		resource = max_resource * resource_ratio
 	else:
 		health = clampf(health, 0.0, max_health)
 		resource = clampf(resource, 0.0, max_resource)
