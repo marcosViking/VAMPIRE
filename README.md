@@ -18,6 +18,14 @@ O jogo terá duas perspectivas para o mesmo personagem e mundo:
 
 Classe e câmera são escolhas independentes. Alternar perspectivas não cria personagem, ficha, inventário ou progressão paralelos.
 
+## Playtest 0.1.0
+
+A branch `release/playtest-0.1.0` prepara a primeira build experimental de Windows x86_64. O pacote é gerado pela GitHub Actions após validar a estrutura, os testes Node.js, o projeto Godot 4.8, as duas câmeras, o movimento, a inicialização da cena e o smoke test ENet.
+
+O executável é uma **prova técnica**, não uma demo de gameplay completa. Ele contém uma arena geométrica, um personagem lógico, duas câmeras e três silhuetas procedurais provisórias. Não contém combate, poderes, ficha funcional, inimigos, IA, progressão, salvamento ou multiplayer de produção.
+
+Instruções de teste, controles, limites e canal de feedback: [Playtest 0.1.0](docs/playtesting/PLAYTEST-0.1.0.md). A build fica disponível como artefato temporário na execução [Playtest Build](https://github.com/marcosViking/VAMPIRE/actions/workflows/playtest-build.yml).
+
 ## Criação de personagem
 
 A criação será detalhada e usará uma ficha original organizada no formato Storyteller. A estrutura funcional pode agrupar conceito, atributos, habilidades, antecedentes, vantagens, defeitos, aparência, história e seções por classe; interface, textos, layout e arte serão próprios. Não copiar ficha oficial ou listas protegidas.
