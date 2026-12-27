@@ -113,3 +113,16 @@ test("build provenance distinguishes checkout commit, PR source commit and sourc
   assert.match(workflow, /VAMPIRE_BUILD_BRANCH:/);
   assert.match(workflow, /VAMPIRE_BUILD_SOURCE_COMMIT:/);
 });
+
+
+test("the packaged Windows executable is exercised on a native Windows runner", async () => {
+  const workflow = await read(".github/workflows/playtest-build.yml");
+  assert.match(workflow, /windows-runtime-smoke/);
+  assert.match(workflow, /runs-on: windows-latest/);
+  assert.match(workflow, /actions\/download-artifact@[a-f0-9]{40}/i);
+  assert.match(workflow, /VAMPIRE_EXPECTED_SOURCE_COMMIT/);
+  assert.match(workflow, /Get-FileHash/);
+  assert.match(workflow, /--script res:\/\/tests\/dual_camera_smoke_test\.gd/);
+  assert.match(workflow, /--script res:\/\/tests\/gameplay_vertical_slice_test\.gd/);
+  assert.match(workflow, /--quit-after 8/);
+});
