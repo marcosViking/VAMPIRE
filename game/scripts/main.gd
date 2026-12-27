@@ -5,6 +5,7 @@ const ENEMY_SCENE: PackedScene = preload("res://scenes/enemy.tscn")
 const MISSION_TARGET: int = 3
 const CAMPAIGN_DIRECTOR_SCRIPT = preload("res://scripts/campaign_director.gd")
 const CAMPAIGN_WORLD_SCRIPT = preload("res://scripts/campaign_world.gd")
+const VISUALS = preload("res://scripts/gothic_visuals.gd")
 
 var _campaign: Node
 var _campaign_world: Node3D
@@ -54,22 +55,41 @@ func _process(_delta: float) -> void:
 
 func _build_world() -> void:
 	var world_environment := WorldEnvironment.new()
-	var environment := Environment.new()
-	environment.background_mode = Environment.BG_COLOR
-	environment.background_color = Color(0.035, 0.043, 0.067, 1.0)
-	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color = Color(0.31, 0.34, 0.43, 1.0)
-	environment.ambient_light_energy = 0.7
-	world_environment.environment = environment
+	world_environment.name = "GothicNightEnvironment"
+	world_environment.environment = VISUALS.night_environment()
 	add_child(world_environment)
 
-	var key_light := DirectionalLight3D.new()
-	key_light.name = "Moonlight"
-	key_light.rotation_degrees = Vector3(-48.0, -32.0, 0.0)
-	key_light.light_color = Color(0.68, 0.74, 0.9, 1.0)
-	key_light.light_energy = 1.15
-	key_light.shadow_enabled = true
-	add_child(key_light)
+	var moonlight := DirectionalLight3D.new()
+	moonlight.name = "ColdMoonlight"
+	moonlight.rotation_degrees = Vector3(-42.0, -28.0, 0.0)
+	moonlight.light_color = Color("#aebbd9")
+	moonlight.light_energy = 0.82
+	moonlight.shadow_enabled = true
+	moonlight.directional_shadow_max_distance = 72.0
+	add_child(moonlight)
+
+	var moon := MeshInstance3D.new()
+	moon.name = "BloodMoon"
+	var moon_mesh := SphereMesh.new()
+	moon_mesh.radius = 4.0
+	moon_mesh.height = 8.0
+	moon.mesh = moon_mesh
+	moon.position = Vector3(-27.0, 31.0, -63.0)
+	var moon_material := StandardMaterial3D.new()
+	moon_material.albedo_color = Color("#5a263d")
+	moon_material.emission_enabled = true
+	moon_material.emission = Color("#8c354c")
+	moon_material.emission_energy_multiplier = 0.72
+	moon_material.roughness = 1.0
+	moon.material_override = moon_material
+	add_child(moon)
+
+	var rim_light := DirectionalLight3D.new()
+	rim_light.name = "DistantRimLight"
+	rim_light.rotation_degrees = Vector3(-18.0, 145.0, 0.0)
+	rim_light.light_color = Color("#8b5269")
+	rim_light.light_energy = 0.22
+	add_child(rim_light)
 
 	_build_campaign_region()
 
@@ -189,11 +209,12 @@ func _build_hud() -> void:
 
 	var top_panel := PanelContainer.new()
 	top_panel.position = Vector2(20.0, 18.0)
-	top_panel.custom_minimum_size = Vector2(560.0, 178.0)
+	top_panel.custom_minimum_size = Vector2(500.0, 166.0)
+	_apply_gothic_panel(top_panel, Color("#9b7549"))
 	canvas.add_child(top_panel)
 
 	var top_box := VBoxContainer.new()
-	top_box.add_theme_constant_override("separation", 5)
+	top_box.add_theme_constant_override("separation", 4)
 	top_panel.add_child(top_box)
 
 	_status_label = _make_label("VAMPIRE — DARK WORLD | PLAYTEST 0.2.0", 19, Color(0.96, 0.93, 0.9, 1.0))
@@ -204,32 +225,36 @@ func _build_hud() -> void:
 	top_box.add_child(level_label)
 
 	top_box.add_child(_make_label("VIDA", 12, Color(0.91, 0.54, 0.55, 1.0)))
-	_health_bar = _make_progress_bar(520.0)
+	_health_bar = _make_progress_bar(455.0)
+	_apply_gothic_bar(_health_bar, Color("#7c263e"))
 	top_box.add_child(_health_bar)
 
 	_resource_title = _make_label("RECURSO", 12, Color(0.64, 0.73, 0.92, 1.0))
 	top_box.add_child(_resource_title)
-	_resource_bar = _make_progress_bar(520.0)
+	_resource_bar = _make_progress_bar(455.0)
+	_apply_gothic_bar(_resource_bar, Color("#a06d49"))
 	top_box.add_child(_resource_bar)
 
-	_experience_bar = _make_progress_bar(520.0)
+	_experience_bar = _make_progress_bar(455.0)
+	_apply_gothic_bar(_experience_bar, Color("#b08a48"))
 	_experience_bar.max_value = 100.0
 	top_box.add_child(_experience_bar)
 
 	_objective_label = _make_label("Missão: elimine as três Sentinelas Corrompidas.", 16, Color(0.92, 0.82, 0.64, 1.0))
-	_objective_label.position = Vector2(20.0, 210.0)
+	_objective_label.position = Vector2(24.0, 206.0)
 	_objective_label.custom_minimum_size = Vector2(620.0, 32.0)
 	canvas.add_child(_objective_label)
 
 	_feedback_label = _make_label("WASD mover | Espaço pular | F atacar | Q habilidade | V câmera | ENTER próxima missão", 14, Color(0.84, 0.86, 0.91, 1.0))
-	_feedback_label.position = Vector2(20.0, 670.0)
+	_feedback_label.position = Vector2(24.0, 674.0)
 	_feedback_label.custom_minimum_size = Vector2(1200.0, 28.0)
 	canvas.add_child(_feedback_label)
 
 	_character_sheet = PanelContainer.new()
 	_character_sheet.name = "CharacterSheet"
 	_character_sheet.position = Vector2(930.0, 18.0)
-	_character_sheet.custom_minimum_size = Vector2(330.0, 360.0)
+	_character_sheet.custom_minimum_size = Vector2(350.0, 378.0)
+	_apply_gothic_panel(_character_sheet, Color("#6f3947"))
 	_character_sheet.visible = false
 	canvas.add_child(_character_sheet)
 
@@ -246,6 +271,7 @@ func _build_hud() -> void:
 	var apply_name_button := Button.new()
 	apply_name_button.text = "Aplicar nome"
 	apply_name_button.pressed.connect(func() -> void: _apply_character_name(_name_input.text))
+	_apply_gothic_button(apply_name_button)
 	sheet_box.add_child(apply_name_button)
 	_sheet_label = _make_label("", 14, Color(0.84, 0.86, 0.91, 1.0))
 	_sheet_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -255,13 +281,68 @@ func _build_hud() -> void:
 	var save_button := Button.new()
 	save_button.text = "Salvar personagem (F5)"
 	save_button.pressed.connect(_save_character)
+	_apply_gothic_button(save_button)
 	sheet_box.add_child(save_button)
 	var load_button := Button.new()
 	load_button.text = "Carregar personagem (F9)"
 	load_button.pressed.connect(_load_character)
+	_apply_gothic_button(load_button)
 	sheet_box.add_child(load_button)
 
 	_update_hud()
+
+
+func _apply_gothic_panel(panel: Control, accent: Color) -> void:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.025, 0.024, 0.035, 0.94)
+	style.border_color = accent
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(4)
+	style.content_margin_left = 14.0
+	style.content_margin_right = 14.0
+	style.content_margin_top = 10.0
+	style.content_margin_bottom = 10.0
+	style.shadow_color = Color(0.0, 0.0, 0.0, 0.42)
+	style.shadow_size = 7
+	panel.add_theme_stylebox_override("panel", style)
+
+
+func _apply_gothic_bar(bar: ProgressBar, fill_color: Color) -> void:
+	var background := StyleBoxFlat.new()
+	background.bg_color = Color("#15151b")
+	background.border_color = Color("#51434a")
+	background.set_border_width_all(1)
+	background.set_corner_radius_all(2)
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = fill_color
+	fill.set_corner_radius_all(2)
+	bar.add_theme_stylebox_override("background", background)
+	bar.add_theme_stylebox_override("fill", fill)
+
+
+func _apply_gothic_button(button: Button) -> void:
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color("#221e27")
+	normal.border_color = Color("#80603f")
+	normal.set_border_width_all(1)
+	normal.set_corner_radius_all(3)
+	normal.content_margin_left = 10.0
+	normal.content_margin_right = 10.0
+	var hover := StyleBoxFlat.new()
+	hover.bg_color = Color("#3a2634")
+	hover.border_color = Color("#bd8b54")
+	hover.set_border_width_all(1)
+	hover.set_corner_radius_all(3)
+	var pressed := StyleBoxFlat.new()
+	pressed.bg_color = Color("#4a2434")
+	pressed.border_color = Color("#d1a06c")
+	pressed.set_border_width_all(1)
+	pressed.set_corner_radius_all(3)
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", pressed)
+	button.add_theme_color_override("font_color", Color("#e1d4c0"))
+	button.add_theme_color_override("font_hover_color", Color("#fff0d9"))
 
 
 func _make_label(label_text: String, font_size: int, font_color: Color) -> Label:
