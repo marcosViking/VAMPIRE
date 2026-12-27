@@ -210,7 +210,10 @@ func _build_view_model() -> void:
 		call_deferred("_build_view_model")
 		return
 	if is_instance_valid(_view_model_root):
-		_view_model_root.queue_free()
+		var old_parent := _view_model_root.get_parent()
+		if old_parent != null:
+			old_parent.remove_child(_view_model_root)
+		_view_model_root.free()
 	_view_model_root = Node3D.new()
 	_view_model_root.name = "FirstPersonArmsAndHands"
 	_view_model_root.position = Vector3(0.0, 0.0, 0.0)
