@@ -25,14 +25,15 @@
 namespace
 {
     void SpawnBlock(UWorld* World, UStaticMesh* Mesh, const FVector& Location,
-        const FVector& Scale, const FLinearColor& Tint, bool bCollidable = true)
+        const FVector& Scale, const FLinearColor& Tint, bool bCollidable = true,
+        const FRotator& Rotation = FRotator::ZeroRotator)
     {
         if (!World || !Mesh)
         {
             return;
         }
 
-        const FTransform Transform(FRotator::ZeroRotator, Location, Scale);
+        const FTransform Transform(Rotation, Location, Scale);
         AStaticMeshActor* Actor = World->SpawnActor<AStaticMeshActor>(
             AStaticMeshActor::StaticClass(), Transform);
         if (!Actor)
@@ -146,16 +147,77 @@ void AVDWGameMode::BuildPrototypeArena()
         }
     }
 
+    // Gothic cathedral gate: dark stone piers, high lintel and a crimson rose-window.
+    SpawnBlock(World, Cube, FVector(2200.0f, -1120.0f, 650.0f), FVector(2.4f, 2.2f, 13.0f),
+        FLinearColor(0.075f, 0.062f, 0.065f, 1.0f));
+    SpawnBlock(World, Cube, FVector(2200.0f, 1120.0f, 650.0f), FVector(2.4f, 2.2f, 13.0f),
+        FLinearColor(0.075f, 0.062f, 0.065f, 1.0f));
+    SpawnBlock(World, Cube, FVector(2200.0f, 0.0f, 1370.0f), FVector(2.5f, 15.0f, 1.4f),
+        FLinearColor(0.11f, 0.075f, 0.07f, 1.0f));
+    SpawnBlock(World, Cube, FVector(2150.0f, 0.0f, 1020.0f), FVector(0.20f, 4.8f, 2.8f),
+        FLinearColor(0.62f, 0.025f, 0.045f, 1.0f), false);
+    SpawnBlock(World, Cube, FVector(2235.0f, -1520.0f, 880.0f), FVector(3.0f, 2.6f, 9.0f),
+        FLinearColor(0.055f, 0.047f, 0.055f, 1.0f));
+    SpawnBlock(World, Cube, FVector(2235.0f, 1520.0f, 880.0f), FVector(3.0f, 2.6f, 9.0f),
+        FLinearColor(0.055f, 0.047f, 0.055f, 1.0f));
+    SpawnBlock(World, Cube, FVector(2175.0f, -1120.0f, 1490.0f), FVector(2.6f, 1.5f, 4.0f),
+        FLinearColor(0.08f, 0.06f, 0.065f, 1.0f), true, FRotator(0.0f, 0.0f, 28.0f));
+    SpawnBlock(World, Cube, FVector(2175.0f, 1120.0f, 1490.0f), FVector(2.6f, 1.5f, 4.0f),
+        FLinearColor(0.08f, 0.06f, 0.065f, 1.0f), true, FRotator(0.0f, 0.0f, -28.0f));
+
+    // Dark blue patches break up the floor and catch the warm torch palette as puddle-like marks.
+    for (const FVector& Puddle : {
+        FVector(520.0f, -260.0f, 1.0f), FVector(980.0f, 420.0f, 1.1f),
+        FVector(1480.0f, -620.0f, 1.0f), FVector(-430.0f, 760.0f, 1.0f),
+        FVector(1820.0f, 260.0f, 1.0f), FVector(-1050.0f, -880.0f, 1.0f)
+    })
+    {
+        SpawnBlock(World, Cube, Puddle, FVector(1.8f, 1.05f, 0.006f),
+            FLinearColor(0.035f, 0.055f, 0.075f, 1.0f), false);
+    }
+
     APlayerStart* Start = World->SpawnActor<APlayerStart>(
-        APlayerStart::StaticClass(), FVector(0.0f, 0.0f, 98.0f), FRotator::ZeroRotator);
+        APlayerStart::StaticClass(), FVector(0.0f, 0.0f, 98.0f), FRotator(0.0f, 0.0f, 0.0f));
 
     SpawnTorch(World, FVector(-1950.0f, -1300.0f, 220.0f));
     SpawnTorch(World, FVector(1950.0f, -1300.0f, 220.0f));
     SpawnTorch(World, FVector(-1950.0f, 1300.0f, 220.0f));
     SpawnTorch(World, FVector(1950.0f, 1300.0f, 220.0f));
+    SpawnTorch(World, FVector(1750.0f, -1080.0f, 310.0f));
+    SpawnTorch(World, FVector(1750.0f, 1080.0f, 310.0f));
+    SpawnTorch(World, FVector(2280.0f, -820.0f, 320.0f));
+    SpawnTorch(World, FVector(2280.0f, 820.0f, 320.0f));
+
+    APointLight* CathedralGlow = World->SpawnActor<APointLight>(
+        APointLight::StaticClass(), FVector(2050.0f, 0.0f, 980.0f), FRotator::ZeroRotator);
+    if (CathedralGlow)
+    {
+        UPointLightComponent* Glow = CathedralGlow->GetLightComponent();
+        Glow->SetMobility(EComponentMobility::Movable);
+        Glow->SetLightColor(FLinearColor(0.82f, 0.025f, 0.045f));
+        Glow->SetIntensity(5200.0f);
+        Glow->SetAttenuationRadius(2100.0f);
+        Glow->SetCastShadows(false);
+        Glow->SetVolumetricScatteringIntensity(2.2f);
+    }
+
+    APointLight* MoonFill = World->SpawnActor<APointLight>(
+        APointLight::StaticClass(), FVector(0.0f, 0.0f, 1850.0f), FRotator::ZeroRotator);
+    if (MoonFill)
+    {
+        UPointLightComponent* Fill = MoonFill->GetLightComponent();
+        Fill->SetMobility(EComponentMobility::Movable);
+        Fill->SetLightColor(FLinearColor(0.17f, 0.25f, 0.48f));
+        Fill->SetIntensity(3200.0f);
+        Fill->SetAttenuationRadius(4200.0f);
+        Fill->SetCastShadows(false);
+        Fill->SetVolumetricScatteringIntensity(0.8f);
+    }
 
     World->SpawnActor<AVDWEnemyCharacter>(AVDWEnemyCharacter::StaticClass(),
         FVector(-850.0f, -520.0f, 100.0f), FRotator::ZeroRotator);
+    World->SpawnActor<AVDWEnemyCharacter>(AVDWEnemyCharacter::StaticClass(),
+        FVector(1120.0f, 0.0f, 100.0f), FRotator(0.0f, 180.0f, 0.0f));
     World->SpawnActor<AVDWEnemyCharacter>(AVDWEnemyCharacter::StaticClass(),
         FVector(850.0f, -520.0f, 100.0f), FRotator::ZeroRotator);
     World->SpawnActor<AVDWEnemyCharacter>(AVDWEnemyCharacter::StaticClass(),
