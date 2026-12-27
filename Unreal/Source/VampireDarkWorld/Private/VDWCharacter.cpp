@@ -676,7 +676,15 @@ bool AVDWCharacter::PerformBasicAttack()
         return false;
     }
 
-    AVDWEnemyCharacter* Target = CameraMode == EVDWCameraMode::FirstPerson
+    const bool bFirstPersonAttack = CameraMode == EVDWCameraMode::FirstPerson;
+    if (bFirstPersonAttack)
+    {
+        // Play the first-person swing even when the player misses the target.
+        FirstPersonAttackPulseRemaining = 0.20f;
+        AttackCooldownRemaining = ActiveProfile.MeleeCooldown;
+    }
+
+    AVDWEnemyCharacter* Target = bFirstPersonAttack
         ? FindEnemyInView(ActiveProfile.MeleeRange + 140.0f)
         : FindNearestEnemy(ActiveProfile.MeleeRange, true);
     if (!IsValid(Target))
@@ -687,10 +695,6 @@ bool AVDWCharacter::PerformBasicAttack()
     CommandTarget = Target;
     ApplyDamageToEnemy(Target, GetCurrentMeleeDamage());
     AttackCooldownRemaining = ActiveProfile.MeleeCooldown;
-    if (CameraMode == EVDWCameraMode::FirstPerson)
-    {
-        FirstPersonAttackPulseRemaining = 0.20f;
-    }
     BP_OnCombatMessage(NSLOCTEXT("VAMPIRE", "BasicAttackHit", "Ataque acertou."));
     return true;
 }
