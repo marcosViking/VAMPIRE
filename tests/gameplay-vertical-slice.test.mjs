@@ -104,4 +104,8 @@ test("class switch documentation and gameplay regression checks stay aligned", a
   assert.doesNotMatch(gameReadme, /restaura vida\/recurso/i);
   assert.match(gameplay, /String\.chr\(133\)/);
   assert.match(gameplay, /dano da ficha deve corresponder ao dano real/i);
+  assert.match(gameplay, /MAIN_SCENE/);
+  assert.match(gameplay, /MISSÃO CONCLUÍDA/);
+  assert.match(gameplay, /25 XP por alvo e 50 XP de conclusão/);
+  assert.doesNotMatch(gameplay, /create_timer\(/);
 });
