@@ -1,27 +1,28 @@
 # Visão de arquitetura — Unreal Engine 5.9
 
-## Estado atual da migração
+## Estado atual
 
-A engine oficial é Unreal Engine 5.9. O diretório `Unreal/` contém o descritor do projeto, targets C++, um módulo inicial, o Pawn com duas câmeras e configuração de input/renderização.
+A engine oficial é Unreal Engine 5.9. O diretório `Unreal/` contém descritor, módulo, targets C++, GameMode, personagem base, inimigo base e persistência de personagem.
 
-**Ainda não é uma fatia vertical jogável.** O projeto ainda precisa ser aberto e compilado no editor Unreal 5.9, receber um mapa inicial, assets importados, Blueprint de apresentação, animações, inimigos e sistemas de gameplay. O código Godot em `game/` é legado temporário e serve apenas como referência de comportamento até a paridade.
+**Estado: port inicial de gameplay em código-fonte, ainda não compilado nem homologado no Editor.** O projeto não possui mapa de produção, Blueprint configurado, meshes de personagem, rigs/animações, UMG ou captura de runtime. O protótipo Godot em `game/` é legado temporário.
 
 ## Módulos e responsabilidades
 
-- **Runtime C++:** contratos de gameplay, estado, movimento, combate autoritativo e componentes reutilizáveis.
-- **Blueprints:** composição de atores, configuração de classes, inimigos, interação, VFX e iteração de conteúdo.
-- **Personagem:** um único `ACharacter` mantém identidade, posição, movimento e estado; alterna entre câmera ortográfica e câmera em perspectiva.
-- **Dados:** Data Assets tipados para classes, habilidades, itens, missões e configuração; Gameplay Tags para estados e consultas.
-- **Câmera:** Spring Arm + Camera ortográfica para isométrico; Camera em perspectiva ligada ao mesmo Pawn para primeira pessoa.
-- **Apresentação:** Skeletal Mesh, Animation Blueprint, IK/retarget, meshes modulares, materiais e Niagara; primeira pessoa pode usar braços/itens dedicados ligados à mesma ficha.
-- **Combate:** sistemas de domínio separados de animação e efeitos. Avaliar GAS para habilidades/cooldowns/efeitos e futura replicação, sem declarar integração pronta.
-- **UI:** UMG para HUD e ficha; controles e legibilidade precisam se adaptar à câmera e ao tamanho de tela.
-- **Mundo:** kits modulares, materiais PBR, decals, iluminação e PCG auxiliar. Santa Bruma será a primeira fatia de produção.
-- **Persistência:** save versionado com validação e migração de schema; nenhum dado de personagem depende de aparência ou animação.
-- **Rede futura:** servidor valida comandos, habilidades, dano, recursos, inventário e progressão; replicar resultados autoritativos.
+- **GameMode:** seleciona `AVDWCharacter` como Pawn padrão.
+- **Personagem:** um `ACharacter` mantém classe, nome, atributos, saúde, recurso, nível, experiência, posição e estado feral.
+- **Câmeras:** Spring Arm + câmera ortográfica isométrica; pivô + câmera em perspectiva de primeira pessoa. Ambas pertencem ao mesmo Pawn.
+- **Perfis de classe:** `BuildProfile` e `ApplyClassProfile` definem Humano, Vampiro e Lobisomem, incluindo vida, recursos, regeneração, ataque e habilidade.
+- **Combate:** ataque básico em inimigo à frente; Disparo Tático (Humano), Toque Predatório (Vampiro) e Ruptura Feral (Lobisomem). Dano é aplicado pelo sistema de gameplay, não por VFX.
+- **Inimigos:** `AVDWEnemyCharacter` tem vida, perseguição direta simples em espaço aberto, ataque, morte idempotente e recompensa de XP. AIAgent/NavMesh e comportamento tático ainda não foram implementados.
+- **Progressão:** 100 XP por nível até o nível 99; atributos, vida e recurso são ampliados ao subir de nível.
+- **Persistência:** `UVDWCharacterSaveGame`, schema versionado, validação de dados e posição antes de aplicar o save.
+- **Apresentação:** Blueprint, Skeletal Mesh, Animation Blueprint, IK/retarget, meshes modulares, materiais e Niagara ainda precisam ser criados/configurados.
+- **UI:** UMG para HUD e ficha, ainda pendente.
+- **Mundo:** kit modular, materiais PBR, decals, iluminação e PCG auxiliar. Santa Bruma será a primeira fatia Unreal; os mapas Godot ainda não foram portados.
+- **Rede futura:** servidor valida comandos, habilidades, dano, recursos, inventário e progressão; o jogo atual permanece single-player local.
 - **Backend:** autenticação, contas, sessões e persistência online ficam fora do runtime do cliente.
 
-## Princípios invariantes
+## Invariantes
 
 1. Uma ficha, um personagem lógico, um inventário e uma progressão nas duas câmeras.
 2. Câmera altera apresentação e input, não regras ou resultados.
@@ -29,19 +30,19 @@ A engine oficial é Unreal Engine 5.9. O diretório `Unreal/` contém o descrito
 4. Dados de gameplay não ficam presos a widgets, animações ou Blueprints de cenário.
 5. Conteúdo narrativo, materiais, personagens, modelos, áudio e assets são originais ou licenciados.
 6. Efeitos visuais não substituem informação mecânica nem prejudicam acessibilidade.
-7. Toda feature distingue estado especificado, implementado, compilado, testado e homologado.
+7. Toda feature distingue especificado, implementado, compilado, testado e homologado.
 8. Nenhum merge é autorizado automaticamente pela CI.
 
-## Pipeline visual desejado
+## Pipeline visual
 
-Blockout → kit modular / assets originais → materiais PBR → iluminação Lumen (quando suportada) → sombras → Niagara → animação → composição de câmera → perfil de escalabilidade → revisão visual manual.
+Blockout → kit modular/assets originais → materiais PBR → iluminação Lumen quando suportada → sombras → Niagara → animação → composição de câmera → perfis de escalabilidade → revisão visual manual.
 
 Nanite, Lumen e PCG são ferramentas do pipeline, não substitutos de direção de arte. Usar fallback quando hardware/asset não suportar determinado recurso.
 
 ## Estado e evidência
 
-- O código em `Unreal/Source` é um bootstrap C++ inicial, não um jogo completo.
-- `Unreal/Content/README.md` define a estrutura e os padrões para os assets.
-- `game/` contém o protótipo Godot legado, ainda não portado.
-- A CI atual pode validar estrutura e regressões do protótipo legado; isso não constitui build nem homologação Unreal.
-- A build real do projeto Unreal depende de uma instalação autorizada do Unreal Engine 5.9 e do toolchain C++ compatível. Até existir runner com a engine, não declarar build Unreal automatizada.
+- Código C++ de personagem, inimigo, habilidades e save existe em `Unreal/Source`.
+- `npm run validate:unreal` e testes Node validam estrutura e contratos de fonte, não sintaxe/ABI/compilação real.
+- A CI principal também executa regressões do protótipo Godot legado; isso não constitui build Unreal.
+- A compilação nativa depende de Windows self-hosted com Unreal Engine 5.9 e toolchain compatível, conforme `.github/workflows/unreal-build.yml`.
+- A migração não está homologada enquanto não houver build real, mapa, assets e teste funcional/visual no runtime.
