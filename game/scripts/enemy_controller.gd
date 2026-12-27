@@ -29,6 +29,16 @@ func _physics_process(delta: float) -> void:
 
 	_attack_timer = maxf(0.0, _attack_timer - delta)
 	var player := get_tree().get_first_node_in_group("player") as Node3D
+	_update_combat_intent(delta, player)
+
+	if not is_on_floor():
+		velocity.y -= _gravity * delta
+	else:
+		velocity.y = 0.0
+	move_and_slide()
+
+
+func _update_combat_intent(delta: float, player: Node3D) -> void:
 	if not is_instance_valid(player) or not bool(player.get("is_alive")):
 		velocity.x = move_toward(velocity.x, 0.0, 12.0 * delta)
 		velocity.z = move_toward(velocity.z, 0.0, 12.0 * delta)
@@ -49,12 +59,6 @@ func _physics_process(delta: float) -> void:
 		if _attack_timer <= 0.0 and player.has_method("take_damage"):
 			player.call("take_damage", attack_damage)
 			_attack_timer = attack_cooldown
-
-	if not is_on_floor():
-		velocity.y -= _gravity * delta
-	else:
-		velocity.y = 0.0
-	move_and_slide()
 
 
 func take_damage(amount: float, attacker: Node = null) -> bool:
