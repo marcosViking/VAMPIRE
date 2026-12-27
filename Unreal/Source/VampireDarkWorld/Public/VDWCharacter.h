@@ -9,6 +9,7 @@ class USpringArmComponent;
 class USceneComponent;
 class AVDWEnemyCharacter;
 class UStaticMeshComponent;
+class UPointLightComponent;
 
 UENUM(BlueprintType)
 enum class EVDWCameraMode : uint8
@@ -139,6 +140,36 @@ protected:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "VAMPIRE|Camera", meta = (AllowPrivateAccess = "true"))
     TObjectPtr<UCameraComponent> FirstPersonCamera;
 
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "VAMPIRE|FirstPerson", meta = (AllowPrivateAccess = "true"))
+    TObjectPtr<UStaticMeshComponent> FirstPersonLeftArm;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "VAMPIRE|FirstPerson", meta = (AllowPrivateAccess = "true"))
+    TObjectPtr<UStaticMeshComponent> FirstPersonLeftHand;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "VAMPIRE|FirstPerson", meta = (AllowPrivateAccess = "true"))
+    TObjectPtr<UStaticMeshComponent> FirstPersonMagicOrb;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "VAMPIRE|FirstPerson", meta = (AllowPrivateAccess = "true"))
+    TObjectPtr<UPointLightComponent> FirstPersonMagicLight;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "VAMPIRE|FirstPerson", meta = (AllowPrivateAccess = "true"))
+    TObjectPtr<UStaticMeshComponent> FirstPersonRightArm;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "VAMPIRE|FirstPerson", meta = (AllowPrivateAccess = "true"))
+    TObjectPtr<UStaticMeshComponent> FirstPersonRightHand;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "VAMPIRE|FirstPerson", meta = (AllowPrivateAccess = "true"))
+    TObjectPtr<UStaticMeshComponent> FirstPersonSwordBlade;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "VAMPIRE|FirstPerson", meta = (AllowPrivateAccess = "true"))
+    TObjectPtr<UStaticMeshComponent> FirstPersonSwordGuard;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "VAMPIRE|FirstPerson", meta = (AllowPrivateAccess = "true"))
+    TObjectPtr<UStaticMeshComponent> FirstPersonSwordGrip;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "VAMPIRE|FirstPerson", meta = (AllowPrivateAccess = "true"))
+    TObjectPtr<UPointLightComponent> FirstPersonWeaponLight;
+
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "VAMPIRE|Visual", meta = (AllowPrivateAccess = "true"))
     TObjectPtr<UStaticMeshComponent> BodyVisual;
 
@@ -245,6 +276,9 @@ private:
     float LookPitch = 0.0f;
     bool bIsAlive = true;
     bool bIsFeralForm = false;
+    float FirstPersonSwayTime = 0.0f;
+    float FirstPersonAttackPulseRemaining = 0.0f;
+    float FirstPersonAbilityPulseRemaining = 0.0f;
     int32 HealthPotions = 3;
     int32 ResourcePotions = 2;
     FVector MoveDestination = FVector::ZeroVector;
@@ -254,6 +288,7 @@ private:
     FClassProfile BuildProfile(EVDWCharacterClass ForClass) const;
     void ApplyClassProfile(bool bRefillVitals, bool bPreserveRatios);
     AVDWEnemyCharacter* FindNearestEnemy(float MaxDistance, bool bRequireForward) const;
+    AVDWEnemyCharacter* FindEnemyInView(float MaxDistance) const;
     TArray<AVDWEnemyCharacter*> FindEnemiesInRadius(float Radius) const;
     float GetCurrentMeleeDamage() const;
     void ApplyDamageToEnemy(AVDWEnemyCharacter* Target, float Damage);
@@ -274,4 +309,5 @@ private:
     void RequestLoadGame();
     void ZoomCamera(float Value);
     void UpdateClassVisuals();
+    void UpdateFirstPersonPresentation(float DeltaSeconds);
 };
