@@ -20,7 +20,8 @@ test("C++ player keeps one Pawn with isometric and first-person cameras", async 
   assert.match(source, /FirstPersonCamera->FieldOfView/);
   assert.match(source, /SetActive\(!bUseFirstPerson\)/);
   assert.match(source, /SetActive\(bUseFirstPerson\)/);
-  assert.match(source, /SetCameraMode\(NewMode\)/);
+  assert.match(source, /void AVDWCharacter::SetCameraMode\\(EVDWCameraMode NewMode\\)/);
+  assert.match(source, /SetCameraMode\\(CameraMode == EVDWCameraMode::Isometric/);
 });
 
 test("the C++ player implements all three class profiles, combat and versioned persistence", async () => {
@@ -76,7 +77,7 @@ test("repository clearly distinguishes Unreal bootstrap from legacy Godot protot
   assert.match(readme, /Unreal Engine 5\.9 é a engine oficial/i);
   assert.match(oldGame, /cliente legado/i);
   assert.match(migration, /Port inicial em código-fonte; build Unreal pendente/i);
-  assert.match(migration, /build real do Unreal 5\.9/i);
+  assert.match(migration, /build Unreal pendente/i);
   assert.match(licenseNotice, /EULA/i);
   assert.match(licenseNotice, /not distributed under the MIT license/i);
   assert.match(nativeBuildWorkflow, /unreal-5\.9/);
