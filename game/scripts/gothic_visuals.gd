@@ -269,7 +269,7 @@ static func add_arch(
 		center + Vector3(width * 0.5 - thickness * 0.5, height * 0.31, 0.0),
 		Vector3(thickness, height * 0.62, depth), material)
 	var spring_height := height * 0.62
-	var segment_count := 7
+	var segment_count := 5
 	for side in [-1.0, 1.0]:
 		for index in range(segment_count):
 			var t0 := float(index) / float(segment_count)
