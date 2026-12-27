@@ -274,7 +274,7 @@ func _run() -> void:
 	if not _expect(name_input.text == "Mara Vesper", "Carregar save deve atualizar o campo de nome da interface."):
 		return
 
-	var main_xp_before := int(main_player.get("experience"))
+	var main_xp_before := int(main_player.get("experience")) + (int(main_player.get("level")) - 1) * 100
 	var mission_enemies := get_nodes_in_group("enemies")
 	if not _expect(mission_enemies.size() == 3, "A missão deve criar três Sentinelas Corrompidas."):
 		return
@@ -283,7 +283,8 @@ func _run() -> void:
 	await process_frame
 	if not _expect(bool(main_scene.get("mission_completed")), "Derrotar os três alvos deve concluir a missão."):
 		return
-	if not _expect(int(main_player.get("experience")) == main_xp_before + 125, "A missão deve conceder 25 XP por alvo e 50 XP de conclusão."):
+	var main_xp_after := int(main_player.get("experience")) + (int(main_player.get("level")) - 1) * 100
+	if not _expect(main_xp_after == main_xp_before + 125, "A missão deve conceder 25 XP por alvo e 50 XP de conclusão. Antes=%d Depois=%d Nível=%d XP restante=%d" % [main_xp_before, main_xp_after, int(main_player.get("level")), int(main_player.get("experience"))]):
 		return
 	var objective_label := main_scene.get("_objective_label") as Label
 	if not _expect(objective_label.text.contains("MISSÃO CONCLUÍDA"), "HUD deve refletir a conclusão da missão."):
