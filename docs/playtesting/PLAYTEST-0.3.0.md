@@ -5,6 +5,8 @@
 **Cliente:** Windows 10/11 x86_64  
 **Tipo:** build experimental de depuração, não assinada e sem homologação de hardware.
 
+Esta é uma build single-player local; não é multiplayer de produção nem uma demo comercial.
+
 ## O que mudou nesta versão
 
 A Visual Alpha 0.3.0 é a primeira passagem de reconstrução visual integrada ao projeto. Ela mantém a campanha, combate, progressão e saves do protótipo e introduz:
