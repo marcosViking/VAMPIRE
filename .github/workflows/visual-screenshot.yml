@@ -1,11 +1,4 @@
-name: Visual Runtime Screenshot
-
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "game/**"
-      - ".github/workflows/visual-screenshot.yml"
   workflow_dispatch:
 
 permissions:
