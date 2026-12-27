@@ -1,0 +1,61 @@
+name: Visual Runtime Screenshot
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "game/**"
+      - ".github/workflows/visual-screenshot.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-screenshot-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    name: Render real Godot gameplay frame
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Setup Godot 4.8.0
+        uses: chickensoft-games/setup-godot@ac93246ea68518a384c1c280a496e5989341f2f6
+        with:
+          version: 4.8.0
+          use-dotnet: false
+          include-templates: false
+
+      - name: Install virtual display and software renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes xvfb libgl1-mesa-dri mesa-utils
+
+      - name: Verify project import
+        run: godot --headless --editor --path game --quit
+
+      - name: Render and save a gameplay screenshot
+        env:
+          GITHUB_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          VAMPIRE_SCREENSHOT_OUTPUT: ${{ github.workspace }}/artifacts/VAMPIRE-DARK-WORLD-0.3.0-runtime.png
+        run: |
+          mkdir -p artifacts
+          xvfb-run --auto-servernum --server-args="-screen 0 1280x720x24" \
+            env LIBGL_ALWAYS_SOFTWARE=1 \
+            godot --path game --rendering-method gl_compatibility --rendering-driver opengl3 \
+            --script res://tests/capture_visual_screenshot.gd
+
+      - name: Upload rendered screenshot and provenance
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: VAMPIRE-0.3.0-real-gameplay-screenshot-${{ github.sha }}
+          path: |
+            artifacts/VAMPIRE-DARK-WORLD-0.3.0-runtime.png
+            artifacts/VAMPIRE-DARK-WORLD-0.3.0-runtime.png.txt
+          if-no-files-found: error
+          retention-days: 30
