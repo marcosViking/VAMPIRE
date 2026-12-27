@@ -81,3 +81,11 @@ jobs:
           path: dist/VAMPIRE-DARK-WORLD-0.2.0-playtest.1-Windows-x86_64.zip
           if-no-files-found: error
           retention-days: 30
+
+      - name: Upload Linux dedicated-server smoke artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: VAMPIRE-server-playtest-0.2.0-${{ github.sha }}
+          path: dist/dedicated-server/VAMPIRE-DARK-WORLD-0.2.0-playtest.1-Dedicated-Server-Linux-x86_64.zip
+          if-no-files-found: error
+          retention-days: 30
