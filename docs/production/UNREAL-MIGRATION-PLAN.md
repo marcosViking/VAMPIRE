@@ -4,8 +4,7 @@
 
 Substituir o protótipo Godot por uma fatia vertical Unreal com qualidade visual de produção, preservando as regras aprovadas de VAMPIRE — DARK WORLD: três classes, uma ficha/entidade, duas câmeras, combate de ação, campanha, progressão e horror gótico.
 
-## Estado de partida
-
+## Estado de partida\n\n**Status: bootstrap técnico; ainda não é uma fatia vertical jogável.** O descritor e o código C++ precisam ser abertos/compilados no Unreal Editor 5.9.\n\n
 - [x] Decisão oficial alterada para Unreal Engine 5.9.
 - [x] Criado descritor `VampireDarkWorld.uproject` e módulo C++.
 - [x] Criados Game/Editor targets.
