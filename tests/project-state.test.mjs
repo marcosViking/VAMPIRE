@@ -63,6 +63,12 @@ test("protótipo multiplayer autoritativo rejeita entrada vertical e vetores for
   assert.match(launcher, /CLIENT1_PID/);
   assert.match(launcher, /CLIENT2_PID/);
   assert.match(launcher, /NETWORK_CLIENT_PASS/);
+  const dedicated = await read("game/scripts/dedicated_server.gd");
+  const serverScene = await read("game/scenes/dedicated_server.tscn");
+  assert.match(dedicated, /NETWORK_HARNESS_SCRIPT/);
+  assert.match(dedicated, /0\.0\.0\.0/);
+  assert.match(serverScene, /dedicated_server\.gd/);
+  assert.match(harness, /EXPECTED_CLIENTS: int = 2/);
   assert.match(workflow, /run_network_smoke\.sh/);
 });
 
