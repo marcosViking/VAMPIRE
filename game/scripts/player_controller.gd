@@ -306,7 +306,7 @@ func set_character_name(value: String) -> bool:
 		return false
 	for index in range(normalized.length()):
 		var codepoint := normalized.unicode_at(index)
-		if codepoint < 32 or codepoint == 127:
+		if codepoint < 32 or (codepoint >= 127 and codepoint <= 159):
 			return false
 	character_name = normalized
 	status_message.emit("Nome atualizado: %s." % character_name)
