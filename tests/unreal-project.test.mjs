@@ -66,6 +66,7 @@ test("gothic first-person arena lighting and set dressing are configured", async
   const gameMode = await read("Unreal/Source/VampireDarkWorld/Private/VDWGameMode.cpp");
   assert.match(gameMode, /CathedralGlow/);
   assert.match(gameMode, /MoonFill/);
+  assert.match(gameMode, /MoonDiscGlow/);
   assert.match(gameMode, /SpawnTorch/);
   assert.match(gameMode, /SetVolumetricFog/);
   assert.match(gameMode, /rose-window|rose/i);
