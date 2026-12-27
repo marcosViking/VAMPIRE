@@ -28,7 +28,7 @@ Não é uma versão completa do RPG nem um teste de multiplayer de produção.
 
 A execução também publica `VAMPIRE-server-playtest-0.2.0-<commit>`, que contém um binário Linux x86_64 para validar o bootstrap ENet headless. Esse executável é um **harness de transporte para testes**, não um servidor público do jogo.
 
-O binário não é assinado digitalmente; o Windows pode exibir um alerta SmartScreen/reputação. Não execute arquivos cuja origem ou integridade você não tenha verificado.
+A CI executa o binário Windows exportado em um runner Windows limpo, verifica o manifesto e os checksums e roda smoke headless de câmera, gameplay e boot. Isso não substitui inspeção gráfica, controles com mouse/teclado em sessão interativa ou homologação no hardware final. O binário não é assinado digitalmente; o Windows pode exibir um alerta SmartScreen/reputação. Não execute arquivos cuja origem ou integridade você não tenha verificado.
 
 ## Controles
 
