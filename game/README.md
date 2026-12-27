@@ -23,7 +23,7 @@ godot --path game
 
 Controles do protótipo: WASD mover; Espaço pular; V alternar câmera; 1/2/3 selecionar classe de teste; F atacar; Q habilidade; C ficha; F5 salvar; F9 carregar.
 
-A troca de classe preserva a proporção atual de vida/recurso, mantém cooldowns ativos e conserva nível/XP. Isso é comportamento do protótipo, não especificação final da nova versão.
+A troca de classe preserva a proporção atual de vida/recurso, mantém os cooldowns ativos e conserva nível/XP. Isso é comportamento do protótipo, não especificação final da nova versão.
 
 ## Limites
 
