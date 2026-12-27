@@ -4,15 +4,16 @@ import { readFile, access } from "node:fs/promises";
 
 const read = (path) => readFile(path, "utf8");
 
-test("Playtest 0.1.0 is explicitly versioned as an experimental build", async () => {
+test("Playtest 0.2.0 is explicitly versioned as a vertical slice", async () => {
   const project = await read("game/project.godot");
-  const guide = await read("docs/playtesting/PLAYTEST-0.1.0.md");
+  const guide = await read("docs/playtesting/PLAYTEST-0.2.0.md");
 
-  assert.match(project, /config\/name="VAMPIRE — DARK WORLD \| Playtest 0\.1\.0"/);
-  assert.match(project, /config\/version="0\.1\.0-playtest\.1"/);
+  assert.match(project, /config\/name="VAMPIRE — DARK WORLD \| Playtest 0\.2\.0"/);
+  assert.match(project, /config\/version="0\.2\.0"/);
   assert.match(project, /config\/features=PackedStringArray\("4\.8"\)/);
   assert.match(guide, /build experimental/i);
-  assert.match(guide, /não é uma demo completa/i);
+  assert.match(guide, /combate/i);
+  assert.match(guide, /salvamento/i);
 });
 
 test("Windows export preset is tracked, x86_64 and does not carry export credentials", async () => {
@@ -22,6 +23,9 @@ test("Windows export preset is tracked, x86_64 and does not carry export credent
 
   assert.match(ignore, /!game\/export_presets\.cfg/);
   assert.match(preset, /name="Windows Desktop"/);
+  assert.match(preset, /name="Linux Dedicated Server"/);
+  assert.match(preset, /dedicated_server=true/);
+  assert.match(preset, /custom_features="dedicated_server"/);
   assert.match(preset, /platform="Windows Desktop"/);
   assert.match(preset, /binary_format\/architecture="x86_64"/);
   assert.match(preset, /binary_format\/embed_pck=true/);
@@ -30,32 +34,47 @@ test("Windows export preset is tracked, x86_64 and does not carry export credent
   assert.doesNotMatch(preset, /encryption_key|password|certificate|\.pfx|\.p12/i);
 });
 
-test("build script creates a debug executable, notices, manifest and checksum archive", async () => {
+test("build script exports the chosen version, notices, manifest and checksums", async () => {
   const script = await read("scripts/build-playtest.sh");
 
+  assert.match(script, /VAMPIRE_PLAYTEST_VERSION:-0\.2\.0-playtest\.1/);
   assert.match(script, /--export-debug "Windows Desktop"/);
+  assert.match(script, /PLAYTEST-0\.2\.0\.md/);
   assert.match(script, /GODOT_LICENSE\.txt/);
   assert.match(script, /GODOT_COPYRIGHT\.txt/);
   assert.match(script, /BUILD-INFO\.txt/);
+  assert.match(script, /multiplayer_production=false/);
+  assert.match(script, /git -C "\$ROOT_DIR" rev-parse HEAD/);
+  assert.match(script, /rm -rf "\$SERVER_DIR"/);
+  assert.match(script, /cat "\$SERVER_DIR\/BUILD-INFO.txt"/);
   assert.match(script, /sha256sum/);
   assert.match(script, /zip -9/);
   assert.match(script, /signed=false/);
   assert.match(script, /hardware_approved=false/);
+  assert.match(script, /--export-debug "Linux Dedicated Server"/);
+  assert.match(script, /run_dedicated_server_smoke\.sh/);
+  assert.match(script, /Dedicated-Server-Linux-x86_64\.zip/);
 });
 
-test("playtest workflow runs validation, runtime smoke tests and uploads a retained artifact", async () => {
+test("playtest workflow runs complete gameplay validation and uploads retained 0.2 artifact", async () => {
   const workflow = await read(".github/workflows/playtest-build.yml");
 
+  assert.match(workflow, /feat\/vertical-slice-0\.2\.0/);
   assert.match(workflow, /release\/playtest-0\.1\.0/);
+  assert.match(workflow, /VAMPIRE_PLAYTEST_VERSION: 0\.2\.0-playtest\.1/);
   assert.match(workflow, /npm run validate/);
   assert.match(workflow, /npm test/);
   assert.match(workflow, /godot --headless --editor --path game --quit/);
   assert.match(workflow, /dual_camera_smoke_test\.gd/);
+  assert.match(workflow, /gameplay_vertical_slice_test\.gd/);
   assert.match(workflow, /quit-after 8/);
   assert.match(workflow, /run_network_smoke\.sh/);
   assert.match(workflow, /build-playtest\.sh/);
+  assert.match(workflow, /VAMPIRE-DARK-WORLD-0\.2\.0-playtest\.1-Windows-x86_64\.zip/);
   assert.match(workflow, /actions\/upload-artifact/);
   assert.match(workflow, /retention-days: 30/);
+  assert.match(workflow, /Upload Linux dedicated-server smoke artifact/);
+  assert.match(workflow, /VAMPIRE-server-playtest-0\.2\.0/);
 
   const references = workflow
     .split(/\r?\n/)
@@ -69,7 +88,7 @@ test("playtest workflow runs validation, runtime smoke tests and uploads a retai
 });
 
 test("release notices, guide and build manifest sources are present", async () => {
-  const guide = await read("docs/playtesting/PLAYTEST-0.1.0.md");
+  const guide = await read("docs/playtesting/PLAYTEST-0.2.0.md");
   const notices = await read("docs/playtesting/THIRD-PARTY-NOTICES.md");
   const validator = await read("scripts/validate-repository.mjs");
 
@@ -78,7 +97,34 @@ test("release notices, guide and build manifest sources are present", async () =
   assert.match(notices, /MIT/i);
   assert.match(notices, /COPYRIGHT\.txt/);
   assert.match(guide, /não assinada/i);
-  assert.match(guide, /não implementa|ainda não existe/i);
-  assert.match(validator, /docs\/playtesting\/PLAYTEST-0\.1\.0\.md/);
-  assert.match(validator, /game\/export_presets\.cfg/);
+  assert.match(guide, /multiplayer de produção/i);
+  assert.match(validator, /docs\/playtesting\/PLAYTEST-0\.2\.0\.md/);
+  assert.match(validator, /game\/scripts\/character_profile\.gd/);
+});
+
+
+test("build provenance distinguishes checkout commit, PR source commit and source tree", async () => {
+  const script = await read("scripts/build-playtest.sh");
+  const workflow = await read(".github/workflows/playtest-build.yml");
+  assert.match(script, /BUILD_SOURCE_COMMIT=/);
+  assert.match(script, /BUILD_TREE=/);
+  assert.match(script, /source_commit=%s/);
+  assert.match(script, /tree=%s/);
+  assert.match(workflow, /VAMPIRE_BUILD_BRANCH:/);
+  assert.match(workflow, /VAMPIRE_BUILD_SOURCE_COMMIT:/);
+});
+
+
+test("the packaged Windows executable is exercised on a native Windows runner", async () => {
+  const workflow = await read(".github/workflows/playtest-build.yml");
+  assert.match(workflow, /windows-runtime-smoke/);
+  assert.match(workflow, /runs-on: windows-latest/);
+  assert.match(workflow, /actions\/download-artifact@[a-f0-9]{40}/i);
+  assert.match(workflow, /VAMPIRE_EXPECTED_SOURCE_COMMIT/);
+  assert.match(workflow, /Get-FileHash/);
+  assert.match(workflow, /download-artifact extracts its wrapper archive/);
+  assert.doesNotMatch(workflow, /Expected exactly one packaged Windows ZIP/);
+  assert.match(workflow, /--script res:\/\/tests\/dual_camera_smoke_test\.gd/);
+  assert.match(workflow, /--script res:\/\/tests\/gameplay_vertical_slice_test\.gd/);
+  assert.match(workflow, /--quit-after 8/);
 });

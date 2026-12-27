@@ -14,19 +14,29 @@ const requiredFiles = [
   "docs/decisions/ADR-0001-engine-selection.md",
   "docs/decisions/ADR-0002-narrative-baseline.md",
   "docs/production/roadmap.md",
+  "docs/production/PR-003.md",
   "docs/production/release-process.md",
   "docs/quality/definition-of-done.md",
   "docs/narrative/source-and-edition-governance.md",
-  "docs/playtesting/PLAYTEST-0.1.0.md",
+  "docs/playtesting/PLAYTEST-0.2.0.md",
   "docs/playtesting/THIRD-PARTY-NOTICES.md",
   "game/project.godot",
   "game/export_presets.cfg",
+  "game/scripts/character_profile.gd",
+  "game/scripts/save_system.gd",
+  "game/scripts/enemy_controller.gd",
+  "game/scripts/dedicated_server.gd",
+  "game/scenes/enemy.tscn",
+  "game/scenes/dedicated_server.tscn",
+  "game/tests/gameplay_vertical_slice_test.gd",
   "scripts/build-playtest.sh",
+  "scripts/run_dedicated_server_smoke.sh",
   "THIRD_PARTY_NOTICES/GODOT_LICENSE.txt",
   "THIRD_PARTY_NOTICES/GODOT_COPYRIGHT.txt",
   "tests/narrative-governance.test.mjs",
   "tests/repository-foundation.test.mjs",
-  "tests/playtest-release.test.mjs"
+  "tests/playtest-release.test.mjs",
+  "tests/gameplay-vertical-slice.test.mjs"
 ];
 
 const requiredDirectories = [

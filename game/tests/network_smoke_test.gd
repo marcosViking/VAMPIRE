@@ -46,4 +46,10 @@ func _run() -> void:
 
 func _on_test_finished(success: bool, details: String) -> void:
 	print(details)
+	call_deferred("_quit_after_network_grace", success)
+
+
+func _quit_after_network_grace(success: bool) -> void:
+	# Keep the ENet peer alive briefly so the server completes the multicast send.
+	await create_timer(0.5).timeout
 	quit(0 if success else 1)

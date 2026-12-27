@@ -46,6 +46,7 @@ test("protótipo multiplayer autoritativo rejeita entrada vertical e vetores for
   const runner = await read("game/tests/network_smoke_test.gd");
   const workflow = await read(".github/workflows/ci.yml");
 
+  assert.match(harness, /EXPECTED_CLIENTS:\s*int\s*=\s*2/);
   assert.match(harness, /create_server/);
   assert.match(harness, /create_client/);
   assert.match(harness, /@rpc\("any_peer"/);
@@ -58,6 +59,28 @@ test("protótipo multiplayer autoritativo rejeita entrada vertical e vetores for
   assert.match(harness, /_last_authoritative_sequence \+= 1/);
   assert.match(harness, /receive_authoritative_state\.rpc\(_authoritative_position, _last_authoritative_sequence\)/);
   assert.match(runner, /OS\.get_cmdline_user_args\(\)/);
+  const launcher = await read("game/tests/run_network_smoke.sh");
+  assert.match(launcher, /CLIENT1_PID/);
+  assert.match(launcher, /CLIENT2_PID/);
+  assert.match(launcher, /NETWORK_CLIENT_PASS/);
+  const dedicatedRunner = await read("scripts/run_dedicated_server_smoke.sh");
+  assert.match(dedicatedRunner, /server_pass=0/);
+  assert.match(dedicatedRunner, /seq 1 20/);
+  const client = await read("game/tests/network_smoke_test.gd");
+  assert.match(client, /_quit_after_network_grace/);
+  assert.match(client, /create_timer\(0\.5\)/);
+  const dedicated = await read("game/scripts/dedicated_server.gd");
+  const serverScene = await read("game/scenes/dedicated_server.tscn");
+  assert.match(dedicated, /NETWORK_HARNESS_SCRIPT/);
+  assert.match(dedicated, /127\.0\.0\.1/);
+  assert.doesNotMatch(dedicated, /0\.0\.0\.0/);
+  assert.doesNotMatch(await read("game/tests/network_harness.gd"), /0\.0\.0\.0/);
+  assert.match(serverScene, /dedicated_server\.gd/);
+  assert.match(harness, /EXPECTED_CLIENTS: int = 2/);
+  assert.match(harness, /ENET_CHANNELS: int = 2/);
+  assert.match(harness, /create_server\(port, MAX_CLIENTS, ENET_CHANNELS\)/);
+  assert.match(harness, /create_client\(address, port, ENET_CHANNELS\)/);
+  assert.match(harness, /_try_finish_server_after_replication\(\)\s*\n\s*return/);
   assert.match(workflow, /run_network_smoke\.sh/);
 });
 
@@ -76,6 +99,9 @@ test("o protótipo possui silhuetas distintas e alternáveis para as três class
   assert.match(scene, /res:\/\/scripts\/character_visual\.gd/);
   assert.match(smoke, /VampireCoatLeft/);
   assert.match(smoke, /WerewolfMuzzle/);
+  assert.match(visual, /set_animation_speed/);
+  assert.match(visual, /_animated_limbs/);
+  assert.match(smoke, /balanço procedural/);
 });
 
 test("PR 02 define um marco de protótipo sem marcar entregas finais como concluídas", async () => {

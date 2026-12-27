@@ -6,29 +6,35 @@ Repositório de produção do **VAMPIRE — DARK WORLD**, um RPG de ação e hor
 
 ## Identidade do jogo
 
-O jogador poderá criar uma das três classes:
+O projeto possui três classes com regras próprias:
+- **Humanos:** armas, equipamentos e competências originais do VAMPIRE.
+- **Vampiros:** capacidades sobrenaturais; V5 é baseline interna de pesquisa, com adaptação de ação em tempo real original.
+- **Lobisomens:** poderes e transformação de um sistema original; V5 não fornece suas regras.
 
-- **Humanos:** combate com armas, equipamentos e competências próprias do VAMPIRE.
-- **Vampiros:** capacidades sobrenaturais; V5 é baseline interna de pesquisa, com regras e adaptação de ação em tempo real originais.
-- **Lobisomens:** poderes, transformação, progressão e sistema originais do VAMPIRE; V5 não fornece suas regras.
-
-O jogo terá duas perspectivas para o mesmo personagem e mundo:
+O jogador usa duas perspectivas no mesmo personagem e mundo:
 - Câmera isométrica/aérea.
 - Câmera em primeira pessoa.
 
 Classe e câmera são escolhas independentes. Alternar perspectivas não cria personagem, ficha, inventário ou progressão paralelos.
 
-## Playtest 0.1.0
+## Playtest 0.2.0 — primeira fatia vertical
 
-A branch `release/playtest-0.1.0` prepara a primeira build experimental de Windows x86_64. O pacote é gerado pela GitHub Actions após validar a estrutura, os testes Node.js, o projeto Godot 4.8, as duas câmeras, o movimento, a inicialização da cena e o smoke test ENet.
+A branch `feat/vertical-slice-0.2.0` prepara a versão experimental Windows x86_64. A fatia vertical inclui:
+- perfil/atributos e recurso próprios para as três classes;
+- ataque básico e uma habilidade ativa original por classe;
+- três Sentinelas Corrompidas com perseguição, ataque, vida e morte;
+- missão local de eliminação, XP e evolução de nível;
+- HUD e ficha com vida, recurso, XP e atributos;
+- save/load local versionado;
+- duas câmeras no mesmo personagem lógico.
 
-O executável é uma **prova técnica**, não uma demo de gameplay completa. Ele contém uma arena geométrica, um personagem lógico, duas câmeras e três silhuetas procedurais provisórias. Não contém combate, poderes, ficha funcional, inimigos, IA, progressão, salvamento ou multiplayer de produção.
+Humano usa Disparo Tático; Vampiro usa Toque Predatório; Lobisomem usa Ruptura Feral. O objetivo de teste é derrotar os três inimigos e salvar/retomar o personagem.
 
-Instruções de teste, controles, limites e canal de feedback: [Playtest 0.1.0](docs/playtesting/PLAYTEST-0.1.0.md). A build fica disponível como artefato temporário na execução [Playtest Build](https://github.com/marcosViking/VAMPIRE/actions/workflows/playtest-build.yml).
+A build é uma versão experimental de gameplay, não uma demo comercial nem multiplayer de produção. Ainda faltam modelos/rigs/animações/áudio finais, inventário/equipamentos, narrativa e mapas completos, IA avançada, servidor dedicado/contas/matchmaking, benchmark e homologação em hardware. Veja o [guia Playtest 0.2.0](docs/playtesting/PLAYTEST-0.2.0.md).
 
 ## Criação de personagem
 
-A criação será detalhada e usará uma ficha original organizada no formato Storyteller. A estrutura funcional pode agrupar conceito, atributos, habilidades, antecedentes, vantagens, defeitos, aparência, história e seções por classe; interface, textos, layout e arte serão próprios. Não copiar ficha oficial ou listas protegidas.
+A criação completa seguirá ficha original organizada no formato Storyteller: conceito, atributos, habilidades, antecedentes, vantagens/defeitos, aparência, história e seções por classe. O painel de ficha 0.2.0 é um status funcional inicial, não o criador completo.
 
 Consulte:
 - docs/narrative/universe-and-classes.md
@@ -39,39 +45,26 @@ Consulte:
 ## Princípios de engenharia
 
 - **Engine oficial:** Godot Engine 4.8, registrada na ADR-0001.
-- **Conteúdo original:** narrativa, personagens, diálogos, missões, locais, regras de ação em tempo real e assets criados pelo projeto.
+- **Conteúdo original:** narrativa, personagens, diálogos, missões, locais, regras e assets criados pelo projeto.
 - **Domínio separado:** V5 é referência interna somente para Vampiros; Humanos e Lobisomens usam sistemas originais.
 - **Uma ficha, duas câmeras:** perspectiva não cria personagens ou estados paralelos.
-- **Multiplayer seguro:** o servidor valida dano, recursos, inventário, progressão e estado persistente.
+- **Multiplayer seguro:** o servidor deve validar dano, recursos, inventário, progressão e estado persistente; a fatia 0.2.0 ainda é single-player local.
 - **Evidência antes de conclusão:** distinguir especificado, implementado, testado e homologado.
-
-## Estrutura
-
-- .github/: CI, templates e governança.
-- assets/: fontes e contratos de arte, áudio e conteúdo.
-- backend/: serviços autoritativos e persistência, após ADR.
-- config/: configurações versionáveis sem segredos.
-- docs/: produto, narrativa, visual, arquitetura, decisões, produção e qualidade.
-- game/: cliente 3D Godot 4.8.
-- scripts/: automações e validações.
-- tests/: testes de fundação e domínio.
-- tools/: ferramentas de desenvolvimento.
-
-## Engine e versão
-
-A engine oficial é **Godot Engine 4.8**. A decisão está registrada em docs/decisions/ADR-0001-engine-selection.md. O projeto Godot e o protótipo inicial de duas câmeras estão versionados e cobertos por testes headless na CI. Benchmark, conteúdo de gameplay, animações e validação multiplayer de produção permanecem pendentes.
 
 ## Desenvolvimento
 
-Requisitos atuais: Node.js 22 ou superior.
+Requisitos: Node.js 22 ou superior e Godot Engine 4.8.0.
 
-    npm test
     npm run validate
-
-A CI executa esses comandos em Pull Requests e em pushes para main, instala Godot 4.8 e valida importação, alternância das câmeras, movimento e inicialização headless.
-
-Para abrir o protótipo:
+    npm test
     godot --editor --path game
     godot --path game
 
-Consulte docs/production/roadmap.md, docs/production/PR-001.md, docs/production/PR-002.md e CONTRIBUTING.md.
+Testes headless:
+    godot --headless --path game --script res://tests/dual_camera_smoke_test.gd
+    godot --headless --path game --script res://tests/gameplay_vertical_slice_test.gd
+    bash game/tests/run_network_smoke.sh
+
+A CI executa validação estrutural, testes Node, importação Godot, smoke de câmera/movimento, smoke de gameplay, boot da cena e prova local ENet.
+
+Consulte docs/production/roadmap.md, docs/production/PR-001.md, docs/production/PR-002.md, docs/production/PR-003.md e CONTRIBUTING.md.

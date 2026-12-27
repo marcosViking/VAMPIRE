@@ -1,24 +1,35 @@
 # Visão de arquitetura
 
 ## Estado
-Arquitetura inicial, independente de engine e sujeita a ADRs antes da implementação do runtime.
+
+A fundação documental é complementada por uma primeira fatia vertical single-player na Godot 4.8.0. A gameplay 0.2.0 implementa perfil, combate local, inimigos, missão, HUD, progressão e save/load. Ainda não é arquitetura multiplayer de produção.
 
 ## Limites
-- **Cliente de jogo:** câmera, apresentação, input, animação, áudio, VFX e interação local.
-- **Domínio do jogo:** regras, atributos, recursos, combate, progressão, entidades e contratos sem dependência obrigatória da engine.
-- **Backend:** identidade, sessões, estado persistente e autoridade multiplayer, a definir em ADRs próprias.
-- **Conteúdo e assets:** modelos, rigs, animações, áudio, UI, textos e manifests com origem/licença registrada.
+
+- **Cliente de jogo:** câmeras, apresentação, input, movimento, HUD, feedback, efeitos e interação local.
+- **Domínio local:** perfil e atributos das classes, vida, recursos, dano, cooldown, progressão e objetivos da sessão.
+- **Inimigo:** entidade própria com vida, perseguição, ataque em alcance, morte idempotente e recompensa.
+- **Persistência local:** SaveSystem com schema versionado, validação de classe/valores/posição e arquivo `user://`.
+- **Servidor dedicado experimental:** export Linux headless que inicia somente o harness ENet de smoke e aceita dois clientes para validar conexão, rejeição de input inválido e sequência/posição autoritativa. Não hospeda a missão nem replica combate do jogo.
+- **Backend futuro:** identidade, sessão, autoridade multiplayer de gameplay, persistência online e sincronização; fora da build 0.2.0.
+- **Conteúdo e assets:** modelos, rigs, animações, áudio, UI, texto e manifests com origem/licença registrada.
 - **Ferramentas e qualidade:** importação, validação, testes, profiling e pipeline de build.
 
 ## Princípios
-1. O cliente solicita ações; não decide resultados críticos no multiplayer.
-2. O backend valida dano, sangue, cooldowns, inventário, progressão e persistência.
-3. Contratos de domínio são versionados antes de sincronizar estado entre clientes.
-4. Dados persistentes são alterados por operações transacionais e auditáveis.
-5. Engine, transporte de rede, banco e hospedagem são decisões substituíveis enquanto não aprovadas.
 
-## Fluxo de ação multiplayer
-Input do jogador → validação local de formato → comando ao servidor → autorização e validação de regras → persistência/atualização autoritativa → evento de resultado → atualização de clientes.
+1. Uma única entidade CharacterBody3D mantém movimento, vida, classe, recursos, XP e posição nas duas câmeras.
+2. A câmera muda apresentação/controle, não cria estado paralelo.
+3. Valores de dano, custo e recursos são validados no controlador local; no multiplayer de produção deverão ser recalculados/autorizados pelo servidor.
+4. Inimigos concedem XP uma única vez; estado de morte impede ataques/recompensas duplicados.
+5. Saves locais têm versão e rejeitam payload inválido; persistência online requer contratos/migrações e backend próprios.
+6. Conteúdo narrativo, dados e assets do jogo devem ser originais ou ter licença documentada.
 
-## Não objetivos desta fundação
-Nenhum servidor de produção, protocolo de rede, banco, cena ou runtime de engine é implementado nesta PR.
+## Fluxo local da fatia vertical
+
+Input → validação do jogador → ataque/habilidade → alvo inimigo → dano/morte → XP/recompensa → atualização do HUD → save local versionado.
+
+## Fluxo multiplayer futuro
+
+Input do cliente → validação de formato → comando ao servidor → autorização e validação de regras → atualização autoritativa/transacional → evento do resultado → atualização dos clientes.
+
+O harness de dois clientes e o executável Linux dedicado validam apenas o transporte ENet e a autoridade de um round-trip sintético. Não transformam a gameplay 0.2.0 em multiplayer e não provam autenticação, combate sincronizado, reconexão, persistência online, segurança de sessão ou escala.
