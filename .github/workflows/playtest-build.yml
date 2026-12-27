@@ -1,3 +1,5 @@
+name: Godot Legacy Playtest Build
+
 on:
   workflow_dispatch:
 
@@ -33,7 +35,7 @@ jobs:
       - name: Run automated tests
         run: npm test
 
-      - name: Setup Godot 4.8.0 with export templates
+      - name: Setup legacy Godot 4.8.0 with export templates
         uses: chickensoft-games/setup-godot@ac93246ea68518a384c1c280a496e5989341f2f6
         with:
           version: 4.8.0
