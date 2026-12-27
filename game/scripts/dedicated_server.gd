@@ -14,7 +14,7 @@ func _ready() -> void:
 	var harness := Node.new()
 	harness.name = "NetworkHarness"
 	harness.set_script(NETWORK_HARNESS_SCRIPT)
-	add_child(harness, true)
+	get_tree().root.add_child(harness, true)
 	harness.connect("test_finished", Callable(self, "_on_smoke_finished"))
 
 	var error: int = harness.call("start", "server", "0.0.0.0", port)
