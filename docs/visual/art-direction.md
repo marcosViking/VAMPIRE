@@ -81,12 +81,9 @@ A direção visual toma referências de gênero e pesquisa editorial como estudo
 - [ ] Efeitos não prejudicam leitura, acessibilidade ou desempenho.
 
 
-## Visual Alpha 0.3.0 — primeira passagem implementada
+## Estado da direção visual após a mudança de engine
 
-A primeira região recebeu uma composição gótica procedural com catedral, torres, rosácea, portão ogival, casas medievais, lampiões âmbar, fonte, cemitério e piso molhado. O ambiente passou a usar céu noturno, lua, luz fria, névoa e gradação. Humano, Vampiro, Lobisomem e Sentinela receberam composição visual mais trabalhada; as três classes também têm mãos/equipamentos próprios na primeira pessoa.
-
-Esta entrega melhora a composição e a identidade visual, mas ainda usa malhas procedurais em runtime. Não deve ser confundida com modelos de produção esculturados, rigs completos, animações esqueléticas, VFX finais ou arte final para todas as regiões. Os critérios de aprovação manual continuam em aberto. Consulte **docs/visual/VISUAL-PASS-0.3.0.md**.
-
+A primeira composição procedural do protótipo Godot não foi aprovada como direção visual final. A PR #8 continua separada e não integra esta migração limpa. Não importar suas malhas procedurais nem usar suas capturas como referência de qualidade do cliente Unreal. A nova produção deverá partir de blockout e assets próprios/licenciados, com revisão artística manual.
 
 ## Pipeline de arte oficial — Unreal Engine 5.9
 
