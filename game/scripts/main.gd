@@ -1,29 +1,39 @@
 extends Node3D
 
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player.tscn")
+const ENEMY_SCENE: PackedScene = preload("res://scenes/enemy.tscn")
+const MISSION_TARGET: int = 3
 
 var _player: CharacterBody3D
 var _status_label: Label
+var _objective_label: Label
+var _feedback_label: Label
+var _resource_title: Label
+var _health_bar: ProgressBar
+var _resource_bar: ProgressBar
+var _experience_bar: ProgressBar
+var _character_sheet: PanelContainer
+var _sheet_label: Label
+var _enemies_defeated: int = 0
+var mission_completed: bool = false
 
 
 func _ready() -> void:
 	_build_world()
 	_spawn_player()
+	_spawn_enemies()
 	_build_hud()
 
 
 func _process(_delta: float) -> void:
-	if not is_instance_valid(_player) or not is_instance_valid(_status_label):
+	if not is_instance_valid(_player):
 		return
+	_update_hud()
 
-	var mode: StringName = _player.get("camera_mode")
-	var player_class: StringName = _player.get("character_class")
-	var mode_label := "Isométrica / aérea" if mode == &"isometric" else "Primeira pessoa"
-	var class_label := _class_display_name(player_class)
-	_status_label.text = (
-		"VAMPIRE — DARK WORLD  |  PROTÓTIPO TÉCNICO GODOT 4.8\n"
-		+ "Perspectiva: %s  |  Classe: %s  |  Personagem lógico: único" % [mode_label, class_label]
-	)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_C:
+		_toggle_character_sheet()
 
 
 func _build_world() -> void:
@@ -71,7 +81,6 @@ func _add_floor() -> void:
 	var floor_material := StandardMaterial3D.new()
 	floor_material.albedo_color = Color(0.075, 0.085, 0.11, 1.0)
 	floor_material.roughness = 0.92
-
 	var floor_instance := MeshInstance3D.new()
 	floor_instance.position.y = -0.5
 	floor_instance.mesh = floor_mesh
@@ -102,7 +111,6 @@ func _add_box_obstacle(
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color
 	material.roughness = 0.86
-
 	var mesh_instance := MeshInstance3D.new()
 	mesh_instance.position.y = box_size.y * 0.5
 	mesh_instance.mesh = mesh
@@ -113,12 +121,28 @@ func _add_box_obstacle(
 func _spawn_player() -> void:
 	_player = PLAYER_SCENE.instantiate() as CharacterBody3D
 	if _player == null:
-		push_error("Não foi possível instanciar o personagem do protótipo.")
+		push_error("Não foi possível instanciar o personagem.")
 		return
 
 	_player.name = "Player"
 	_player.position = Vector3(0.0, 0.05, 4.0)
 	add_child(_player)
+	_player.connect("status_message", Callable(self, "_show_message"))
+	_player.connect("character_sheet_requested", Callable(self, "_toggle_character_sheet"))
+
+
+func _spawn_enemies() -> void:
+	var spawn_positions: Array[Vector3] = [
+		Vector3(-5.0, 0.05, -3.0),
+		Vector3(5.0, 0.05, -5.0),
+		Vector3(0.0, 0.05, -10.0)
+	]
+	for index in range(MISSION_TARGET):
+		var enemy := ENEMY_SCENE.instantiate() as CharacterBody3D
+		enemy.name = "CorruptedSentinel_%d" % (index + 1)
+		enemy.position = spawn_positions[index]
+		add_child(enemy)
+		enemy.connect("died", Callable(self, "_on_enemy_died"))
 
 
 func _build_hud() -> void:
@@ -126,34 +150,165 @@ func _build_hud() -> void:
 	canvas.layer = 10
 	add_child(canvas)
 
-	_status_label = Label.new()
-	_status_label.position = Vector2(24.0, 20.0)
-	_status_label.custom_minimum_size = Vector2(920.0, 56.0)
-	_status_label.add_theme_font_size_override("font_size", 18)
-	_status_label.add_theme_color_override("font_color", Color(0.94, 0.94, 0.98, 1.0))
-	canvas.add_child(_status_label)
+	var top_panel := PanelContainer.new()
+	top_panel.position = Vector2(20.0, 18.0)
+	top_panel.custom_minimum_size = Vector2(560.0, 178.0)
+	canvas.add_child(top_panel)
 
-	var help_label := Label.new()
-	help_label.position = Vector2(24.0, 82.0)
-	help_label.custom_minimum_size = Vector2(980.0, 48.0)
-	help_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	help_label.add_theme_font_size_override("font_size", 14)
-	help_label.add_theme_color_override("font_color", Color(0.76, 0.79, 0.87, 1.0))
-	help_label.text = (
-		"WASD: mover  |  ESPAÇO: pular  |  V: alternar câmera  |  "
-		+ "1: Humano  2: Vampiro  3: Lobisomem  |  "
-		+ "Mouse: olhar na primeira pessoa  |  ESC: liberar cursor"
-	)
-	canvas.add_child(help_label)
+	var top_box := VBoxContainer.new()
+	top_box.add_theme_constant_override("separation", 5)
+	top_panel.add_child(top_box)
+
+	_status_label = _make_label("VAMPIRE — DARK WORLD | PLAYTEST 0.2.0", 19, Color(0.96, 0.93, 0.9, 1.0))
+	top_box.add_child(_status_label)
+
+	var level_label := _make_label("Nível, classe e perspectiva aparecem aqui.", 14, Color(0.78, 0.81, 0.88, 1.0))
+	level_label.name = "ProfileSummary"
+	top_box.add_child(level_label)
+
+	top_box.add_child(_make_label("VIDA", 12, Color(0.91, 0.54, 0.55, 1.0)))
+	_health_bar = _make_progress_bar(520.0)
+	top_box.add_child(_health_bar)
+
+	_resource_title = _make_label("RECURSO", 12, Color(0.64, 0.73, 0.92, 1.0))
+	top_box.add_child(_resource_title)
+	_resource_bar = _make_progress_bar(520.0)
+	top_box.add_child(_resource_bar)
+
+	_experience_bar = _make_progress_bar(520.0)
+	_experience_bar.max_value = 100.0
+	top_box.add_child(_experience_bar)
+
+	_objective_label = _make_label("Missão: elimine as três Sentinelas Corrompidas.", 16, Color(0.92, 0.82, 0.64, 1.0))
+	_objective_label.position = Vector2(20.0, 210.0)
+	_objective_label.custom_minimum_size = Vector2(620.0, 32.0)
+	canvas.add_child(_objective_label)
+
+	_feedback_label = _make_label("WASD mover | Espaço pular | F atacar | Q habilidade | V câmera", 14, Color(0.84, 0.86, 0.91, 1.0))
+	_feedback_label.position = Vector2(20.0, 670.0)
+	_feedback_label.custom_minimum_size = Vector2(1200.0, 28.0)
+	canvas.add_child(_feedback_label)
+
+	_character_sheet = PanelContainer.new()
+	_character_sheet.name = "CharacterSheet"
+	_character_sheet.position = Vector2(930.0, 18.0)
+	_character_sheet.custom_minimum_size = Vector2(330.0, 360.0)
+	_character_sheet.visible = false
+	canvas.add_child(_character_sheet)
+
+	var sheet_box := VBoxContainer.new()
+	sheet_box.add_theme_constant_override("separation", 8)
+	_character_sheet.add_child(sheet_box)
+	sheet_box.add_child(_make_label("FICHA DO PERSONAGEM", 17, Color(0.95, 0.88, 0.78, 1.0)))
+	_sheet_label = _make_label("", 14, Color(0.84, 0.86, 0.91, 1.0))
+	_sheet_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_sheet_label.custom_minimum_size = Vector2(295.0, 220.0)
+	sheet_box.add_child(_sheet_label)
+
+	var save_button := Button.new()
+	save_button.text = "Salvar personagem (F5)"
+	save_button.pressed.connect(_save_character)
+	sheet_box.add_child(save_button)
+	var load_button := Button.new()
+	load_button.text = "Carregar personagem (F9)"
+	load_button.pressed.connect(_load_character)
+	sheet_box.add_child(load_button)
+
+	_update_hud()
 
 
-func _class_display_name(player_class: StringName) -> String:
-	match player_class:
-		&"human":
-			return "Humano"
-		&"vampire":
-			return "Vampiro"
-		&"werewolf":
-			return "Lobisomem"
-		_:
-			return "Desconhecida"
+func _make_label(label_text: String, font_size: int, font_color: Color) -> Label:
+	var label := Label.new()
+	label.text = label_text
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", font_color)
+	return label
+
+
+func _make_progress_bar(width: float) -> ProgressBar:
+	var bar := ProgressBar.new()
+	bar.custom_minimum_size = Vector2(width, 17.0)
+	bar.min_value = 0.0
+	bar.max_value = 100.0
+	bar.value = 100.0
+	bar.show_percentage = false
+	return bar
+
+
+func _update_hud() -> void:
+	if not is_instance_valid(_player):
+		return
+
+	var sheet: Dictionary = _player.call("get_character_sheet")
+	var player_class: StringName = _player.get("character_class")
+	var mode: StringName = _player.get("camera_mode")
+	var mode_label := "Isométrica / aérea" if mode == &"isometric" else "Primeira pessoa"
+	var health_value: float = float(sheet.health)
+	var max_health_value: float = float(sheet.max_health)
+	var resource_value: float = float(sheet.resource)
+	var max_resource_value: float = float(sheet.max_resource)
+	var class_name_value: String = String(sheet.get("class_name", "Desconhecida"))
+
+	_status_label.text = "VAMPIRE — DARK WORLD  |  %s  |  Nível %d" % [class_name_value, int(sheet.level)]
+	_health_bar.max_value = max_health_value
+	_health_bar.value = health_value
+	_resource_bar.max_value = max_resource_value
+	_resource_bar.value = resource_value
+	_resource_title.text = "%s  |  %s" % [String(sheet.resource_name).to_upper(), String(sheet.ability_name)]
+	_experience_bar.value = float(sheet.experience)
+
+	var remaining := maxi(0, MISSION_TARGET - _enemies_defeated)
+	if mission_completed:
+		_objective_label.text = "MISSÃO CONCLUÍDA — arena protegida. +50 XP"
+	else:
+		_objective_label.text = "MISSÃO: elimine as Sentinelas Corrompidas  |  Inimigos restantes: %d/%d" % [remaining, MISSION_TARGET]
+
+	if _character_sheet.visible:
+		_sheet_label.text = (
+			"Classe: %s\nNível: %d\nXP: %d/100\n\n"
+			+ "FOR %d    AGI %d\nEND %d    INT %d\n\n"
+			+ "Vida: %.0f / %.0f\n%s: %.0f / %.0f\n"
+			+ "Dano corpo a corpo: %.0f\nHabilidade: %s"
+		) % [
+			class_name_value, int(sheet.level), int(sheet.experience),
+			int(sheet.strength), int(sheet.agility), int(sheet.endurance), int(sheet.intelligence),
+			health_value, max_health_value, String(sheet.resource_name),
+			resource_value, max_resource_value, float(sheet.melee_damage), String(sheet.ability_name)
+		]
+
+	if not bool(_player.get("is_alive")):
+		_feedback_label.text = "DERROTADO — pressione F9 para carregar o último salvamento."
+
+
+func _on_enemy_died(_enemy: Node3D) -> void:
+	_enemies_defeated = mini(MISSION_TARGET, _enemies_defeated + 1)
+	if _enemies_defeated >= MISSION_TARGET and not mission_completed:
+		mission_completed = true
+		_player.call("gain_experience", 50)
+		_show_message("Missão concluída! Recompensa: 50 XP.")
+
+
+func _toggle_character_sheet() -> void:
+	if not is_instance_valid(_character_sheet):
+		return
+	_character_sheet.visible = not _character_sheet.visible
+	_update_hud()
+
+
+func _show_message(message: String) -> void:
+	if is_instance_valid(_feedback_label):
+		_feedback_label.text = message
+
+
+func _save_character() -> void:
+	if is_instance_valid(_player) and bool(_player.call("save_character")):
+		_show_message("Personagem salvo em user://saves/character.cfg.")
+	else:
+		_show_message("Falha ao salvar personagem.")
+
+
+func _load_character() -> void:
+	if is_instance_valid(_player) and bool(_player.call("load_character")):
+		_show_message("Personagem carregado.")
+	else:
+		_show_message("Save não encontrado ou inválido.")
