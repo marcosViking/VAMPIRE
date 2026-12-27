@@ -102,6 +102,7 @@ for (const action of ["MoveForward", "MoveRight", "ToggleCamera", "SelectHuman",
 const hudHeader = await read("Unreal/Source/VampireDarkWorld/Public/VDWHUD.h");
 const hudSource = await read("Unreal/Source/VampireDarkWorld/Private/VDWHUD.cpp");
 assert(hudHeader.includes("AVDWHUD") && hudSource.includes("DrawHUD") && hudSource.includes("DrawStatusBar"), "Playable HUD contract is missing.");
+assert(hudSource.includes("RadarActors") && hudSource.includes("1ª PESSOA"), "Live enemy radar and first-person HUD are required.");
 assert(hudSource.includes("1ª PESSOA") && hudSource.includes("CenterX"), "First-person reticle and mode label are required.");
 
 const pickupHeader = await read("Unreal/Source/VampireDarkWorld/Public/VDWWorldPickup.h");
