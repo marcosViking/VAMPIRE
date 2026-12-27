@@ -44,6 +44,9 @@ test("build script exports the chosen version, notices, manifest and checksums",
   assert.match(script, /GODOT_COPYRIGHT\.txt/);
   assert.match(script, /BUILD-INFO\.txt/);
   assert.match(script, /multiplayer_production=false/);
+  assert.match(script, /git -C "\$ROOT_DIR" rev-parse HEAD/);
+  assert.match(script, /rm -rf "\$SERVER_DIR"/);
+  assert.match(script, /cat "\$SERVER_DIR\/BUILD-INFO.txt"/);
   assert.match(script, /sha256sum/);
   assert.match(script, /zip -9/);
   assert.match(script, /signed=false/);
