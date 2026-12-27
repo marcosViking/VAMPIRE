@@ -862,6 +862,7 @@ bool AVDWCharacter::SaveCharacter(const FString& SlotName, int32 UserIndex)
         SlotName.Contains(TEXT("/")) || SlotName.Contains(TEXT("\\")) || SlotName.Contains(TEXT("..")) ||
         UserIndex < 0 || CharacterName.Len() < 2 || CharacterName.Len() > 24 ||
         CharacterName != CharacterName.TrimStartAndEnd() ||
+        CharacterName.Contains(TEXT("\\n")) || CharacterName.Contains(TEXT("\\r")) ||
         static_cast<uint8>(CharacterClass) > static_cast<uint8>(EVDWCharacterClass::Werewolf) ||
         !FMath::IsFinite(Health) || !FMath::IsFinite(MaxHealth) ||
         !FMath::IsFinite(Resource) || !FMath::IsFinite(MaxResource) ||
@@ -1290,11 +1291,14 @@ void AVDWCharacter::UpdateFirstPersonPresentation(float DeltaSeconds)
     FirstPersonMagicLight->SetIntensity(900.0f + AbilityAlpha * 6200.0f);
     FirstPersonMagicOrb->SetRelativeScale3D(FVector(0.105f + AbilityAlpha * 0.035f));
 
-    FirstPersonRightArm->SetRelativeLocation(FVector(52.0f, 58.0f + SideSway, -62.0f + Bob));
-    FirstPersonRightHand->SetRelativeLocation(FVector(91.0f, 52.0f + SideSway, -32.0f + Bob));
-    FirstPersonSwordBlade->SetRelativeLocation(FVector(135.0f - AttackAlpha * 22.0f, 53.0f + SideSway, 37.0f - AttackAlpha * 10.0f + Bob));
+    const FVector WeaponSwingOffset(-AttackAlpha * 22.0f, 0.0f, -AttackAlpha * 10.0f);
+    FirstPersonRightArm->SetRelativeLocation(FVector(52.0f, 58.0f + SideSway, -62.0f + Bob) + WeaponSwingOffset * 0.20f);
+    FirstPersonRightArm->SetRelativeRotation(FRotator(0.0f, 0.0f, 22.0f + AttackAlpha * 7.0f));
+    FirstPersonRightHand->SetRelativeLocation(FVector(91.0f, 52.0f + SideSway, -32.0f + Bob) + WeaponSwingOffset * 0.45f);
+    FirstPersonSwordBlade->SetRelativeLocation(FVector(135.0f, 53.0f + SideSway, 37.0f + Bob) + WeaponSwingOffset);
     FirstPersonSwordBlade->SetRelativeRotation(FRotator(0.0f, 0.0f, 9.0f + AttackAlpha * 16.0f));
-    FirstPersonSwordGuard->SetRelativeLocation(FVector(96.0f, 53.0f + SideSway, -4.0f + Bob));
-    FirstPersonSwordGrip->SetRelativeLocation(FVector(72.0f, 53.0f + SideSway, -26.0f + Bob));
+    FirstPersonSwordGuard->SetRelativeLocation(FVector(96.0f, 53.0f + SideSway, -4.0f + Bob) + WeaponSwingOffset * 0.82f);
+    FirstPersonSwordGuard->SetRelativeRotation(FRotator(0.0f, 0.0f, AttackAlpha * 5.0f));
+    FirstPersonSwordGrip->SetRelativeLocation(FVector(72.0f, 53.0f + SideSway, -26.0f + Bob) + WeaponSwingOffset * 0.68f);
     FirstPersonWeaponLight->SetIntensity(180.0f + AttackAlpha * 900.0f);
 }
