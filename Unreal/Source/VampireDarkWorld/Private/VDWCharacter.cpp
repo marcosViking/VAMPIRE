@@ -11,6 +11,10 @@
 #include "Kismet/GameplayStatics.h"
 #include "Math/RotationMatrix.h"
 #include "Components/SceneComponent.h"
+#include "CollisionQueryParams.h"
+#include "CollisionShape.h"
+#include "Engine/OverlapResult.h"
+#include "Engine/World.h"
 #include "VDWEnemyCharacter.h"
 #include "VDWCharacterSaveGame.h"
 
@@ -133,6 +137,13 @@ void AVDWCharacter::SetCameraMode(EVDWCameraMode NewMode)
         if (bUseFirstPerson)
         {
             PlayerController->SetInputMode(FInputModeGameOnly());
+        }
+        else
+        {
+            FInputModeGameAndUI InputMode;
+            InputMode.SetHideCursorDuringCapture(false);
+            InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+            PlayerController->SetInputMode(InputMode);
         }
     }
 }
