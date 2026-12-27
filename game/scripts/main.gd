@@ -21,12 +21,18 @@ var mission_completed: bool = false
 
 func _ready() -> void:
 	if OS.has_feature("dedicated_server") or "--server" in OS.get_cmdline_user_args():
-		get_tree().change_scene_to_file("res://scenes/dedicated_server.tscn")
+		call_deferred("_open_dedicated_server_scene")
 		return
 	_build_world()
 	_spawn_player()
 	_spawn_enemies()
 	_build_hud()
+
+
+func _open_dedicated_server_scene() -> void:
+	var error := get_tree().change_scene_to_file("res://scenes/dedicated_server.tscn")
+	if error != OK:
+		push_error("Não foi possível abrir a cena do servidor dedicado: %s" % error_string(error))
 
 
 func _process(_delta: float) -> void:
