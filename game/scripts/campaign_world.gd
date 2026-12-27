@@ -76,7 +76,7 @@ func _build_gothic_city(region: Dictionary) -> void:
 	VISUALS.add_box(self, "CathedralRoofRidge",
 		Vector3(0.0, 10.0, -23.0), Vector3(2.4, 0.65, 13.2), roof)
 	for side in [-1.0, 1.0]:
-		var x := side * 7.35
+		var x: float = side * 7.35
 		VISUALS.add_box(self, "CathedralButtress_%d" % int(side),
 			Vector3(x, 5.3, -16.5), Vector3(1.0, 10.6, 1.55), dark_stone)
 		VISUALS.add_box(self, "CathedralButtressCap_%d" % int(side),
