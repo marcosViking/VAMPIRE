@@ -242,6 +242,8 @@ func _run() -> void:
 	var resource_bar := main_scene.get("_resource_bar") as ProgressBar
 	if not _expect(main_player != null, "A cena principal deve criar o personagem jogável."):
 		return
+	if not _expect(status_label != null and health_bar != null and resource_bar != null, "HUD deve instanciar os rótulos e barras obrigatórios."):
+		return
 	main_scene.call("_update_hud")
 	if not _expect(status_label.text.contains("Sobrevivente"), "HUD deve exibir o nome atual do personagem."):
 		return
@@ -258,7 +260,8 @@ func _run() -> void:
 		return
 
 	main_scene.call("_apply_character_name", "Mara Vesper")
-	main_scene.call("_save_character")
+	if not _expect(bool(main_player.call("save_character")), "A interface deve conseguir salvar o personagem no destino padrão."):
+		return
 	main_scene.call("_apply_character_name", "Outro Nome")
 	main_scene.call("_load_character")
 	var name_input := main_scene.get("_name_input") as LineEdit
