@@ -3,6 +3,7 @@ extends SceneTree
 const PROFILE_SCRIPT: Script = preload("res://scripts/character_profile.gd")
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player.tscn")
 const ENEMY_SCENE: PackedScene = preload("res://scenes/enemy.tscn")
+const SAVE_SYSTEM = preload("res://scripts/save_system.gd")
 
 
 func _initialize() -> void:
@@ -29,12 +30,28 @@ func _run() -> void:
 	var melee_target := _spawn_enemy(Vector3(0.0, 0.0, -1.4))
 	var initial_melee_health: float = float(melee_target.get("health"))
 	player.call("attack_nearby")
-	await process_frame
-	if not _expect(melee_target.health < initial_melee_health, "Ataque básico precisa aplicar dano ao inimigo próximo."):
+	var after_first_melee: float = float(melee_target.get("health"))
+	if not _expect(after_first_melee < initial_melee_health, "Ataque básico precisa aplicar dano ao inimigo próximo."):
+		return
+	if not _expect(not bool(player.call("attack_nearby")), "Cooldown deve impedir um segundo ataque imediato."):
 		return
 	await _clear_enemies()
 
+	if not _expect(not bool(player.call("set_character_class", &"mage")), "Classe inválida deve ser rejeitada."):
+		return
 	player.call("set_character_class", &"human")
+	var resource_before_empty := float(player.get("resource"))
+	player.set("resource", 0.0)
+	if not _expect(not bool(player.call("activate_class_ability")), "Habilidade sem recurso deve ser rejeitada."):
+		return
+	if not _expect(is_zero_approx(float(player.get("resource"))), "Tentativa sem recurso não pode produzir saldo negativo."):
+		return
+	player.set("resource", resource_before_empty)
+	var resource_before_no_target := float(player.get("resource"))
+	if not _expect(not bool(player.call("activate_class_ability")), "Habilidade sem alvo deve ser rejeitada."):
+		return
+	if not _expect(is_equal_approx(float(player.get("resource")), resource_before_no_target), "Habilidade sem alvo não pode consumir recurso."):
+		return
 	var human_target := _spawn_enemy(Vector3(0.0, 0.0, -8.0))
 	var human_initial: float = float(human_target.get("health"))
 	var human_resource: float = player.get("resource")
@@ -59,6 +76,11 @@ func _run() -> void:
 		return
 	if not _expect(player.get("resource") < vampire_resource, "Toque Predatório deve consumir Sangue."):
 		return
+	var vampire_resource_after_first: float = float(player.get("resource"))
+	if not _expect(not bool(player.call("activate_class_ability")), "Cooldown deve impedir Toque Predatório imediato."):
+		return
+	if not _expect(is_equal_approx(float(player.get("resource")), vampire_resource_after_first), "Cooldown não pode consumir Sangue novamente."):
+		return
 	await _clear_enemies()
 
 	player.call("set_character_class", &"werewolf")
@@ -75,9 +97,13 @@ func _run() -> void:
 	await process_frame
 	var xp_before_kill: int = int(player.get("experience"))
 	reward_enemy.call("take_damage", 1000.0, player)
-	await process_frame
-	if not _expect(int(player.get("experience")) == xp_before_kill + 25, "Derrotar um inimigo deve conceder XP exatamente uma vez."):
+	var xp_after_first_kill: int = int(player.get("experience"))
+	reward_enemy.call("take_damage", 1000.0, player)
+	if not _expect(xp_after_first_kill == xp_before_kill + 25, "Derrotar um inimigo deve conceder XP."):
 		return
+	if not _expect(int(player.get("experience")) == xp_after_first_kill, "Morte idempotente não pode conceder XP duas vezes."):
+		return
+	await process_frame
 
 	var saved_xp: int = int(player.get("experience"))
 	if not _expect(bool(player.call("set_character_name", "Mara Vesper")), "Nome válido deve ser aceito."):
@@ -100,9 +126,31 @@ func _run() -> void:
 	if not _expect(int(player.get("experience")) > saved_xp, "Load deve restaurar XP e progressão."):
 		return
 
+	var invalid_payload := {
+		"character_class": &"mage",
+		"display_name": "Invalid",
+		"level": 1,
+		"experience": 0,
+		"health": 10.0,
+		"resource": 10.0,
+		"position": Vector3.ZERO
+	}
+	if not _expect(not bool(SAVE_SYSTEM.save_character("user://invalid-character.cfg", invalid_payload)), "Save deve rejeitar classe inválida."):
+		return
+	var invalid_schema := ConfigFile.new()
+	invalid_schema.set_value("meta", "schema_version", 999)
+	if not _expect(invalid_schema.save("user://invalid-schema.cfg") == OK, "Fixture de schema inválido deve ser gravada."):
+		return
+	if not _expect(SAVE_SYSTEM.load_character("user://invalid-schema.cfg").is_empty(), "Load deve rejeitar versão de schema desconhecida."):
+		return
+
 	player.call("take_damage", 100000.0)
 	await process_frame
 	if not _expect(not bool(player.get("is_alive")), "Dano letal deve colocar o jogador em estado morto."):
+		return
+	if not _expect(not bool(player.call("attack_nearby")), "Jogador morto não pode atacar."):
+		return
+	if not _expect(not bool(player.call("activate_class_ability")), "Jogador morto não pode usar habilidade."):
 		return
 
 	print("PASS: perfil de classe, combate, habilidades, inimigo, XP, progressão e save/load.")
