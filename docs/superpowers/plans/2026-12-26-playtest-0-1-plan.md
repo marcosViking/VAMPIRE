@@ -9,10 +9,10 @@
 - [x] Identificar o versionamento do projeto como `0.1.0-playtest.1`.
 - [x] Permitir versionar somente `game/export_presets.cfg`; manter credenciais de exportação ignoradas.
 - [x] Adicionar guia, design, plano e avisos de terceiros.
-- [ ] Criar preset Windows Desktop x86_64.
-- [ ] Criar script de exportação, manifesto e ZIP com SHA-256.
-- [ ] Criar testes Node da configuração/pipeline.
-- [ ] Criar workflow com actions fixadas em SHA, permissões mínimas e retenção de 30 dias.
+- [x] Criar preset Windows Desktop x86_64.
+- [x] Criar script de exportação, manifesto e ZIP com SHA-256.
+- [x] Criar testes Node da configuração/pipeline.
+- [x] Criar workflow com actions fixadas em SHA, permissões mínimas e retenção de 30 dias.
 
 ## Verificação
 - [ ] `npm run validate` e `npm test` via Actions.
