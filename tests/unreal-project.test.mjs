@@ -72,10 +72,15 @@ test("repository clearly distinguishes Unreal bootstrap from legacy Godot protot
   const oldGame = await read("game/README.md");
   const migration = await read("docs/production/UNREAL-MIGRATION-PLAN.md");
   const licenseNotice = await read("THIRD_PARTY_NOTICES/UNREAL_ENGINE.txt");
+  const nativeBuildWorkflow = await read(".github/workflows/unreal-build.yml");
   assert.match(readme, /Unreal Engine 5\.9 é a engine oficial/i);
   assert.match(oldGame, /cliente legado/i);
   assert.match(migration, /ainda não é uma fatia vertical jogável/i);
   assert.match(migration, /build real do Unreal 5\.9/i);
   assert.match(licenseNotice, /EULA/i);
   assert.match(licenseNotice, /not distributed under the MIT license/i);
+  assert.match(nativeBuildWorkflow, /unreal-5\.9/);
+  assert.match(nativeBuildWorkflow, /VAMPIRE_UNREAL_RUNNER_ENABLED/);
+  assert.match(nativeBuildWorkflow, /Compile Editor target/);
+  assert.match(nativeBuildWorkflow, /Compile Game target/);
 });
