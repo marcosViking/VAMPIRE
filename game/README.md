@@ -13,7 +13,7 @@ Versão experimental `0.2.0-playtest.1`. O preset versionado `export_presets.cfg
 - Ataque básico corpo a corpo.
 - Humano: Disparo Tático (dano de precisão à distância, consome Foco).
 - Vampiro: Toque Predatório (dano próximo, consome Sangue e recupera vida).
-- Lobisomem: Ruptura Feral (dano em área, consome Fúria e ativa transformação temporária).
+- Lobisomem: Ruptura Feral (dano em área, consome Fúria e ativa estado feral temporário que aumenta velocidade/dano; sem transformação visual nesta build).
 - Três Sentinelas Corrompidas com perseguição, ataque, vida e recompensa de XP.
 - Missão de eliminação, progressão por nível, HUD e painel de ficha.
 - Nome de personagem e salvamento/carregamento local schema v2.
