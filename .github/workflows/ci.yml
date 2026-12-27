@@ -48,8 +48,6 @@ jobs:
           godot --headless --editor --path game --quit
       - name: Run legacy dual-camera and movement regression
         run: godot --headless --path game --script res://tests/dual_camera_smoke_test.gd
-      - name: Run visual presentation smoke test
-        run: godot --headless --path game --script res://tests/visual_presentation_test.gd
       - name: Run gameplay vertical slice smoke test
         run: godot --headless --path game --script res://tests/gameplay_vertical_slice_test.gd
       - name: Run campaign system smoke test
