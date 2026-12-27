@@ -202,8 +202,18 @@ test("switching from isometric to FPS synchronizes controller yaw", async () => 
 
 test("save/load rejects invalid paths and restores clean movement state", async () => {
   const source = await read("Unreal/Source/VampireDarkWorld/Private/VDWCharacter.cpp");
-  assert.match(source, /SlotName\.Contains\(TEXT\("\/")\)/);
+  assert.ok(source.includes('SlotName.Contains(TEXT("/"))'), "save/load must reject slash-based slot paths");
   assert.match(source, /CharacterLocation\.X/);
   assert.match(source, /HealthPotions > 20/);
   assert.match(source, /CommandTarget\.Reset\(\);[\s\S]*?MoveDestination = FVector::ZeroVector;[\s\S]*?bHasMoveDestination = false;/);
+});
+
+
+test("first-person sword swing keeps the complete weapon rig aligned", async () => {
+  const source = await read("Unreal/Source/VampireDarkWorld/Private/VDWCharacter.cpp");
+  assert.match(source, /const FVector WeaponSwingOffset/);
+  assert.match(source, /FirstPersonRightHand->SetRelativeLocation[\s\S]*?WeaponSwingOffset/);
+  assert.match(source, /FirstPersonSwordBlade->SetRelativeLocation[\s\S]*?WeaponSwingOffset/);
+  assert.match(source, /FirstPersonSwordGuard->SetRelativeLocation[\s\S]*?WeaponSwingOffset/);
+  assert.match(source, /FirstPersonSwordGrip->SetRelativeLocation[\s\S]*?WeaponSwingOffset/);
 });
