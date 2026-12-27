@@ -129,6 +129,7 @@ test("the packaged Windows executable is exercised on a native Windows runner", 
   assert.match(workflow, /download-artifact extracts its wrapper archive/);
   assert.doesNotMatch(workflow, /Expected exactly one packaged Windows ZIP/);
   assert.match(workflow, /--script res:\/\/tests\/dual_camera_smoke_test\.gd/);
+  assert.match(workflow, /--script res:\/\/tests\/visual_presentation_test\.gd/);
   assert.match(workflow, /--script res:\/\/tests\/gameplay_vertical_slice_test\.gd/);
   assert.match(workflow, /--quit-after 8/);
 });
