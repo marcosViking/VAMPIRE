@@ -125,6 +125,8 @@ func _run() -> void:
 	if not _expect(is_equal_approx(float(player.get("resource")), werewolf_resource_during_cooldown), "Cooldown do Vampiro deve impedir consumo imediato."):
 		return
 	player.set("_ability_cooldown_left", 0.0)
+	# Isola o teste da habilidade da classe após validar que a troca preservou o saldo.
+	player.set("resource", player.get("max_resource"))
 	var werewolf_target := _spawn_enemy(Vector3(2.0, 0.0, -2.0))
 	var werewolf_initial: float = float(werewolf_target.get("health"))
 	var werewolf_targets: Array = player.call("_get_enemies_in_radius", float(werewolf.ability_range))
