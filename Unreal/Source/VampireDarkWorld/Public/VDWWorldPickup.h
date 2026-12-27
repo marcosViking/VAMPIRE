@@ -37,6 +37,8 @@ private:
     UPROPERTY(VisibleAnywhere, Category = "VAMPIRE|Loot")
     TObjectPtr<UStaticMeshComponent> PickupVisual;
 
+    void RefreshPickupVisual();
+
     UFUNCTION()
     void HandleOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
         UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep,
