@@ -1,6 +1,6 @@
 # VAMPIRE — DARK WORLD | Visual Alpha 0.3.0
 
-**Versão:** \`0.3.0-visual-alpha.1\`  
+**Versão:** `0.3.0-visual-alpha.1`  
 **Engine:** Godot 4.8.0  
 **Cliente:** Windows 10/11 x86_64  
 **Tipo:** build experimental de depuração, não assinada e sem homologação de hardware.
@@ -20,10 +20,10 @@ A Visual Alpha 0.3.0 é a primeira passagem de reconstrução visual integrada a
 
 ## Executar
 
-1. Baixe o artefato \`VAMPIRE-playtest-0.3.0-<commit>\` na execução bem-sucedida do workflow **Playtest Build**.
-2. Extraia o ZIP para uma pasta local, por exemplo \`C:\\Games\\VAMPIRE-Visual-Alpha\\\`.
-3. Execute \`VAMPIRE-DARK-WORLD-0.3.0-visual-alpha.1-Windows-x86_64.exe\`.
-4. Consulte \`BUILD-INFO.txt\` e valide o executável com \`SHA256SUMS.txt\`.
+1. Baixe o artefato `VAMPIRE-playtest-0.3.0-<commit>` na execução bem-sucedida do workflow **Playtest Build**.
+2. Extraia o ZIP para uma pasta local, por exemplo `C:\\Games\\VAMPIRE-Visual-Alpha\\`.
+3. Execute `VAMPIRE-DARK-WORLD-0.3.0-visual-alpha.1-Windows-x86_64.exe`.
+4. Consulte `BUILD-INFO.txt` e valide o executável com `SHA256SUMS.txt`.
 
 O pacote não é assinado digitalmente; o Windows pode exibir um alerta SmartScreen/reputação. Não execute arquivos cuja origem ou integridade você não tenha verificado.
 
@@ -74,13 +74,13 @@ Trocar de câmera mantém a mesma entidade e os mesmos dados. A troca de classe 
 
 Em PowerShell, calcule o SHA-256 do executável:
 
-\`\`\`powershell
+```powershell
 Get-FileHash .\\VAMPIRE-DARK-WORLD-0.3.0-visual-alpha.1-Windows-x86_64.exe -Algorithm SHA256
-\`\`\`
+```
 
-Compare com a entrada correspondente em \`SHA256SUMS.txt\`.
+Compare com a entrada correspondente em `SHA256SUMS.txt`.
 
-Ao reportar problemas, inclua a versão e SHA de \`BUILD-INFO.txt\`, resolução, CPU, GPU, RAM, classe, câmera, passos para reproduzir e resultado observado.
+Ao reportar problemas, inclua a versão e SHA de `BUILD-INFO.txt`, resolução, CPU, GPU, RAM, classe, câmera, passos para reproduzir e resultado observado.
 
 ## Aviso de distribuição
 
