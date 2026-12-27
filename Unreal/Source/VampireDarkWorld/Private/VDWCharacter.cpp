@@ -12,6 +12,7 @@
 #include "Math/RotationMatrix.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/PointLightComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
 #include "UObject/ConstructorHelpers.h"
@@ -106,7 +107,112 @@ AVDWCharacter::AVDWCharacter()
     FirstPersonCamera->FieldOfView = 88.0f;
     FirstPersonCamera->bAutoActivate = false;
 
+    // First-person view model: primitive placeholders arranged as gloved arms,
+    // a gothic blade and a blood-magic focus. Replace with rigged meshes/animations.
+    FirstPersonLeftArm = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("FirstPersonLeftArm"));
+    FirstPersonLeftArm->SetupAttachment(FirstPersonCamera);
+    FirstPersonLeftArm->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    FirstPersonLeftArm->SetCanEverAffectNavigation(false);
+    FirstPersonLeftArm->SetStaticMesh(BodyMeshAsset.Object);
+    FirstPersonLeftArm->SetRelativeLocation(FVector(48.0f, -58.0f, -58.0f));
+    FirstPersonLeftArm->SetRelativeRotation(FRotator(0.0f, 0.0f, -24.0f));
+    FirstPersonLeftArm->SetRelativeScale3D(FVector(0.17f, 0.17f, 0.48f));
+
+    FirstPersonLeftHand = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("FirstPersonLeftHand"));
+    FirstPersonLeftHand->SetupAttachment(FirstPersonCamera);
+    FirstPersonLeftHand->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    FirstPersonLeftHand->SetCanEverAffectNavigation(false);
+    FirstPersonLeftHand->SetStaticMesh(HeadMeshAsset.Object);
+    FirstPersonLeftHand->SetRelativeLocation(FVector(78.0f, -55.0f, -32.0f));
+    FirstPersonLeftHand->SetRelativeScale3D(FVector(0.18f, 0.16f, 0.13f));
+
+    FirstPersonMagicOrb = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("FirstPersonMagicOrb"));
+    FirstPersonMagicOrb->SetupAttachment(FirstPersonCamera);
+    FirstPersonMagicOrb->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    FirstPersonMagicOrb->SetCanEverAffectNavigation(false);
+    FirstPersonMagicOrb->SetStaticMesh(HeadMeshAsset.Object);
+    FirstPersonMagicOrb->SetRelativeLocation(FVector(82.0f, -50.0f, -18.0f));
+    FirstPersonMagicOrb->SetRelativeScale3D(FVector(0.105f, 0.105f, 0.105f));
+
+    FirstPersonMagicLight = CreateDefaultSubobject<UPointLightComponent>(TEXT("FirstPersonMagicLight"));
+    FirstPersonMagicLight->SetupAttachment(FirstPersonCamera);
+    FirstPersonMagicLight->SetRelativeLocation(FVector(82.0f, -50.0f, -18.0f));
+    FirstPersonMagicLight->SetMobility(EComponentMobility::Movable);
+    FirstPersonMagicLight->SetIntensity(900.0f);
+    FirstPersonMagicLight->SetAttenuationRadius(520.0f);
+    FirstPersonMagicLight->SetCastShadows(false);
+
+    FirstPersonRightArm = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("FirstPersonRightArm"));
+    FirstPersonRightArm->SetupAttachment(FirstPersonCamera);
+    FirstPersonRightArm->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    FirstPersonRightArm->SetCanEverAffectNavigation(false);
+    FirstPersonRightArm->SetStaticMesh(BodyMeshAsset.Object);
+    FirstPersonRightArm->SetRelativeLocation(FVector(52.0f, 58.0f, -62.0f));
+    FirstPersonRightArm->SetRelativeRotation(FRotator(0.0f, 0.0f, 22.0f));
+    FirstPersonRightArm->SetRelativeScale3D(FVector(0.18f, 0.18f, 0.48f));
+
+    FirstPersonRightHand = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("FirstPersonRightHand"));
+    FirstPersonRightHand->SetupAttachment(FirstPersonCamera);
+    FirstPersonRightHand->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    FirstPersonRightHand->SetCanEverAffectNavigation(false);
+    FirstPersonRightHand->SetStaticMesh(HeadMeshAsset.Object);
+    FirstPersonRightHand->SetRelativeLocation(FVector(91.0f, 52.0f, -32.0f));
+    FirstPersonRightHand->SetRelativeScale3D(FVector(0.19f, 0.16f, 0.13f));
+
+    FirstPersonSwordBlade = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("FirstPersonSwordBlade"));
+    FirstPersonSwordBlade->SetupAttachment(FirstPersonCamera);
+    FirstPersonSwordBlade->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    FirstPersonSwordBlade->SetCanEverAffectNavigation(false);
+    FirstPersonSwordBlade->SetStaticMesh(CloakMeshAsset.Object);
+    FirstPersonSwordBlade->SetRelativeLocation(FVector(135.0f, 53.0f, 37.0f));
+    FirstPersonSwordBlade->SetRelativeRotation(FRotator(0.0f, 0.0f, 9.0f));
+    FirstPersonSwordBlade->SetRelativeScale3D(FVector(0.045f, 0.075f, 0.60f));
+
+    FirstPersonSwordGuard = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("FirstPersonSwordGuard"));
+    FirstPersonSwordGuard->SetupAttachment(FirstPersonCamera);
+    FirstPersonSwordGuard->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    FirstPersonSwordGuard->SetCanEverAffectNavigation(false);
+    FirstPersonSwordGuard->SetStaticMesh(CloakMeshAsset.Object);
+    FirstPersonSwordGuard->SetRelativeLocation(FVector(96.0f, 53.0f, -4.0f));
+    FirstPersonSwordGuard->SetRelativeScale3D(FVector(0.055f, 0.27f, 0.045f));
+
+    FirstPersonSwordGrip = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("FirstPersonSwordGrip"));
+    FirstPersonSwordGrip->SetupAttachment(FirstPersonCamera);
+    FirstPersonSwordGrip->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    FirstPersonSwordGrip->SetCanEverAffectNavigation(false);
+    FirstPersonSwordGrip->SetStaticMesh(BodyMeshAsset.Object);
+    FirstPersonSwordGrip->SetRelativeLocation(FVector(72.0f, 53.0f, -26.0f));
+    FirstPersonSwordGrip->SetRelativeScale3D(FVector(0.055f, 0.055f, 0.22f));
+
+    FirstPersonWeaponLight = CreateDefaultSubobject<UPointLightComponent>(TEXT("FirstPersonWeaponLight"));
+    FirstPersonWeaponLight->SetupAttachment(FirstPersonCamera);
+    FirstPersonWeaponLight->SetRelativeLocation(FVector(125.0f, 56.0f, 10.0f));
+    FirstPersonWeaponLight->SetMobility(EComponentMobility::Movable);
+    FirstPersonWeaponLight->SetIntensity(180.0f);
+    FirstPersonWeaponLight->SetAttenuationRadius(250.0f);
+    FirstPersonWeaponLight->SetCastShadows(false);
+
+    for (UStaticMeshComponent* ViewModelPart : {
+        FirstPersonLeftArm.Get(), FirstPersonLeftHand.Get(), FirstPersonMagicOrb.Get(),
+        FirstPersonRightArm.Get(), FirstPersonRightHand.Get(), FirstPersonSwordBlade.Get(),
+        FirstPersonSwordGuard.Get(), FirstPersonSwordGrip.Get()
+    })
+    {
+        if (ViewModelPart)
+        {
+            ViewModelPart->SetVisibility(false, true);
+            ViewModelPart->SetCastShadow(false);
+            if (ShapeMaterial.Succeeded())
+            {
+                ViewModelPart->SetMaterial(0, ShapeMaterial.Object);
+            }
+        }
+    }
+    FirstPersonMagicLight->SetVisibility(false);
+    FirstPersonWeaponLight->SetVisibility(false);
+
     ApplyClassProfile(true, false);
+    UpdateClassVisuals();
 }
 
 void AVDWCharacter::PossessedBy(AController* NewController)
@@ -137,6 +243,8 @@ void AVDWCharacter::Tick(float DeltaSeconds)
     {
         return;
     }
+
+    UpdateFirstPersonPresentation(DeltaSeconds);
 
     if (CameraMode == EVDWCameraMode::Isometric)
     {
@@ -244,6 +352,20 @@ void AVDWCharacter::SetCameraMode(EVDWCameraMode NewMode)
     BodyVisual->SetOwnerNoSee(bUseFirstPerson);
     HeadVisual->SetOwnerNoSee(bUseFirstPerson);
     CloakVisual->SetOwnerNoSee(bUseFirstPerson);
+
+    for (UStaticMeshComponent* ViewModelPart : {
+        FirstPersonLeftArm.Get(), FirstPersonLeftHand.Get(), FirstPersonMagicOrb.Get(),
+        FirstPersonRightArm.Get(), FirstPersonRightHand.Get(), FirstPersonSwordBlade.Get(),
+        FirstPersonSwordGuard.Get(), FirstPersonSwordGrip.Get()
+    })
+    {
+        if (ViewModelPart)
+        {
+            ViewModelPart->SetVisibility(bUseFirstPerson, true);
+        }
+    }
+    FirstPersonMagicLight->SetVisibility(bUseFirstPerson);
+    FirstPersonWeaponLight->SetVisibility(bUseFirstPerson);
 
     bUseControllerRotationPitch = false;
     bUseControllerRotationYaw = bUseFirstPerson;
@@ -461,6 +583,32 @@ AVDWEnemyCharacter* AVDWCharacter::FindNearestEnemy(float MaxDistance, bool bReq
     return Nearest;
 }
 
+AVDWEnemyCharacter* AVDWCharacter::FindEnemyInView(float MaxDistance) const
+{
+    if (!GetWorld() || !FirstPersonCamera)
+    {
+        return nullptr;
+    }
+
+    const FVector Start = FirstPersonCamera->GetComponentLocation();
+    const FVector End = Start + FirstPersonCamera->GetForwardVector() * MaxDistance;
+    FHitResult Hit;
+    FCollisionQueryParams Params(SCENE_QUERY_STAT(VdwFirstPersonAim), true, this);
+    Params.AddIgnoredActor(this);
+
+    if (GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, Params))
+    {
+        if (AVDWEnemyCharacter* Enemy = Cast<AVDWEnemyCharacter>(Hit.GetActor()))
+        {
+            if (!Enemy->IsDead())
+            {
+                return Enemy;
+            }
+        }
+    }
+    return nullptr;
+}
+
 TArray<AVDWEnemyCharacter*> AVDWCharacter::FindEnemiesInRadius(float Radius) const
 {
     TArray<AVDWEnemyCharacter*> Targets;
@@ -519,14 +667,21 @@ bool AVDWCharacter::PerformBasicAttack()
         return false;
     }
 
-    AVDWEnemyCharacter* Target = FindNearestEnemy(ActiveProfile.MeleeRange, true);
+    AVDWEnemyCharacter* Target = CameraMode == EVDWCameraMode::FirstPerson
+        ? FindEnemyInView(ActiveProfile.MeleeRange + 140.0f)
+        : FindNearestEnemy(ActiveProfile.MeleeRange, true);
     if (!IsValid(Target))
     {
         return false;
     }
 
+    CommandTarget = Target;
     ApplyDamageToEnemy(Target, GetCurrentMeleeDamage());
     AttackCooldownRemaining = ActiveProfile.MeleeCooldown;
+    if (CameraMode == EVDWCameraMode::FirstPerson)
+    {
+        FirstPersonAttackPulseRemaining = 0.20f;
+    }
     BP_OnCombatMessage(NSLOCTEXT("VAMPIRE", "BasicAttackHit", "Ataque acertou."));
     return true;
 }
@@ -549,7 +704,9 @@ bool AVDWCharacter::ActivateClassAbility()
     {
     case EVDWCharacterClass::Human:
     {
-        AVDWEnemyCharacter* Target = FindNearestEnemy(ActiveProfile.AbilityRange, false);
+        AVDWEnemyCharacter* Target = CameraMode == EVDWCameraMode::FirstPerson
+            ? FindEnemyInView(ActiveProfile.AbilityRange)
+            : FindNearestEnemy(ActiveProfile.AbilityRange, false);
         if (!IsValid(Target))
         {
             BP_OnCombatMessage(NSLOCTEXT("VAMPIRE", "NoTacticalShotTarget", "Nenhum alvo no alcance do Disparo Tático."));
@@ -565,7 +722,9 @@ bool AVDWCharacter::ActivateClassAbility()
 
     case EVDWCharacterClass::Vampire:
     {
-        AVDWEnemyCharacter* Target = FindNearestEnemy(ActiveProfile.AbilityRange, false);
+        AVDWEnemyCharacter* Target = CameraMode == EVDWCameraMode::FirstPerson
+            ? FindEnemyInView(ActiveProfile.AbilityRange)
+            : FindNearestEnemy(ActiveProfile.AbilityRange, false);
         if (!IsValid(Target))
         {
             BP_OnCombatMessage(NSLOCTEXT("VAMPIRE", "NoPredatoryTouchTarget", "Nenhum alvo ao alcance do Toque Predatório."));
@@ -609,6 +768,10 @@ bool AVDWCharacter::ActivateClassAbility()
     }
 
     BP_OnResourceChanged(Resource, MaxResource, ResourceName);
+    if (CameraMode == EVDWCameraMode::FirstPerson)
+    {
+        FirstPersonAbilityPulseRemaining = 0.55f;
+    }
     return true;
 }
 
@@ -887,8 +1050,13 @@ void AVDWCharacter::RequestClassAbility()
 
 void AVDWCharacter::IssueCommandAtCursor()
 {
-    if (!bIsAlive || CameraMode != EVDWCameraMode::Isometric)
+    if (!bIsAlive)
     {
+        return;
+    }
+    if (CameraMode == EVDWCameraMode::FirstPerson)
+    {
+        PerformBasicAttack();
         return;
     }
 
@@ -1034,4 +1202,69 @@ void AVDWCharacter::UpdateClassVisuals()
     {
         Material->SetVectorParameterValue(TEXT("Color"), CloakColor);
     }
+
+    FLinearColor LeatherColor(0.10f, 0.055f, 0.04f, 1.0f);
+    FLinearColor MetalColor(0.22f, 0.20f, 0.19f, 1.0f);
+    FLinearColor MagicColor(0.95f, 0.025f, 0.045f, 1.0f);
+    if (CharacterClass == EVDWCharacterClass::Human)
+    {
+        LeatherColor = FLinearColor(0.13f, 0.15f, 0.18f, 1.0f);
+        MetalColor = FLinearColor(0.45f, 0.52f, 0.62f, 1.0f);
+        MagicColor = FLinearColor(0.10f, 0.42f, 1.0f, 1.0f);
+    }
+    else if (CharacterClass == EVDWCharacterClass::Werewolf)
+    {
+        LeatherColor = FLinearColor(0.20f, 0.13f, 0.075f, 1.0f);
+        MetalColor = FLinearColor(0.34f, 0.24f, 0.13f, 1.0f);
+        MagicColor = FLinearColor(1.0f, 0.30f, 0.045f, 1.0f);
+    }
+
+    const auto ApplyTint = [](UStaticMeshComponent* Component, const FLinearColor& Color)
+    {
+        if (Component)
+        {
+            if (UMaterialInstanceDynamic* Material = Component->CreateAndSetMaterialInstanceDynamic(0))
+            {
+                Material->SetVectorParameterValue(TEXT("Color"), Color);
+            }
+        }
+    };
+    ApplyTint(FirstPersonLeftArm, LeatherColor);
+    ApplyTint(FirstPersonRightArm, LeatherColor);
+    ApplyTint(FirstPersonLeftHand, HeadColor);
+    ApplyTint(FirstPersonRightHand, LeatherColor);
+    ApplyTint(FirstPersonMagicOrb, MagicColor);
+    ApplyTint(FirstPersonSwordBlade, MetalColor);
+    ApplyTint(FirstPersonSwordGuard, FLinearColor(0.18f, 0.13f, 0.10f, 1.0f));
+    ApplyTint(FirstPersonSwordGrip, LeatherColor);
+
+    FirstPersonMagicLight->SetLightColor(MagicColor);
+    FirstPersonWeaponLight->SetLightColor(FLinearColor(0.85f, 0.08f, 0.035f));
+}
+
+void AVDWCharacter::UpdateFirstPersonPresentation(float DeltaSeconds)
+{
+    const float SpeedAlpha = FMath::Clamp(GetVelocity().Size2D() / 420.0f, 0.0f, 1.0f);
+    FirstPersonSwayTime += DeltaSeconds * (2.5f + SpeedAlpha * 7.0f);
+    FirstPersonAttackPulseRemaining = FMath::Max(0.0f, FirstPersonAttackPulseRemaining - DeltaSeconds);
+    FirstPersonAbilityPulseRemaining = FMath::Max(0.0f, FirstPersonAbilityPulseRemaining - DeltaSeconds);
+
+    const float Bob = FMath::Sin(FirstPersonSwayTime) * SpeedAlpha * 2.2f;
+    const float SideSway = FMath::Cos(FirstPersonSwayTime * 0.5f) * SpeedAlpha * 1.8f;
+    const float AttackAlpha = FirstPersonAttackPulseRemaining / 0.20f;
+    const float AbilityAlpha = FirstPersonAbilityPulseRemaining / 0.55f;
+
+    FirstPersonLeftArm->SetRelativeLocation(FVector(48.0f, -58.0f + SideSway, -58.0f + Bob));
+    FirstPersonLeftHand->SetRelativeLocation(FVector(78.0f, -55.0f + SideSway, -32.0f + Bob));
+    FirstPersonMagicOrb->SetRelativeLocation(FVector(82.0f, -50.0f + SideSway, -18.0f + Bob + AbilityAlpha * 7.0f));
+    FirstPersonMagicLight->SetIntensity(900.0f + AbilityAlpha * 6200.0f);
+    FirstPersonMagicOrb->SetRelativeScale3D(FVector(0.105f + AbilityAlpha * 0.035f));
+
+    FirstPersonRightArm->SetRelativeLocation(FVector(52.0f, 58.0f + SideSway, -62.0f + Bob));
+    FirstPersonRightHand->SetRelativeLocation(FVector(91.0f, 52.0f + SideSway, -32.0f + Bob));
+    FirstPersonSwordBlade->SetRelativeLocation(FVector(135.0f - AttackAlpha * 22.0f, 53.0f + SideSway, 37.0f - AttackAlpha * 10.0f + Bob));
+    FirstPersonSwordBlade->SetRelativeRotation(FRotator(0.0f, 0.0f, 9.0f + AttackAlpha * 16.0f));
+    FirstPersonSwordGuard->SetRelativeLocation(FVector(96.0f, 53.0f + SideSway, -4.0f + Bob));
+    FirstPersonSwordGrip->SetRelativeLocation(FVector(72.0f, 53.0f + SideSway, -26.0f + Bob));
+    FirstPersonWeaponLight->SetIntensity(180.0f + AttackAlpha * 900.0f);
 }
