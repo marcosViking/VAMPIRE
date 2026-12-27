@@ -35,14 +35,11 @@ Esta é uma direção inicial para prototipagem. Materiais, paleta final, densid
 - Efeitos espirituais e mágicos precisam de linguagem visual própria, diferente das Disciplinas vampíricas.
 - Não reduzir todos os Lobisomens a um mesmo modelo ou apenas a uma criatura genérica.
 
-## Protótipo procedural de silhuetas
+## Protótipo legado e mudança de direção
 
-O projeto Godot contém uma primeira representação geométrica e original para validar leitura básica das três classes:
-- Humano: proporções humanas com vestuário e peças de equipamento genéricas.
-- Vampiro: silhueta mais estreita com casaco longo, gola e acento vinho.
-- Lobisomem: torso ampliado, cabeça bestial, orelhas, focinho e garras geométricas.
+O projeto Godot em `game/` contém silhuetas procedurais de Humano, Vampiro e Lobisomem. Foram úteis para testar escala, câmera e leitura básica, mas o resultado foi considerado visualmente insuficiente para a direção pretendida. Essa composição está congelada como referência técnica e não será tratada como arte final.
 
-A troca é feita no mesmo personagem por teclas de protótipo e remove a composição anterior antes de criar a seguinte. Essas formas são primitivas low-poly para validar proporção, escala e legibilidade inicial; não são modelos, rigs, roupas, animações ou VFX de produção. Não representam um clã específico nem fixam a aparência canônica de uma classe.
+A produção visual oficial passa para Unreal Engine 5.9. A prioridade será criar assets artísticos reais, kit modular, materiais PBR, iluminação, composição e animações; não apenas substituir primitivas por outras primitivas.
 
 ## Personagem e avatar em camadas
 
@@ -82,3 +79,43 @@ A direção visual toma referências de gênero e pesquisa editorial como estudo
 - [ ] Poderes vampíricos e poderes de Lobisomens têm assinaturas visuais distintas.
 - [ ] Ferimentos e estados persistentes não são apagados por troca de roupa/câmera.
 - [ ] Efeitos não prejudicam leitura, acessibilidade ou desempenho.
+
+
+## Estado da direção visual após a mudança de engine
+
+A primeira composição procedural do protótipo Godot não foi aprovada como direção visual final. A PR #8 continua separada e não integra esta migração limpa. Não importar suas malhas procedurais nem usar suas capturas como referência de qualidade do cliente Unreal. A nova produção deverá partir de blockout e assets próprios/licenciados, com revisão artística manual.
+
+## Pipeline de arte oficial — Unreal Engine 5.9
+
+### Ambientes
+- Kit modular gótico com escala e pivôs padronizados: paredes, arcos, pilares, cornijas, telhados, portas, janelas, fachadas e interiores.
+- Modelos únicos de ponto focal para a catedral, portões, praças e landmarks de Santa Bruma.
+- Materiais PBR com variações de pedra, concreto, madeira, ferro, tecido, vidro, couro e superfícies molhadas.
+- Decals de desgaste, sujeira, rachaduras, sangue cenográfico e sinalização narrativa.
+- Lumen para iluminação global/reflexos dinâmicos em plataformas compatíveis; iluminação assada/fallback quando necessário.
+- Nanite para assets estáticos elegíveis; LODs e meshes convencionais para personagens/peças que não se adequem.
+- PCG para variação de vegetação, detritos e props secundários, preservando composição manual dos pontos focais.
+
+### Personagens
+- Meshes esqueléticas com anatomia e silhueta de cada classe, não apenas troca de cor.
+- Rigs e Animation Blueprints com estados de idle, locomotion, combate, reação, poderes e transformação.
+- Sistema modular para roupa, armadura, acessórios, itens e identidade de clã/facção.
+- Primeira pessoa com braços/itens de apresentação anexados à mesma entidade e inventário do personagem.
+- Lobisomem com estados de transformação legíveis, preservando identidade, proporções e continuidade visual.
+
+### VFX e pós-processamento
+- Niagara para poderes, névoa localizada, partículas ambientais e efeitos de impacto.
+- Iluminação prática e contraste controlado: fontes quentes de lampiões contra luz fria da noite.
+- Pós-processamento com exposição estável, gradação coerente e bloom limitado.
+- Opções para intensidade de flashes, redução de movimento e legibilidade.
+
+### Critérios de imagem
+- [ ] A imagem final não pode depender de cubos, cápsulas ou primitivas como personagem/arquitetura principal.
+- [ ] O jogador deve reconhecer personagem, ameaça, caminho e objetivo em cada câmera.
+- [ ] A Cidade Velha deve conter composição de primeiro plano, plano médio e fundo, com escala e profundidade legíveis.
+- [ ] Materiais precisam mostrar resposta distinta à luz e escala correta de textura.
+- [ ] Personagens devem ter rig, animação e roupa coerentes com o estado da classe.
+- [ ] A imagem deve ser aprovada em captura do runtime Unreal, não apenas em screenshot do editor.
+- [ ] Performance e qualidade visual devem ser avaliadas nos perfis gráficos definidos.
+
+A configuração inicial do renderer está registrada no projeto Unreal, mas ainda não existe captura ou benchmark Unreal homologado. O pipeline não deve ser reportado como concluído antes da primeira execução real.

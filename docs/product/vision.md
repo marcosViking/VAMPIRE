@@ -7,7 +7,8 @@
 - **Política de conteúdo:** narrativa, personagens, diálogos, locais, missões, regras de ação em tempo real, interface e assets originais.
 - **Classes jogáveis:** Humanos, Vampiros e Lobisomens; Humanos e Lobisomens usam sistemas originais do VAMPIRE.
 - **Gênero:** RPG de ação e horror sobrenatural 3D.
-- **Engine:** Godot Engine 4.8, conforme ADR-0001.
+- **Engine oficial:** Unreal Engine 5.9, conforme ADR-0001.
+- **Protótipo legado:** Godot Engine 4.8, congelado em `game/` como referência temporária até a paridade Unreal.
 - **Câmeras:** duas perspectivas para o mesmo personagem: isométrica/aérea e primeira pessoa.
 - **Modos previstos:** single-player e multiplayer.
 - **Mapas:** cinco regiões estruturam a campanha planejada: Cidade Velha de Santa Bruma (gótica), Distrito Neon de Vesper (metrópole moderna), Jardins de Cinza (residencial), Complexo Ferro-Negro (industrial) e Território do Véu (sobrenatural). A campanha greybox tem quinze missões em cinco capítulos.
@@ -27,7 +28,7 @@ Criar um personagem detalhado em uma ficha original organizada no formato Storyt
 1. **Isométrica/aérea:** leitura ampla do cenário, personagem e inimigos, exploração e combate com visão tática.
 2. **Primeira pessoa:** ponto de vista do personagem, exploração próxima e interação imersiva.
 
-As duas câmeras devem compartilhar personagem, atributos, ficha, inventário, recursos, missões, progressão e mundo persistente. A alternância sem reiniciar a partida é validada tecnicamente na PR 02 e na PR 03.
+As duas câmeras devem compartilhar personagem, atributos, ficha, inventário, recursos, missões, progressão e mundo persistente. A alternância foi validada no protótipo Godot legado (PRs 02/04); a implementação Unreal precisa passar pela compilação e pelos testes de runtime definidos na ADR-0001 e no plano de migração.
 
 ## Pilares
 1. Identidade de classe clara.
@@ -53,4 +54,4 @@ V5 é baseline de pesquisa e consistência somente para o domínio Vampiro; a es
 Um jogador consegue criar um personagem de uma das classes, entrar em uma área pequena, controlar o mesmo personagem em uma perspectiva validada, mover-se e interagir, enfrentar uma ameaça, usar uma mecânica característica da classe, salvar e retomar o progresso. A segunda câmera e o caminho para multiplayer são demonstrados sem permitir que o cliente seja autoridade sobre resultados críticos.
 
 ## Estado de produção
-A visão e os documentos narrativos/visuais são especificações; o protótipo técnico inicial de duas câmeras e movimento está versionado na Godot 4.8. Ainda não existe uma fatia vertical completa nem build de produção homologada.
+A visão e os documentos narrativos/visuais são especificações. O protótipo Godot 4.8 permanece congelado como referência. O bootstrap C++ do Unreal 5.9 está em migração e ainda não existe uma fatia vertical Unreal completa, compilada ou homologada.

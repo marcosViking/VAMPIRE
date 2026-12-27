@@ -1,32 +1,43 @@
-# Direção visual do VAMPIRE
+# Direção visual — VAMPIRE: DARK WORLD
 
-**Diretoria:** Arte e Tecnologia Visual  
-**PR:** 02 — Direção visual, classes, câmeras e engine  
-**Engine oficial:** Godot Engine 4.8  
-**Baseline editorial:** V5 somente para referência interna do domínio Vampiro; decisão registrada na ADR-0002.  
-**Política de conteúdo:** direção de arte e assets produzidos para o jogo devem ser originais.  
-**Estado:** especificação de direção e protótipo de placeholders; não representa assets ou modelos finais implementados.
+**Engine oficial:** Unreal Engine 5.9, conforme ADR-0001.
 
 ## Objetivo
 
-Definir a linguagem visual do universo, a apresentação das três classes, a identidade de grupos/clãs quando permitida, o avatar de corpo inteiro, transformações sobrenaturais e as duas perspectivas de câmera. A produção visual será implementada e validada na Godot Engine 4.8.
+Produzir um RPG de ação e horror gótico 3D com ambientes de alta fidelidade, personagens reconhecíveis, animações convincentes e leitura de combate consistente nas câmeras isométrica e em primeira pessoa.
 
-## Documentos
-- Direção de arte: linguagem visual, classes e critérios de validação.
-- Identidades visuais dos clãs: estudo interno de linguagem visual; nomes e elementos de terceiros permanecem sujeitos a direitos.
-- Modos de câmera: perspectivas e requisitos de experiência.
+A direção visual não será resolvida com primitivas geradas em runtime. O pipeline oficial será composto por assets originais/licenciados, kit modular, materiais PBR, iluminação narrativa, animações, Niagara e composição manual.
 
-## Princípios
-1. Linguagem visual coesa, com identidade reconhecível por classe e personagem.
-2. Identidade de grupo orienta apresentação; não é uniforme obrigatório nem substitui personalização individual.
-3. Aparência, animação, efeitos sobrenaturais e ferimentos são camadas separadas.
-4. Os dois modos de câmera representam o mesmo personagem e estado persistente.
-5. Godot Engine 4.8 é a base oficial; renderizadores e recursos precisam de validação antes da produção.
-6. Assets, símbolos, brasões, tipografia e composições devem ser originais ou licenciados com evidência.
-7. A decisão editorial V5 não autoriza uso de marcas, clãs, cenário ou símbolos de terceiros.
+## Pipeline
 
-## Dependências
-- PR 01 fornece decisões editoriais, universo, classes e ficha.
-- ADR-0001 registra a Godot Engine 4.8.
-- ADR-0002 registra a baseline V5 e a política de conteúdo original.
-- PR 03 definirá contratos de personagem, câmera e domínio no runtime.
+1. **Pré-produção:** referências próprias, escala, paleta, linguagem arquitetônica e folha de estilo.
+2. **Blockout:** volumes e navegação em Unreal, somente para validar escala e fluxo.
+3. **Assets:** kit modular gótico, peças de arquitetura, props, personagens, roupas e inimigos.
+4. **Materiais:** materiais mestres/instâncias PBR, decals, variações de desgaste e umidade.
+5. **Iluminação:** Lumen onde suportado; perfis e fallback para outras GPUs.
+6. **Geometria:** Nanite para meshes compatíveis; LODs e meshes convencionais quando necessário.
+7. **Ambiente:** PCG para distribuição secundária; pontos focais compostos manualmente.
+8. **Personagens:** Skeletal Mesh, Skeleton, Animation Blueprint, Control Rig, IK/Retarget e meshes modulares.
+9. **Efeitos:** Niagara com intensidade e acessibilidade configuráveis.
+10. **Revisão:** captura do runtime Unreal, avaliação artística e benchmark.
+
+## Regiões da campanha
+
+A campanha mantém cinco territórios planejados: Cidade Velha de Santa Bruma, Distrito Neon de Vesper, Jardins de Cinza, Complexo Ferro-Negro e Território do Véu. A arquitetura de dados e os conteúdos narrativos existentes continuam sendo referência para a migração. Os mapas Godot atuais são greybox/procedurais e ainda não foram portados como mapas Unreal.
+
+## Personagens e câmeras
+
+As três classes são Humano, Vampiro e Lobisomem. A mesma entidade lógica e ficha sustentam as duas câmeras. A câmera em primeira pessoa pode ter braços/itens de apresentação próprios, mas não cria personagem, inventário ou estado paralelo.
+
+## Estado de produção
+
+- [x] Direção visual Unreal 5.9 definida.
+- [x] Estrutura inicial de projeto e C++ criada.
+- [x] Câmeras e núcleo inicial de gameplay implementados em código C++.
+- [ ] Projeto aberto e compilado no Unreal Editor 5.9.
+- [ ] Mapa Unreal de Santa Bruma com kit modular e materiais artísticos.
+- [ ] Modelos esqueléticos, rigs, animações e VFX de produção.
+- [ ] Captura do runtime aprovada pela direção de arte.
+- [ ] Benchmark no hardware mínimo.
+
+O protótipo Godot 4.8 em `game/` é legado e permanece apenas como referência temporária; veja `docs/production/UNREAL-MIGRATION-PLAN.md`.

@@ -1,0 +1,64 @@
+name: Unreal Engine 5.9 Native Build
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "Unreal/**"
+      - ".github/workflows/unreal-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-build:
+    name: Compile Unreal Editor and Game targets
+    if: ${{ vars.VAMPIRE_UNREAL_RUNNER_ENABLED == 'true' }}
+    runs-on: [self-hosted, Windows, X64, unreal-5.9]
+    timeout-minutes: 45
+    env:
+      UE_ROOT: ${{ vars.UNREAL_ENGINE_5_9_ROOT }}
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Verify installed Unreal Engine and project
+        shell: pwsh
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:UE_ROOT)) {
+            throw "Set repository variable UNREAL_ENGINE_5_9_ROOT to the installed Unreal Engine 5.9 directory."
+          }
+          $buildScript = Join-Path $env:UE_ROOT "Engine\Build\BatchFiles\Build.bat"
+          $project = Join-Path $env:GITHUB_WORKSPACE "Unreal\VampireDarkWorld.uproject"
+          if (-not (Test-Path -LiteralPath $buildScript -PathType Leaf)) {
+            throw "Unreal Build.bat not found under UE_ROOT."
+          }
+          if (-not (Test-Path -LiteralPath $project -PathType Leaf)) {
+            throw "VampireDarkWorld.uproject not found."
+          }
+          $engineVersionFile = Join-Path $env:UE_ROOT "Engine\Build\Build.version"
+          if (-not (Test-Path -LiteralPath $engineVersionFile -PathType Leaf)) {
+            throw "Unreal Build.version not found."
+          }
+          $version = Get-Content -Raw -LiteralPath $engineVersionFile | ConvertFrom-Json
+          if ($version.MajorVersion -ne 5 -or $version.MinorVersion -ne 9) {
+            throw "Expected Unreal Engine 5.9, found $($version.MajorVersion).$($version.MinorVersion)."
+          }
+          Write-Host "Verified Unreal Engine $($version.MajorVersion).$($version.MinorVersion).$($version.PatchVersion)."
+
+      - name: Compile Editor target
+        shell: pwsh
+        run: |
+          $buildScript = Join-Path $env:UE_ROOT "Engine\Build\BatchFiles\Build.bat"
+          $project = Join-Path $env:GITHUB_WORKSPACE "Unreal\VampireDarkWorld.uproject"
+          & $buildScript "VampireDarkWorldEditor" "Win64" "Development" "-Project=$project" "-WaitMutex" "-NoHotReloadFromIDE"
+          if ($LASTEXITCODE -ne 0) { throw "Unreal Editor target build failed: $LASTEXITCODE" }
+
+      - name: Compile Game target
+        shell: pwsh
+        run: |
+          $buildScript = Join-Path $env:UE_ROOT "Engine\Build\BatchFiles\Build.bat"
+          $project = Join-Path $env:GITHUB_WORKSPACE "Unreal\VampireDarkWorld.uproject"
+          & $buildScript "VampireDarkWorld" "Win64" "Development" "-Project=$project" "-WaitMutex" "-NoHotReloadFromIDE"
+          if ($LASTEXITCODE -ne 0) { throw "Unreal Game target build failed: $LASTEXITCODE" }

@@ -1,19 +1,32 @@
-# Processo de release
+# Processo de release — Unreal Engine 5.9
 
-1. Confirmar escopo e milestone da release.
+1. Confirmar escopo, milestone e versão.
 2. Conferir CI no commit exato.
-3. Revisar alterações, dependências e licenças de assets.
-4. Executar homologação funcional e testes de regressão.
-5. Gerar build reproduzível e registrar plataforma, versão e SHA.
-6. Preparar notas de release, limitações conhecidas e procedimento de rollback.
-7. Publicar somente após autorização explícita da direção do projeto.
+3. Compilar os targets Editor e Game em runner Windows com Unreal Engine 5.9.
+4. Revisar alterações, dependências, procedência e licenças de assets/plugins.
+5. Executar testes C++/Automation e smoke tests no runtime.
+6. Homologar gameplay, controles, acessibilidade e visual em hardware-alvo.
+7. Gerar pacote Windows reproduzível e registrar versão completa da engine, commit, tree SHA e checksums.
+8. Preparar notas de release, limitações conhecidas e rollback.
+9. Publicar somente após revisão independente, gate de direitos/licenças e autorização explícita.
 
-## Builds de teste
+## Build Unreal
 
-O Playtest 0.1.0 é a prova técnica de duas câmeras/movimento. O Playtest 0.2.0 é uma fatia vertical single-player com combate, classes, IA inicial, missão, XP, ficha e save/load local.
+A workflow `.github/workflows/unreal-build.yml` compila `VampireDarkWorldEditor` e `VampireDarkWorld` quando existe runner self-hosted Windows com label `unreal-5.9` e a variável `VAMPIRE_UNREAL_RUNNER_ENABLED=true`. Configure `UNREAL_ENGINE_5_9_ROOT` com a instalação autorizada do engine. Sem esse runner, a etapa fica ignorada; a CI não declara compilação aprovada.
 
-A branch `feat/vertical-slice-0.2.0` aciona `.github/workflows/playtest-build.yml`. O workflow executa validação Node.js, importação Godot 4.8.0, smoke de câmeras, gameplay, IA, HUD, missão, save/load, boot e ENet local. Exporta o cliente Windows e o harness Linux; no runner Linux, o binário servidor exportado é iniciado com dois clientes simultâneos. Em seguida, um job `windows-latest` baixa o artefato Windows daquela execução, valida commit de origem, branch, tree SHA e checksums e executa os testes headless de câmera, gameplay e boot dentro do executável exportado.
+A workflow não empacota ainda um jogo final: mapa, assets, Blueprint de apresentação, UMG, campanha e homologação continuam pendentes.
 
-Os artefatos são retidos por 30 dias. O manifesto registra versão, commit de build, commit de origem, tree SHA, branch, engine e os checksums SHA-256. A build permanece debug e não assinada. O runner Windows prova execução do binário em ambiente Windows automatizado, mas não substitui inspeção gráfica, controles com usuário real, teste no hardware final nem benchmark. Não publicar como release de produção nem promover tag sem homologação funcional, revisão independente, verificação de direitos e autorização explícita.
+## Builds legadas
 
-O preset `game/export_presets.cfg` pode ser versionado e não deve conter credenciais. `.godot/export_credentials.cfg` permanece local.
+Os workflows `Godot Legacy Playtest Build` e `Godot Legacy Prototype Screenshot` podem ser executados manualmente apenas para reproduzir evidências do antigo protótipo Godot. Seus executáveis e screenshots não são release do jogo atual nem evidência da migração Unreal.
+
+## Requisitos para publicar
+
+- engine e toolchain identificados;
+- commit/branch/tree e hashes no manifesto;
+- artefato reproduzível;
+- teste nativo no alvo de distribuição;
+- revisão visual a partir do runtime, não somente do editor;
+- licenças da Unreal e de cada asset/plugin verificadas;
+- binário assinado, política de atualização e rollback aprovados;
+- autorização explícita para publicação.

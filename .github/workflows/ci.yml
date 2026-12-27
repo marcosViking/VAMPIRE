@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Repository and Godot validation
+    name: Unreal source checks and legacy Godot regression
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -29,22 +29,24 @@ jobs:
           package-manager-cache: false
       - name: Validate repository structure and policies
         run: npm run validate
+      - name: Validate Unreal 5.9 source contract (not a compiler test)
+        run: npm run validate:unreal
       - name: Run foundation tests
         run: npm test
-      - name: Setup Godot 4.8
+      - name: Setup legacy Godot 4.8 regression runtime
         uses: chickensoft-games/setup-godot@ac93246ea68518a384c1c280a496e5989341f2f6
         with:
           version: 4.8.0
           use-dotnet: false
           include-templates: false
-      - name: Verify pinned Godot version and import project
+      - name: Verify legacy Godot project and import
         run: |
           test "$(cat game/.godot-version)" = "4.8.0"
           GODOT_VERSION="$(godot --version)"
           echo "$GODOT_VERSION"
           case "$GODOT_VERSION" in 4.8.*) ;; *) echo "Expected Godot 4.8, got $GODOT_VERSION"; exit 1 ;; esac
           godot --headless --editor --path game --quit
-      - name: Run dual-camera and movement smoke test
+      - name: Run legacy dual-camera and movement regression
         run: godot --headless --path game --script res://tests/dual_camera_smoke_test.gd
       - name: Run gameplay vertical slice smoke test
         run: godot --headless --path game --script res://tests/gameplay_vertical_slice_test.gd

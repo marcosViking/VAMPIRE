@@ -3,10 +3,33 @@ import path from "node:path";
 
 const requiredFiles = [
   "README.md",
+  "Unreal/VampireDarkWorld.uproject",
+  "Unreal/README.md",
+  "Unreal/Source/VampireDarkWorld/VampireDarkWorld.Build.cs",
+  "Unreal/Source/VampireDarkWorld/Public/VDWCharacter.h",
+  "Unreal/Source/VampireDarkWorld/Private/VDWCharacter.cpp",
+  "Unreal/Source/VampireDarkWorld/Public/VDWEnemyCharacter.h",
+  "Unreal/Source/VampireDarkWorld/Private/VDWEnemyCharacter.cpp",
+  "Unreal/Source/VampireDarkWorld/Public/VDWCharacterSaveGame.h",
+  "Unreal/Source/VampireDarkWorld/Private/VDWCharacterSaveGame.cpp",
+  "Unreal/Source/VampireDarkWorld/Private/VampireDarkWorld.cpp",
+  "Unreal/Source/VampireDarkWorld.Target.cs",
+  "Unreal/Source/VampireDarkWorldEditor.Target.cs",
+  "Unreal/Source/VampireDarkWorld/Public/VDWGameMode.h",
+  "Unreal/Source/VampireDarkWorld/Private/VDWGameMode.cpp",
+  "Unreal/Config/DefaultEngine.ini",
+  "Unreal/Config/DefaultInput.ini",
+  "Unreal/Config/DefaultGame.ini",
+  "Unreal/Content/README.md",
+  "docs/assets/ASSET-REGISTER.md",
+  "docs/production/UNREAL-MIGRATION-PLAN.md",
+  "scripts/validate-unreal-project.mjs",
+  "tests/unreal-project.test.mjs",
   "CONTRIBUTING.md",
   "SECURITY.md",
   "package.json",
   ".github/workflows/ci.yml",
+  ".github/workflows/unreal-build.yml",
   ".github/workflows/playtest-build.yml",
   ".github/pull_request_template.md",
   "docs/product/vision.md",
@@ -36,6 +59,7 @@ const requiredFiles = [
   "game/tests/campaign_system_test.gd",
   "scripts/build-playtest.sh",
   "scripts/run_dedicated_server_smoke.sh",
+  "THIRD_PARTY_NOTICES/UNREAL_ENGINE.txt",
   "THIRD_PARTY_NOTICES/GODOT_LICENSE.txt",
   "THIRD_PARTY_NOTICES/GODOT_COPYRIGHT.txt",
   "tests/narrative-governance.test.mjs",
@@ -46,7 +70,7 @@ const requiredFiles = [
 ];
 
 const requiredDirectories = [
-  ".github", "assets", "backend", "config", "docs",
+  ".github", "assets", "backend", "config", "docs", "docs/assets", "Unreal", "Unreal/Config", "Unreal/Content", "Unreal/Source", "Unreal/Source/VampireDarkWorld", "Unreal/Source/VampireDarkWorld/Public", "Unreal/Source/VampireDarkWorld/Private",
   "docs/playtesting", "docs/campaign", "game", "scripts", "tests",
   "tools", "THIRD_PARTY_NOTICES"
 ];

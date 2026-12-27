@@ -1,14 +1,6 @@
-name: Playtest Build
+name: Godot Legacy Playtest Build
 
 on:
-  push:
-    branches:
-      - feat/vertical-slice-0.2.0
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-    branches:
-      - release/playtest-0.1.0
-      - feat/vertical-slice-0.2.0
   workflow_dispatch:
 
 permissions:

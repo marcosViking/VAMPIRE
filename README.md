@@ -1,74 +1,77 @@
 # VAMPIRE — DARK WORLD
 
-Repositório de produção do **VAMPIRE — DARK WORLD**, um RPG de ação e horror sobrenatural 3D. **V5 é a referência canônica interna somente para o domínio Vampiro**; o conteúdo narrativo, as regras de ação em tempo real, a interface e os assets produzidos pelo projeto são originais.
+Repositório de produção do **VAMPIRE — DARK WORLD**, um RPG de ação e horror sobrenatural 3D. **Unreal Engine 5.9 é a engine oficial**, conforme ADR-0001. V5 é a referência canônica interna somente para o domínio Vampiro; narrativa, regras em tempo real, interface e assets desenvolvidos para o jogo são originais.
 
-> A decisão editorial está registrada na ADR-0002. Ela não declara licença, parceria ou afiliação oficial. Direitos de marcas, cenário e demais elementos de terceiros continuam sujeitos a avaliação antes de qualquer distribuição.
+> A decisão editorial está registrada na ADR-0002. Ela não declara licença, parceria ou afiliação oficial. Direitos de marcas, cenário e elementos de terceiros continuam sujeitos a avaliação antes de distribuição.
 
 ## Identidade do jogo
 
-O projeto possui três classes com regras próprias:
-- **Humanos:** armas, equipamentos e competências originais do VAMPIRE.
+Três classes com regras e identidade próprias:
+- **Humanos:** armas, equipamentos e competências originais.
 - **Vampiros:** capacidades sobrenaturais; V5 é baseline interna de pesquisa, com adaptação de ação em tempo real original.
-- **Lobisomens:** poderes e transformação de um sistema original; V5 não fornece suas regras.
+- **Lobisomens:** poderes e transformação de um sistema original.
 
-O jogador usa duas perspectivas no mesmo personagem e mundo:
-- Câmera isométrica/aérea.
-- Câmera em primeira pessoa.
+O mesmo personagem alterna entre câmera isométrica/aérea ortográfica e câmera em primeira pessoa. Classe e perspectiva são independentes: a troca de câmera não cria ficha, inventário, posição ou progressão paralelos.
 
-Classe e câmera são escolhas independentes. Alternar perspectivas não cria personagem, ficha, inventário ou progressão paralelos.
+## Engine e projeto
 
-## Playtest 0.2.0 — primeira fatia vertical
+- **Engine oficial:** Unreal Engine 5.9.
+- **Projeto:** `Unreal/VampireDarkWorld.uproject`.
+- **Runtime:** C++ para domínio, estado e sistemas de gameplay; Blueprints para composição, apresentação, UI e conteúdo.
+- **Renderização desktop:** Deferred com Lumen, Nanite e Virtual Shadow Maps quando o hardware permitir; criar perfis escaláveis e fallback.
+- **Assets:** modelos, rigs, animações, materiais, ambientes e VFX originais ou licenciados, com procedência registrada.
+- **Godot 4.8:** protótipo legado em `game/`, congelado como fonte temporária de comportamento/testes. Não recebe novas funcionalidades e não é o runtime oficial.
 
-A branch `feat/vertical-slice-0.2.0` prepara a versão experimental Windows x86_64. A fatia vertical inclui:
-- perfil/atributos e recurso próprios para as três classes;
-- ataque básico e uma habilidade ativa original por classe;
-- três Sentinelas Corrompidas com perseguição, ataque, vida e morte;
-- missão local de eliminação, XP e evolução de nível;
-- HUD e ficha com vida, recurso, XP e atributos;
-- save/load local versionado;
-- duas câmeras no mesmo personagem lógico.
+## Estado técnico da migração
 
-Humano usa Disparo Tático; Vampiro usa Toque Predatório; Lobisomem usa Ruptura Feral. O objetivo de teste é derrotar os três inimigos e salvar/retomar o personagem.
+O projeto Unreal já contém:
+- módulo C++ e targets Game/Editor;
+- `AVDWGameMode` e `AVDWCharacter` com as duas câmeras no mesmo Pawn;
+- perfis de Humano, Vampiro e Lobisomem, atributos, saúde, recursos e regeneração;
+- ataque básico, habilidades iniciais por classe, custos, cooldowns e forma feral;
+- inimigo com perseguição simples, ataque, dano, morte e XP;
+- progressão de nível e save/load local versionado.
 
-A build é uma versão experimental de gameplay, não uma demo comercial nem multiplayer de produção. Ainda faltam modelos/rigs/animações/áudio finais, inventário/equipamentos, narrativa e mapas completos, IA avançada, servidor dedicado/contas/matchmaking, benchmark e homologação em hardware. Veja o [guia Playtest 0.2.0](docs/playtesting/PLAYTEST-0.2.0.md).
+**Limite importante:** esses sistemas foram portados em código-fonte, mas ainda não foram compilados no UnrealBuildTool nem homologados em runtime Unreal. Ainda faltam mapa Unreal, Blueprint de apresentação, meshes esqueléticas, rigs/animações, UMG, VFX finais, campanha portável e captura gráfica do runtime. Consulte [Plano de migração](docs/production/UNREAL-MIGRATION-PLAN.md).
 
-## Campanha — cinco territórios
+## Direção visual
 
-A linha de campanha em `feat/campaign-five-maps` adiciona cinco capítulos, cinco regiões greybox e quinze missões. Cada capítulo termina com um confronto de chefe baseado no arquétipo de Sentinela escalonado. A conclusão é salva separadamente em `user://saves/campaign.cfg`; pressione ENTER após cumprir o objetivo para carregar a missão seguinte. O conteúdo atual é um loop de combate/eliminação e os mapas usam geometria procedural temporária, não arte final. Consulte [Campanha dos Cinco Territórios](docs/campaign/CAMPAIGN-15-MISSIONS.md).
-
-## Criação de personagem
-
-A criação completa seguirá ficha original organizada no formato Storyteller: conceito, atributos, habilidades, antecedentes, vantagens/defeitos, aparência, história e seções por classe. O painel de ficha 0.2.0 é um status funcional inicial, não o criador completo.
-
-Consulte:
-- docs/narrative/universe-and-classes.md
-- docs/narrative/character-creation-storyteller.md
-- docs/narrative/source-and-edition-governance.md
-- docs/decisions/ADR-0002-narrative-baseline.md
-
-## Princípios de engenharia
-
-- **Engine oficial:** Godot Engine 4.8, registrada na ADR-0001.
-- **Conteúdo original:** narrativa, personagens, diálogos, missões, locais, regras e assets criados pelo projeto.
-- **Domínio separado:** V5 é referência interna somente para Vampiros; Humanos e Lobisomens usam sistemas originais.
-- **Uma ficha, duas câmeras:** perspectiva não cria personagens ou estados paralelos.
-- **Multiplayer seguro:** o servidor deve validar dano, recursos, inventário, progressão e estado persistente; a fatia 0.2.0 ainda é single-player local.
-- **Evidência antes de conclusão:** distinguir especificado, implementado, testado e homologado.
+A meta é um RPG gótico de alta qualidade: kits arquitetônicos modulares, materiais PBR, iluminação narrativa, névoa, interiores, personagens rigados, animações e Niagara. Lumen/Nanite/PCG são ferramentas, não substitutos de direção de arte nem de assets finais. A proposta visual procedural Godot da PR #8 não integra esta migração: ela não foi aprovada como direção visual final e permanece fora da branch limpa Unreal.
 
 ## Desenvolvimento
 
-Requisitos: Node.js 22 ou superior e Godot Engine 4.8.0.
+Requisitos de referência:
+- Unreal Engine 5.9;
+- Windows compatível com UE 5.9;
+- Visual Studio 2022 17.14+ ou Visual Studio 2026 18.0+, com toolchain MSVC/Windows SDK compatível, ou Rider;
+- Node.js 22+ para validação e testes do repositório.
 
-    npm run validate
-    npm test
-    godot --editor --path game
-    godot --path game
+Abrir `Unreal/VampireDarkWorld.uproject` pelo Unreal Editor 5.9. Para compilar manualmente, use os targets `VampireDarkWorldEditor` e `VampireDarkWorld` em Win64/Development.
 
-Testes headless:
-    godot --headless --path game --script res://tests/dual_camera_smoke_test.gd
-    godot --headless --path game --script res://tests/gameplay_vertical_slice_test.gd
-    bash game/tests/run_network_smoke.sh
+Validação local:
+```bash
+npm ci
+npm run validate
+npm run validate:unreal
+npm test
+```
 
-A CI executa validação estrutural, testes Node, importação Godot, smoke de câmera/movimento, smoke de gameplay, boot da cena e prova local ENet.
+A CI comum valida metadados/contratos de fonte e regressões do protótipo Godot. A compilação nativa Unreal é um job separado que exige runner Windows self-hosted com Unreal 5.9 instalado/licenciado. Sem essa máquina, não declarar build Unreal aprovada.
 
-Consulte docs/production/roadmap.md, docs/production/PR-001.md, docs/production/PR-002.md, docs/production/PR-003.md e CONTRIBUTING.md.
+## Diretrizes de engenharia
+
+- uma entidade de personagem, uma ficha e duas câmeras;
+- separação entre domínio, apresentação, UI e persistência;
+- dano, custo, cooldown, progressão e estado não dependem de animação/VFX;
+- C++ para sistemas centrais; Blueprints para composição e conteúdo;
+- autoridade de servidor para dano, recursos, inventário, progressão e estado persistente quando multiplayer for iniciado;
+- evidência antes de conclusão: especificado, implementado, compilado, testado e homologado são estados diferentes.
+
+Consulte:
+- `docs/decisions/ADR-0001-engine-selection.md`
+- `docs/decisions/ADR-0002-narrative-baseline.md`
+- `docs/architecture/system-overview.md`
+- `docs/production/UNREAL-MIGRATION-PLAN.md`
+- `docs/production/roadmap.md`
+- `docs/visual/art-direction.md`
+- `docs/assets/ASSET-REGISTER.md`

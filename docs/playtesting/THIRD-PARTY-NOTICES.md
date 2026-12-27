@@ -1,4 +1,6 @@
-# Avisos de terceiros — Playtest 0.1.0
+# Avisos de terceiros — protótipo legado
+
+**Este arquivo cobre somente o protótipo Godot em `game/`.** A engine oficial do jogo é Unreal Engine 5.9; consulte `THIRD_PARTY_NOTICES/UNREAL_ENGINE.txt` e a ADR-0001 para os termos da engine atual.
 
 ## Godot Engine 4.8.0
 

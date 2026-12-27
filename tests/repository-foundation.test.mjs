@@ -23,7 +23,7 @@ test("metadados identificam VAMPIRE e validam a engine aprovada", async () => {
   const adr = await readFile("docs/decisions/ADR-0001-engine-selection.md", "utf8");
   assert.equal(pkg.name, "vampire-dark-world");
   assert.match(adr, /Status:\*\* Aceita/i);
-  assert.match(adr, /Godot Engine 4\.8 é a engine oficial do VAMPIRE/i);
+  assert.match(adr, /Unreal Engine 5\.9 passa a ser a engine oficial/i);
 });
 
 test("arquivo de ambiente de exemplo não contém credenciais", async () => {

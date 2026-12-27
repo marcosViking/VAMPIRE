@@ -32,3 +32,12 @@ Use mensagens curtas e consistentes, preferencialmente Conventional Commits: fea
 - Mudanças multiplayer consideram autoridade do servidor e validação de entradas.
 
 CI verde não substitui revisão de código nem homologação funcional.
+
+## VAMPIRE — DARK WORLD / Unreal Engine 5.9
+
+- O cliente oficial fica em `Unreal/VampireDarkWorld.uproject`.
+- Código central de runtime deve ser C++ tipado e testável; Blueprints são usados para composição, UI, VFX e conteúdo.
+- Não introduzir assets sem procedência/licença no registro `docs/assets/ASSET-REGISTER.md`.
+- `game/` é o protótipo Godot legado: não adicionar novas funcionalidades nele.
+- Antes de declarar uma alteração Unreal pronta, execute `npm run validate`, `npm run validate:unreal`, `npm test` e compile Editor/Game no Unreal Engine 5.9 quando o runner nativo estiver disponível.
+- A validação estática de arquivos não substitui a compilação UHT/UBT ou a execução real no Editor.
