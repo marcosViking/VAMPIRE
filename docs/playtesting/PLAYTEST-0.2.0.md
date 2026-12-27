@@ -75,7 +75,7 @@ O arquivo local fica em `user://saves/character.cfg`. O formato contém versão 
 ## Limitações conhecidas
 
 - Uma única arena de teste e uma missão curta; os cinco mapas planejados não estão implementados.
-- As representações de classe e sentinela são meshes procedurais temporárias, sem rigs, roupas, animações ou VFX finais.
+- As representações de classe e sentinela são meshes procedurais temporárias; o corpo usa apenas balanço procedural de braços/pernas, sem Skeleton3D, rigs, ciclos de animação, roupas ou VFX finais.
 - O Disparo Tático seleciona automaticamente o alvo mais próximo; não existe arma 3D, projétil ou mira final.
 - O combate ainda não inclui esquiva, bloqueio, dano por tipo, estados complexos, chefes ou equilíbrio final.
 - A ficha é um painel de status funcional; não é ainda o criador completo de personagem no formato Storyteller.
