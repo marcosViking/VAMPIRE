@@ -77,7 +77,7 @@ jobs:
         run: bash scripts/build-playtest.sh "$GITHUB_WORKSPACE/dist"
 
       - name: Upload Windows playtest artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: VAMPIRE-playtest-0.2.0-${{ github.sha }}
           path: dist/VAMPIRE-DARK-WORLD-0.2.0-playtest.1-Windows-x86_64.zip
@@ -85,9 +85,75 @@ jobs:
           retention-days: 30
 
       - name: Upload Linux dedicated-server smoke artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: VAMPIRE-server-playtest-0.2.0-${{ github.sha }}
           path: dist/dedicated-server/VAMPIRE-DARK-WORLD-0.2.0-playtest.1-Dedicated-Server-Linux-x86_64.zip
           if-no-files-found: error
           retention-days: 30
+
+  windows-runtime-smoke:
+    name: Run exported game on Windows
+    needs: test-and-export
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      VAMPIRE_EXPECTED_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+      VAMPIRE_EXPECTED_BRANCH: ${{ github.head_ref || github.ref_name }}
+    steps:
+      - name: Download the Windows build from this run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: VAMPIRE-playtest-0.2.0-${{ github.sha }}
+          path: ${{ runner.temp }}\\vampire-download
+
+      - name: Verify manifest and checksums, then run native Windows smoke tests
+        shell: pwsh
+        run: |
+          $downloadDir = Join-Path $env:RUNNER_TEMP "vampire-download"
+          $outerZip = @(Get-ChildItem -LiteralPath $downloadDir -Filter "*.zip" -File)
+          if ($outerZip.Count -ne 1) { throw "Expected exactly one downloaded artifact archive." }
+
+          $outerDir = Join-Path $env:RUNNER_TEMP "vampire-outer"
+          $payloadDir = Join-Path $env:RUNNER_TEMP "vampire-payload"
+          Expand-Archive -LiteralPath $outerZip[0].FullName -DestinationPath $outerDir -Force
+
+          $innerZip = @(Get-ChildItem -LiteralPath $outerDir -Filter "*.zip" -File)
+          if ($innerZip.Count -ne 1) { throw "Expected exactly one packaged Windows ZIP." }
+          Expand-Archive -LiteralPath $innerZip[0].FullName -DestinationPath $payloadDir -Force
+
+          $manifestPath = Join-Path $payloadDir "BUILD-INFO.txt"
+          $manifest = @{}
+          foreach ($line in Get-Content -LiteralPath $manifestPath) {
+            if ($line -match "^([^=]+)=(.*)$") { $manifest[$Matches[1]] = $Matches[2] }
+          }
+
+          if ($manifest["playtest_version"] -ne "0.2.0-playtest.1") { throw "Unexpected playtest version." }
+          if ($manifest["platform"] -ne "Windows x86_64") { throw "Artifact is not a Windows x86_64 build." }
+          if ($manifest["source_commit"] -ne $env:VAMPIRE_EXPECTED_SOURCE_COMMIT) { throw "Source commit does not match this workflow event." }
+          if ($manifest["branch"] -ne $env:VAMPIRE_EXPECTED_BRANCH) { throw "Branch provenance does not match this workflow event." }
+          if ($manifest["tree"] -notmatch "^[0-9a-f]{40}$") { throw "Missing or invalid Git tree hash." }
+
+          foreach ($line in Get-Content -LiteralPath (Join-Path $payloadDir "SHA256SUMS.txt")) {
+            if ($line -notmatch "^([0-9a-fA-F]{64})\\s+(.+)$") { throw "Invalid checksum entry: $line" }
+            $expected = $Matches[1].ToLowerInvariant()
+            $relativePath = $Matches[2]
+            $filePath = Join-Path $payloadDir $relativePath
+            if (-not (Test-Path -LiteralPath $filePath -PathType Leaf)) { throw "Missing packaged file: $relativePath" }
+            $actual = (Get-FileHash -LiteralPath $filePath -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($actual -ne $expected) { throw "Checksum mismatch: $relativePath" }
+          }
+
+          $gameExe = Join-Path $payloadDir "VAMPIRE-DARK-WORLD-0.2.0-playtest.1-Windows-x86_64.exe"
+          if (-not (Test-Path -LiteralPath $gameExe -PathType Leaf)) { throw "Windows game executable not found." }
+
+          & $gameExe --headless --script res://tests/dual_camera_smoke_test.gd
+          if ($LASTEXITCODE -ne 0) { throw "Exported Windows dual-camera smoke test failed with exit code $LASTEXITCODE." }
+
+          & $gameExe --headless --script res://tests/gameplay_vertical_slice_test.gd
+          if ($LASTEXITCODE -ne 0) { throw "Exported Windows gameplay smoke test failed with exit code $LASTEXITCODE." }
+
+          & $gameExe --headless --quit-after 8
+          if ($LASTEXITCODE -ne 0) { throw "Exported Windows main-scene boot failed with exit code $LASTEXITCODE." }
+
+          Write-Host "PASS: exported Windows binary, provenance, checksums, camera, gameplay and main-scene boot."
