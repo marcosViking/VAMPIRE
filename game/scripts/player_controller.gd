@@ -125,6 +125,7 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_alive:
 		velocity = Vector3.ZERO
+		visual_root.call("set_animation_speed", 0.0)
 		return
 
 	if Input.is_action_just_pressed("attack"):
@@ -152,6 +153,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity
 
 	move_and_slide()
+	visual_root.call("set_animation_speed", Vector2(velocity.x, velocity.z).length())
 	# O pivô isométrico acompanha a posição sem herdar o yaw do corpo.
 	isometric_pivot.global_position = global_position + Vector3(0.0, 1.45, 0.0)
 
