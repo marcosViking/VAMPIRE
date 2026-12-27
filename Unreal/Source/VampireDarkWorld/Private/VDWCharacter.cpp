@@ -1,0 +1,756 @@
+#include "VDWCharacter.h"
+
+#include "Camera/CameraComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/InputComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/Controller.h"
+#include "GameFramework/PlayerController.h"
+#include "GameFramework/SpringArmComponent.h"
+#include "InputCoreTypes.h"
+#include "Kismet/GameplayStatics.h"
+#include "Math/RotationMatrix.h"
+#include "Components/SceneComponent.h"
+#include "CollisionQueryParams.h"
+#include "CollisionShape.h"
+#include "Engine/OverlapResult.h"
+#include "Engine/World.h"
+#include "VDWEnemyCharacter.h"
+#include "VDWCharacterSaveGame.h"
+
+AVDWCharacter::AVDWCharacter()
+{
+    PrimaryActorTick.bCanEverTick = true;
+
+    bUseControllerRotationPitch = false;
+    bUseControllerRotationYaw = false;
+    bUseControllerRotationRoll = false;
+
+    GetCharacterMovement()->bOrientRotationToMovement = true;
+    GetCharacterMovement()->RotationRate = FRotator(0.0f, 540.0f, 0.0f);
+    GetCharacterMovement()->MaxWalkSpeed = 420.0f;
+    GetCharacterMovement()->BrakingDecelerationWalking = 1800.0f;
+
+    IsometricBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("IsometricBoom"));
+    IsometricBoom->SetupAttachment(GetRootComponent());
+    IsometricBoom->TargetArmLength = 1450.0f;
+    IsometricBoom->SetUsingAbsoluteRotation(true);
+    IsometricBoom->SetWorldRotation(FRotator(-52.0f, 0.0f, 0.0f));
+    IsometricBoom->bDoCollisionTest = true;
+    IsometricBoom->bEnableCameraLag = true;
+    IsometricBoom->CameraLagSpeed = 8.0f;
+
+    IsometricCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("IsometricCamera"));
+    IsometricCamera->SetupAttachment(IsometricBoom, USpringArmComponent::SocketName);
+    IsometricCamera->ProjectionMode = ECameraProjectionMode::Orthographic;
+    IsometricCamera->OrthoWidth = 2200.0f;
+    IsometricCamera->bAutoActivate = true;
+
+    FirstPersonPivot = CreateDefaultSubobject<USceneComponent>(TEXT("FirstPersonPivot"));
+    FirstPersonPivot->SetupAttachment(GetRootComponent());
+    FirstPersonPivot->SetRelativeLocation(FVector(0.0f, 0.0f, 66.0f));
+
+    FirstPersonCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FirstPersonCamera"));
+    FirstPersonCamera->SetupAttachment(FirstPersonPivot);
+    FirstPersonCamera->SetRelativeLocation(FVector::ZeroVector);
+    FirstPersonCamera->SetRelativeRotation(FRotator::ZeroRotator);
+    FirstPersonCamera->FieldOfView = 88.0f;
+    FirstPersonCamera->bAutoActivate = false;
+
+    ApplyClassProfile(true, false);
+}
+
+void AVDWCharacter::BeginPlay()
+{
+    Super::BeginPlay();
+    SetCameraMode(CameraMode);
+    BP_OnCharacterClassChanged(CharacterClass);
+    BP_OnHealthChanged(Health, MaxHealth);
+    BP_OnResourceChanged(Resource, MaxResource, ResourceName);
+    BP_OnExperienceChanged(Experience, Level);
+}
+
+void AVDWCharacter::Tick(float DeltaSeconds)
+{
+    Super::Tick(DeltaSeconds);
+
+    AttackCooldownRemaining = FMath::Max(0.0f, AttackCooldownRemaining - DeltaSeconds);
+    AbilityCooldownRemaining = FMath::Max(0.0f, AbilityCooldownRemaining - DeltaSeconds);
+
+    if (!bIsAlive)
+    {
+        return;
+    }
+
+    if (bIsFeralForm)
+    {
+        FeralTimeRemaining = FMath::Max(0.0f, FeralTimeRemaining - DeltaSeconds);
+        if (FeralTimeRemaining <= 0.0f)
+        {
+            bIsFeralForm = false;
+            GetCharacterMovement()->MaxWalkSpeed = 420.0f;
+            BP_OnCombatMessage(NSLOCTEXT("VAMPIRE", "FeralEnded", "A forma feral terminou."));
+        }
+    }
+    else
+    {
+        Resource = FMath::Min(MaxResource, Resource + ActiveProfile.ResourceRegen * DeltaSeconds);
+        BP_OnResourceChanged(Resource, MaxResource, ResourceName);
+    }
+}
+
+void AVDWCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+{
+    Super::SetupPlayerInputComponent(PlayerInputComponent);
+    check(PlayerInputComponent);
+
+    PlayerInputComponent->BindAxis(TEXT("MoveForward"), this, &AVDWCharacter::MoveForward);
+    PlayerInputComponent->BindAxis(TEXT("MoveRight"), this, &AVDWCharacter::MoveRight);
+    PlayerInputComponent->BindAxis(TEXT("Turn"), this, &AVDWCharacter::Turn);
+    PlayerInputComponent->BindAxis(TEXT("LookUp"), this, &AVDWCharacter::LookUp);
+
+    PlayerInputComponent->BindAction(TEXT("Jump"), IE_Pressed, this, &AVDWCharacter::HandleJumpPressed);
+    PlayerInputComponent->BindAction(TEXT("ToggleCamera"), IE_Pressed, this, &AVDWCharacter::ToggleCamera);
+    PlayerInputComponent->BindAction(TEXT("SelectHuman"), IE_Pressed, this, &AVDWCharacter::SelectHuman);
+    PlayerInputComponent->BindAction(TEXT("SelectVampire"), IE_Pressed, this, &AVDWCharacter::SelectVampire);
+    PlayerInputComponent->BindAction(TEXT("SelectWerewolf"), IE_Pressed, this, &AVDWCharacter::SelectWerewolf);
+    PlayerInputComponent->BindAction(TEXT("BasicAttack"), IE_Pressed, this, &AVDWCharacter::RequestBasicAttack);
+    PlayerInputComponent->BindAction(TEXT("ClassAbility"), IE_Pressed, this, &AVDWCharacter::RequestClassAbility);
+}
+
+void AVDWCharacter::SetCameraMode(EVDWCameraMode NewMode)
+{
+    CameraMode = NewMode;
+    const bool bUseFirstPerson = CameraMode == EVDWCameraMode::FirstPerson;
+
+    IsometricCamera->SetActive(!bUseFirstPerson);
+    FirstPersonCamera->SetActive(bUseFirstPerson);
+    GetMesh()->SetOwnerNoSee(bUseFirstPerson);
+
+    bUseControllerRotationPitch = false;
+    bUseControllerRotationYaw = bUseFirstPerson;
+    GetCharacterMovement()->bOrientRotationToMovement = !bUseFirstPerson;
+
+    if (APlayerController* PlayerController = Cast<APlayerController>(GetController()))
+    {
+        PlayerController->SetShowMouseCursor(!bUseFirstPerson);
+        if (bUseFirstPerson)
+        {
+            PlayerController->SetInputMode(FInputModeGameOnly());
+        }
+        else
+        {
+            FInputModeGameAndUI InputMode;
+            InputMode.SetHideCursorDuringCapture(false);
+            InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+            PlayerController->SetInputMode(InputMode);
+        }
+    }
+}
+
+AVDWCharacter::FClassProfile AVDWCharacter::BuildProfile(EVDWCharacterClass ForClass) const
+{
+    FClassProfile Profile;
+
+    switch (ForClass)
+    {
+    case EVDWCharacterClass::Human:
+        Profile.MaxHealth = 115.0f;
+        Profile.MaxResource = 80.0f;
+        Profile.ResourceRegen = 1.5f;
+        Profile.MeleeDamage = 16.0f;
+        Profile.MeleeRange = 210.0f;
+        Profile.MeleeCooldown = 0.55f;
+        Profile.AbilityCost = 25.0f;
+        Profile.AbilityDamage = 38.0f;
+        Profile.AbilityRange = 1800.0f;
+        Profile.AbilityCooldown = 3.0f;
+        Profile.ResourceLabel = NSLOCTEXT("VAMPIRE", "Focus", "Foco");
+        Profile.AbilityLabel = NSLOCTEXT("VAMPIRE", "TacticalShot", "Disparo Tático");
+        Profile.Strength = 8;
+        Profile.Agility = 7;
+        Profile.Endurance = 8;
+        Profile.Intelligence = 6;
+        break;
+
+    case EVDWCharacterClass::Vampire:
+        Profile.MaxHealth = 100.0f;
+        Profile.MaxResource = 100.0f;
+        Profile.ResourceRegen = 0.8f;
+        Profile.MeleeDamage = 18.0f;
+        Profile.MeleeRange = 225.0f;
+        Profile.MeleeCooldown = 0.50f;
+        Profile.AbilityCost = 25.0f;
+        Profile.AbilityDamage = 30.0f;
+        Profile.AbilityRange = 550.0f;
+        Profile.AbilityCooldown = 4.0f;
+        Profile.AbilityHealing = 24.0f;
+        Profile.ResourceLabel = NSLOCTEXT("VAMPIRE", "Blood", "Sangue");
+        Profile.AbilityLabel = NSLOCTEXT("VAMPIRE", "PredatoryTouch", "Toque Predatório");
+        Profile.Strength = 7;
+        Profile.Agility = 9;
+        Profile.Endurance = 6;
+        Profile.Intelligence = 9;
+        break;
+
+    case EVDWCharacterClass::Werewolf:
+        Profile.MaxHealth = 145.0f;
+        Profile.MaxResource = 100.0f;
+        Profile.ResourceRegen = 2.0f;
+        Profile.MeleeDamage = 22.0f;
+        Profile.MeleeRange = 245.0f;
+        Profile.MeleeCooldown = 0.65f;
+        Profile.AbilityCost = 35.0f;
+        Profile.AbilityDamage = 34.0f;
+        Profile.AbilityRange = 475.0f;
+        Profile.AbilityCooldown = 7.0f;
+        Profile.FeralDuration = 8.0f;
+        Profile.FeralDamageMultiplier = 1.6f;
+        Profile.ResourceLabel = NSLOCTEXT("VAMPIRE", "Fury", "Fúria");
+        Profile.AbilityLabel = NSLOCTEXT("VAMPIRE", "FeralRupture", "Ruptura Feral");
+        Profile.Strength = 10;
+        Profile.Agility = 6;
+        Profile.Endurance = 10;
+        Profile.Intelligence = 4;
+        break;
+
+    default:
+        break;
+    }
+
+    const int32 LevelBonus = FMath::Max(0, Level - 1);
+    Profile.MaxHealth += LevelBonus * 10.0f;
+    Profile.MaxResource += LevelBonus * 8.0f;
+    Profile.Strength += LevelBonus;
+    Profile.Agility += LevelBonus;
+    Profile.Endurance += LevelBonus;
+    Profile.Intelligence += LevelBonus;
+    return Profile;
+}
+
+void AVDWCharacter::ApplyClassProfile(bool bRefillVitals, bool bPreserveRatios)
+{
+    const float OldHealthRatio = MaxHealth > 0.0f ? FMath::Clamp(Health / MaxHealth, 0.0f, 1.0f) : 1.0f;
+    const float OldResourceRatio = MaxResource > 0.0f ? FMath::Clamp(Resource / MaxResource, 0.0f, 1.0f) : 1.0f;
+
+    ActiveProfile = BuildProfile(CharacterClass);
+    MaxHealth = ActiveProfile.MaxHealth;
+    MaxResource = ActiveProfile.MaxResource;
+    ResourceName = ActiveProfile.ResourceLabel;
+    AbilityName = ActiveProfile.AbilityLabel;
+    Strength = ActiveProfile.Strength;
+    Agility = ActiveProfile.Agility;
+    Endurance = ActiveProfile.Endurance;
+    Intelligence = ActiveProfile.Intelligence;
+
+    if (bRefillVitals)
+    {
+        Health = MaxHealth;
+        Resource = MaxResource;
+    }
+    else if (bPreserveRatios)
+    {
+        Health = MaxHealth * OldHealthRatio;
+        Resource = MaxResource * OldResourceRatio;
+    }
+    else
+    {
+        Health = FMath::Clamp(Health, 0.0f, MaxHealth);
+        Resource = FMath::Clamp(Resource, 0.0f, MaxResource);
+    }
+
+    BP_OnHealthChanged(Health, MaxHealth);
+    BP_OnResourceChanged(Resource, MaxResource, ResourceName);
+    BP_OnExperienceChanged(Experience, Level);
+}
+
+void AVDWCharacter::SetCharacterClass(EVDWCharacterClass NewClass)
+{
+    if (CharacterClass == NewClass)
+    {
+        return;
+    }
+
+    if (static_cast<uint8>(NewClass) > static_cast<uint8>(EVDWCharacterClass::Werewolf))
+    {
+        return;
+    }
+
+    CharacterClass = NewClass;
+    ApplyClassProfile(false, true);
+    bIsFeralForm = false;
+    FeralTimeRemaining = 0.0f;
+    GetCharacterMovement()->MaxWalkSpeed = 420.0f;
+    BP_OnCharacterClassChanged(CharacterClass);
+
+    const FText ClassLabel = NewClass == EVDWCharacterClass::Human
+        ? NSLOCTEXT("VAMPIRE", "HumanName", "Humano")
+        : (NewClass == EVDWCharacterClass::Vampire
+            ? NSLOCTEXT("VAMPIRE", "VampireName", "Vampiro")
+            : NSLOCTEXT("VAMPIRE", "WerewolfName", "Lobisomem"));
+    BP_OnCombatMessage(FText::Format(NSLOCTEXT("VAMPIRE", "ClassChanged", "Classe alterada: {0}."), ClassLabel));
+}
+
+AVDWEnemyCharacter* AVDWCharacter::FindNearestEnemy(float MaxDistance, bool bRequireForward) const
+{
+    if (!GetWorld())
+    {
+        return nullptr;
+    }
+
+    TArray<FOverlapResult> Overlaps;
+    FCollisionQueryParams QueryParams(SCENE_QUERY_STAT(VdwFindEnemy), false, this);
+    const FVector SearchOrigin = GetActorLocation() + FVector(0.0f, 0.0f, 70.0f);
+    GetWorld()->OverlapMultiByChannel(
+        Overlaps,
+        SearchOrigin,
+        FQuat::Identity,
+        ECC_Pawn,
+        FCollisionShape::MakeSphere(MaxDistance),
+        QueryParams);
+
+    AVDWEnemyCharacter* Nearest = nullptr;
+    float BestDistanceSquared = FMath::Square(MaxDistance);
+    const FVector Forward = GetActorForwardVector();
+
+    for (const FOverlapResult& Overlap : Overlaps)
+    {
+        AVDWEnemyCharacter* Candidate = Cast<AVDWEnemyCharacter>(Overlap.GetActor());
+        if (!IsValid(Candidate) || Candidate->IsDead())
+        {
+            continue;
+        }
+
+        const FVector Offset = Candidate->GetActorLocation() - GetActorLocation();
+        const FVector PlanarOffset(Offset.X, Offset.Y, 0.0f);
+        const float DistanceSquared = PlanarOffset.SizeSquared();
+        if (DistanceSquared > BestDistanceSquared)
+        {
+            continue;
+        }
+
+        if (bRequireForward && DistanceSquared > 1.0f &&
+            FVector::DotProduct(Forward, PlanarOffset.GetSafeNormal()) < 0.0f)
+        {
+            continue;
+        }
+
+        BestDistanceSquared = DistanceSquared;
+        Nearest = Candidate;
+    }
+
+    return Nearest;
+}
+
+TArray<AVDWEnemyCharacter*> AVDWCharacter::FindEnemiesInRadius(float Radius) const
+{
+    TArray<AVDWEnemyCharacter*> Targets;
+    if (!GetWorld())
+    {
+        return Targets;
+    }
+
+    TArray<FOverlapResult> Overlaps;
+    FCollisionQueryParams QueryParams(SCENE_QUERY_STAT(VdwFeralRupture), false, this);
+    const FVector SearchOrigin = GetActorLocation() + FVector(0.0f, 0.0f, 70.0f);
+    GetWorld()->OverlapMultiByChannel(
+        Overlaps,
+        SearchOrigin,
+        FQuat::Identity,
+        ECC_Pawn,
+        FCollisionShape::MakeSphere(Radius),
+        QueryParams);
+
+    TSet<AVDWEnemyCharacter*> UniqueTargets;
+    for (const FOverlapResult& Overlap : Overlaps)
+    {
+        AVDWEnemyCharacter* Candidate = Cast<AVDWEnemyCharacter>(Overlap.GetActor());
+        if (IsValid(Candidate) && !Candidate->IsDead())
+        {
+            UniqueTargets.Add(Candidate);
+        }
+    }
+
+    Targets.Reserve(UniqueTargets.Num());
+    for (AVDWEnemyCharacter* Target : UniqueTargets)
+    {
+        Targets.Add(Target);
+    }
+    return Targets;
+}
+
+float AVDWCharacter::GetCurrentMeleeDamage() const
+{
+    const float LevelScaledDamage = ActiveProfile.MeleeDamage + FMath::Max(0, Level - 1) * 2.0f;
+    return bIsFeralForm ? LevelScaledDamage * ActiveProfile.FeralDamageMultiplier : LevelScaledDamage;
+}
+
+void AVDWCharacter::ApplyDamageToEnemy(AVDWEnemyCharacter* Target, float Damage)
+{
+    if (IsValid(Target) && Damage > 0.0f)
+    {
+        UGameplayStatics::ApplyDamage(Target, Damage, GetController(), this, UDamageType::StaticClass());
+    }
+}
+
+bool AVDWCharacter::PerformBasicAttack()
+{
+    if (!bIsAlive || AttackCooldownRemaining > 0.0f)
+    {
+        return false;
+    }
+
+    AVDWEnemyCharacter* Target = FindNearestEnemy(ActiveProfile.MeleeRange, true);
+    if (!IsValid(Target))
+    {
+        return false;
+    }
+
+    ApplyDamageToEnemy(Target, GetCurrentMeleeDamage());
+    AttackCooldownRemaining = ActiveProfile.MeleeCooldown;
+    BP_OnCombatMessage(NSLOCTEXT("VAMPIRE", "BasicAttackHit", "Ataque acertou."));
+    return true;
+}
+
+bool AVDWCharacter::ActivateClassAbility()
+{
+    if (!bIsAlive || AbilityCooldownRemaining > 0.0f)
+    {
+        return false;
+    }
+
+    if (Resource < ActiveProfile.AbilityCost)
+    {
+        BP_OnCombatMessage(FText::Format(
+            NSLOCTEXT("VAMPIRE", "ResourceInsufficient", "{0} insuficiente."), ResourceName));
+        return false;
+    }
+
+    switch (CharacterClass)
+    {
+    case EVDWCharacterClass::Human:
+    {
+        AVDWEnemyCharacter* Target = FindNearestEnemy(ActiveProfile.AbilityRange, false);
+        if (!IsValid(Target))
+        {
+            BP_OnCombatMessage(NSLOCTEXT("VAMPIRE", "NoTacticalShotTarget", "Nenhum alvo no alcance do Disparo Tático."));
+            return false;
+        }
+
+        Resource -= ActiveProfile.AbilityCost;
+        ApplyDamageToEnemy(Target, ActiveProfile.AbilityDamage);
+        AbilityCooldownRemaining = ActiveProfile.AbilityCooldown;
+        BP_OnCombatMessage(NSLOCTEXT("VAMPIRE", "TacticalShotHit", "Disparo Tático: alvo atingido."));
+        break;
+    }
+
+    case EVDWCharacterClass::Vampire:
+    {
+        AVDWEnemyCharacter* Target = FindNearestEnemy(ActiveProfile.AbilityRange, false);
+        if (!IsValid(Target))
+        {
+            BP_OnCombatMessage(NSLOCTEXT("VAMPIRE", "NoPredatoryTouchTarget", "Nenhum alvo ao alcance do Toque Predatório."));
+            return false;
+        }
+
+        Resource -= ActiveProfile.AbilityCost;
+        ApplyDamageToEnemy(Target, ActiveProfile.AbilityDamage);
+        Health = FMath::Min(MaxHealth, Health + ActiveProfile.AbilityHealing);
+        BP_OnHealthChanged(Health, MaxHealth);
+        AbilityCooldownRemaining = ActiveProfile.AbilityCooldown;
+        BP_OnCombatMessage(NSLOCTEXT("VAMPIRE", "PredatoryTouchHit", "Toque Predatório: sangue recuperado."));
+        break;
+    }
+
+    case EVDWCharacterClass::Werewolf:
+    {
+        const TArray<AVDWEnemyCharacter*> Targets = FindEnemiesInRadius(ActiveProfile.AbilityRange);
+        if (Targets.IsEmpty())
+        {
+            BP_OnCombatMessage(NSLOCTEXT("VAMPIRE", "NoFeralTargets", "Nenhum inimigo ao alcance da Ruptura Feral."));
+            return false;
+        }
+
+        Resource -= ActiveProfile.AbilityCost;
+        for (AVDWEnemyCharacter* Target : Targets)
+        {
+            ApplyDamageToEnemy(Target, ActiveProfile.AbilityDamage);
+        }
+
+        bIsFeralForm = true;
+        FeralTimeRemaining = ActiveProfile.FeralDuration;
+        GetCharacterMovement()->MaxWalkSpeed = 504.0f;
+        AbilityCooldownRemaining = ActiveProfile.AbilityCooldown;
+        BP_OnCombatMessage(NSLOCTEXT("VAMPIRE", "FeralRuptureActivated", "Ruptura Feral: forma feral ativada."));
+        break;
+    }
+
+    default:
+        return false;
+    }
+
+    BP_OnResourceChanged(Resource, MaxResource, ResourceName);
+    return true;
+}
+
+float AVDWCharacter::TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent,
+    AController* EventInstigator, AActor* DamageCauser)
+{
+    if (!bIsAlive || !FMath::IsFinite(DamageAmount) || DamageAmount <= 0.0f)
+    {
+        return 0.0f;
+    }
+
+    const float AppliedDamage = FMath::Min(Health, DamageAmount);
+    Health = FMath::Max(0.0f, Health - AppliedDamage);
+    BP_OnHealthChanged(Health, MaxHealth);
+
+    if (Health <= 0.0f)
+    {
+        bIsAlive = false;
+        bIsFeralForm = false;
+        FeralTimeRemaining = 0.0f;
+        GetCharacterMovement()->DisableMovement();
+        SetActorEnableCollision(false);
+        BP_OnCharacterDied();
+        BP_OnCombatMessage(NSLOCTEXT("VAMPIRE", "PlayerDefeated", "Você foi derrotado. Carregue um save ou reinicie a missão."));
+    }
+
+    return AppliedDamage;
+}
+
+void AVDWCharacter::GainExperience(int32 Amount)
+{
+    if (!bIsAlive || Amount <= 0 || Level >= 99)
+    {
+        return;
+    }
+
+    Experience += Amount;
+    bool bLeveledUp = false;
+    while (Experience >= 100 && Level < 99)
+    {
+        Experience -= 100;
+        ++Level;
+        bLeveledUp = true;
+    }
+
+    if (Level >= 99)
+    {
+        Experience = FMath::Min(Experience, 99);
+    }
+
+    if (bLeveledUp)
+    {
+        ApplyClassProfile(false, false);
+        Health = FMath::Min(MaxHealth, Health + 10.0f);
+        Resource = FMath::Min(MaxResource, Resource + 8.0f);
+        BP_OnCombatMessage(FText::Format(
+            NSLOCTEXT("VAMPIRE", "LevelUp", "Nível {0} alcançado! Atributos aprimorados."),
+            FText::AsNumber(Level)));
+        BP_OnHealthChanged(Health, MaxHealth);
+        BP_OnResourceChanged(Resource, MaxResource, ResourceName);
+    }
+
+    BP_OnExperienceChanged(Experience, Level);
+}
+
+bool AVDWCharacter::SaveCharacter(const FString& SlotName, int32 UserIndex)
+{
+    if (SlotName.IsEmpty() || SlotName.Len() > 32 || SlotName != SlotName.TrimStartAndEnd() ||
+        SlotName.Contains(TEXT("/")) || UserIndex < 0 ||
+        !FMath::IsFinite(Health) || !FMath::IsFinite(Resource) ||
+        Health < 0.0f || Resource < 0.0f || Level < 1 || Level > 99 ||
+        Experience < 0 || Experience > 99 || !bIsAlive)
+    {
+        return false;
+    }
+
+    UVDWCharacterSaveGame* SaveData = Cast<UVDWCharacterSaveGame>(
+        UGameplayStatics::CreateSaveGameObject(UVDWCharacterSaveGame::StaticClass()));
+    if (!IsValid(SaveData))
+    {
+        return false;
+    }
+
+    SaveData->CharacterClassId = static_cast<uint8>(CharacterClass);
+    SaveData->CharacterName = CharacterName;
+    SaveData->Level = Level;
+    SaveData->Experience = Experience;
+    SaveData->Health = Health;
+    SaveData->Resource = Resource;
+    SaveData->CharacterLocation = GetActorLocation();
+
+    return UGameplayStatics::SaveGameToSlot(SaveData, SlotName, UserIndex);
+}
+
+bool AVDWCharacter::LoadCharacter(const FString& SlotName, int32 UserIndex)
+{
+    if (SlotName.IsEmpty() || SlotName.Len() > 32 || SlotName != SlotName.TrimStartAndEnd() ||
+        SlotName.Contains(TEXT("/")) || UserIndex < 0 ||
+        !UGameplayStatics::DoesSaveGameExist(SlotName, UserIndex))
+    {
+        return false;
+    }
+
+    const UVDWCharacterSaveGame* SaveData = Cast<UVDWCharacterSaveGame>(
+        UGameplayStatics::LoadGameFromSlot(SlotName, UserIndex));
+    if (!IsValid(SaveData) ||
+        SaveData->SchemaVersion != UVDWCharacterSaveGame::CurrentSchemaVersion ||
+        SaveData->CharacterClassId > static_cast<uint8>(EVDWCharacterClass::Werewolf) ||
+        SaveData->CharacterName.Len() < 2 || SaveData->CharacterName.Len() > 24 ||
+        SaveData->Level < 1 || SaveData->Level > 99 ||
+        SaveData->Experience < 0 || SaveData->Experience > 99 ||
+        !FMath::IsFinite(SaveData->Health) || !FMath::IsFinite(SaveData->Resource) ||
+        SaveData->Health < 0.0f || SaveData->Resource < 0.0f ||
+        !FMath::IsFinite(SaveData->CharacterLocation.X) ||
+        !FMath::IsFinite(SaveData->CharacterLocation.Y) ||
+        !FMath::IsFinite(SaveData->CharacterLocation.Z))
+    {
+        return false;
+    }
+
+    for (const TCHAR Character : SaveData->CharacterName)
+    {
+        if (Character < 32 || (Character >= 127 && Character <= 159))
+        {
+            return false;
+        }
+    }
+
+    CharacterClass = static_cast<EVDWCharacterClass>(SaveData->CharacterClassId);
+    CharacterName = SaveData->CharacterName;
+    Level = SaveData->Level;
+    Experience = SaveData->Experience;
+    ApplyClassProfile(false, false);
+
+    Health = FMath::Clamp(SaveData->Health, 0.0f, MaxHealth);
+    Resource = FMath::Clamp(SaveData->Resource, 0.0f, MaxResource);
+    bIsAlive = Health > 0.0f;
+    bIsFeralForm = false;
+    FeralTimeRemaining = 0.0f;
+    AttackCooldownRemaining = 0.0f;
+    AbilityCooldownRemaining = 0.0f;
+    GetCharacterMovement()->MaxWalkSpeed = 420.0f;
+    SetActorLocation(SaveData->CharacterLocation, false, nullptr, ETeleportType::TeleportPhysics);
+
+    if (bIsAlive)
+    {
+        SetActorEnableCollision(true);
+        GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+    }
+    else
+    {
+        SetActorEnableCollision(false);
+        GetCharacterMovement()->DisableMovement();
+    }
+
+    BP_OnCharacterClassChanged(CharacterClass);
+    BP_OnHealthChanged(Health, MaxHealth);
+    BP_OnResourceChanged(Resource, MaxResource, ResourceName);
+    BP_OnExperienceChanged(Experience, Level);
+    return true;
+}
+
+bool AVDWCharacter::SetCharacterName(const FString& NewName)
+{
+    const FString Trimmed = NewName.TrimStartAndEnd();
+    if (Trimmed.Len() < 2 || Trimmed.Len() > 24)
+    {
+        return false;
+    }
+
+    for (const TCHAR Character : Trimmed)
+    {
+        if (Character < 32 || (Character >= 127 && Character <= 159))
+        {
+            return false;
+        }
+    }
+
+    CharacterName = Trimmed;
+    return true;
+}
+
+void AVDWCharacter::MoveForward(float Value)
+{
+    if (!bIsAlive || FMath::IsNearlyZero(Value))
+    {
+        return;
+    }
+
+    const float ControlYaw = CameraMode == EVDWCameraMode::Isometric
+        ? IsometricBoom->GetComponentRotation().Yaw
+        : (Controller ? Controller->GetControlRotation().Yaw : GetActorRotation().Yaw);
+    AddMovementInput(FRotationMatrix(FRotator(0.0f, ControlYaw, 0.0f)).GetUnitAxis(EAxis::X), Value);
+}
+
+void AVDWCharacter::MoveRight(float Value)
+{
+    if (!bIsAlive || FMath::IsNearlyZero(Value))
+    {
+        return;
+    }
+
+    const float ControlYaw = CameraMode == EVDWCameraMode::Isometric
+        ? IsometricBoom->GetComponentRotation().Yaw
+        : (Controller ? Controller->GetControlRotation().Yaw : GetActorRotation().Yaw);
+    AddMovementInput(FRotationMatrix(FRotator(0.0f, ControlYaw, 0.0f)).GetUnitAxis(EAxis::Y), Value);
+}
+
+void AVDWCharacter::Turn(float Value)
+{
+    if (bIsAlive && CameraMode == EVDWCameraMode::FirstPerson && !FMath::IsNearlyZero(Value))
+    {
+        AddControllerYawInput(Value * MouseSensitivity);
+    }
+}
+
+void AVDWCharacter::LookUp(float Value)
+{
+    if (bIsAlive && CameraMode == EVDWCameraMode::FirstPerson && !FMath::IsNearlyZero(Value))
+    {
+        LookPitch = FMath::Clamp(LookPitch + Value * MouseSensitivity, -85.0f, 85.0f);
+        FirstPersonPivot->SetRelativeRotation(FRotator(LookPitch, 0.0f, 0.0f));
+    }
+}
+
+void AVDWCharacter::HandleJumpPressed()
+{
+    if (bIsAlive)
+    {
+        Jump();
+    }
+}
+
+void AVDWCharacter::ToggleCamera()
+{
+    SetCameraMode(CameraMode == EVDWCameraMode::Isometric
+        ? EVDWCameraMode::FirstPerson
+        : EVDWCameraMode::Isometric);
+}
+
+void AVDWCharacter::SelectHuman()
+{
+    SetCharacterClass(EVDWCharacterClass::Human);
+}
+
+void AVDWCharacter::SelectVampire()
+{
+    SetCharacterClass(EVDWCharacterClass::Vampire);
+}
+
+void AVDWCharacter::SelectWerewolf()
+{
+    SetCharacterClass(EVDWCharacterClass::Werewolf);
+}
+
+void AVDWCharacter::RequestBasicAttack()
+{
+    PerformBasicAttack();
+}
+
+void AVDWCharacter::RequestClassAbility()
+{
+    ActivateClassAbility();
+}
