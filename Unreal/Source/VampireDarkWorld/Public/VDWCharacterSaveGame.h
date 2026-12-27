@@ -10,7 +10,7 @@ class VAMPIREDARKWORLD_API UVDWCharacterSaveGame : public USaveGame
     GENERATED_BODY()
 
 public:
-    static constexpr int32 CurrentSchemaVersion = 1;
+    static constexpr int32 CurrentSchemaVersion = 2;
 
     UPROPERTY(VisibleAnywhere, Category = "VAMPIRE|Save")
     int32 SchemaVersion = CurrentSchemaVersion;
@@ -32,6 +32,12 @@ public:
 
     UPROPERTY(VisibleAnywhere, Category = "VAMPIRE|Save")
     float Resource = 80.0f;
+
+    UPROPERTY(VisibleAnywhere, Category = "VAMPIRE|Save")
+    int32 HealthPotions = 3;
+
+    UPROPERTY(VisibleAnywhere, Category = "VAMPIRE|Save")
+    int32 ResourcePotions = 2;
 
     UPROPERTY(VisibleAnywhere, Category = "VAMPIRE|Save")
     FVector CharacterLocation = FVector::ZeroVector;
