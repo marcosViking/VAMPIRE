@@ -6,6 +6,7 @@
 
 class UCameraComponent;
 class USpringArmComponent;
+class USceneComponent;
 class AVDWEnemyCharacter;
 
 UENUM(BlueprintType)
@@ -107,7 +108,13 @@ protected:
     TObjectPtr<UCameraComponent> IsometricCamera;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "VAMPIRE|Camera", meta = (AllowPrivateAccess = "true"))
+    TObjectPtr<USceneComponent> FirstPersonPivot;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "VAMPIRE|Camera", meta = (AllowPrivateAccess = "true"))
     TObjectPtr<UCameraComponent> FirstPersonCamera;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "VAMPIRE|Camera", meta = (ClampMin = "0.001", ClampMax = "1.0"))
+    float MouseSensitivity = 0.08f;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "VAMPIRE|Camera")
     EVDWCameraMode CameraMode = EVDWCameraMode::Isometric;
@@ -200,6 +207,7 @@ private:
     float AttackCooldownRemaining = 0.0f;
     float AbilityCooldownRemaining = 0.0f;
     float FeralTimeRemaining = 0.0f;
+    float LookPitch = 0.0f;
     bool bIsAlive = true;
     bool bIsFeralForm = false;
 
