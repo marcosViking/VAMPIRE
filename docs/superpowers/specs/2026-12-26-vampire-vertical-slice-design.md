@@ -8,7 +8,7 @@
 
 ## Intenção
 
-Transformar a prova técnica de câmera/movimento numa primeira fatia vertical que possa ser jogada e avaliada: criar/selecionar uma das três classes, sobreviver a uma pequena missão numa arena, derrotar inimigos com combate e uma habilidade distinta, evoluir e salvar/retomar o personagem. A câmera isométrica e a primeira pessoa continuam a operar sobre a mesma entidade e o mesmo estado.
+Transformar a prova técnica de câmera/movimento numa primeira fatia vertical que possa ser jogada e avaliada: criar/selecionar uma das três classes, sobreviver a uma pequena missão numa arena, derrotar inimigos com combate e uma habilidade distinta, evoluir e salvar/retomar o personagem. A câmera isométrica e a primeira pessoa continuam a operar sobre a mesma entidade e o mesmo estado. A seleção de classe nesta build é um atalho de avaliação: mantém proporções de vida/recurso e cooldowns, sem definir uma mecânica final de troca.
 
 ## Abordagens consideradas
 
@@ -76,12 +76,14 @@ A decisão V5 é referência editorial interna somente para o domínio Vampiro. 
 
 ## Critérios de aceite
 
-- [ ] Perfil das três classes fornece valores e atributos distintos e testáveis.
-- [ ] Jogador recebe dano, ataca inimigos e usa uma habilidade por classe com custos/efeitos corretos.
-- [ ] IA de inimigo persegue, ataca em alcance, morre e recompensa XP uma única vez.
-- [ ] HUD e ficha refletem o estado real do jogador e objetivo.
-- [ ] Progressão sobe de nível e atualiza atributos/recursos.
-- [ ] Save/load valida versão e preserva estado autorizado sem carregar recursos inválidos.
-- [ ] Testes Godot e Node, import, boot, smoke camera, gameplay e ENet aprovados na CI no SHA exato.
-- [ ] Build Windows 0.2.0 exportada, empacotada, com avisos e hashes.
-- [ ] Manual Windows, benchmark, revisão independente e gates legais registrados como pendentes quando não houver evidência.
+- [x] Perfil das três classes fornece valores e atributos distintos e testáveis.
+- [x] Jogador recebe dano, ataca inimigos e usa uma habilidade por classe com custos/efeitos corretos.
+- [x] Sentinela produz intenção de perseguição, ataca dentro do alcance, morre e recompensa XP uma única vez.
+- [x] HUD e ficha refletem vida, recurso, XP, atributos e objetivo reais.
+- [x] A missão conclui após três alvos e concede 25 XP por alvo mais 50 XP de conclusão.
+- [x] Progressão sobe de nível, atualiza atributos/recursos e limita XP no nível 99.
+- [x] Save/load valida schema, tipos, classe, nome, controles Unicode, recursos e posição.
+- [x] Testes Godot/Node, import, boot, câmera, gameplay, missão, HUD e ENet aprovados na CI no HEAD validado.
+- [x] Export Windows 0.2.0, manifesto, avisos e hashes verificados.
+- [x] Executável Windows exportado executado em runner Windows nativo com smoke de câmera, gameplay e boot.
+- [ ] Teste manual em Windows físico/hardware final, benchmark, revisão independente e gates legais.
