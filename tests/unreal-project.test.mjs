@@ -120,6 +120,8 @@ test("playable isometric ARPG slice includes point-and-click, consumables, HUD a
   assert.match(gameMode, /AVDWHUD::StaticClass/);
   assert.match(hud, /DrawHUD/);
   assert.match(hud, /GetCommandTarget/);
+  assert.match(hud, /RadarActors/);
+  assert.match(hud, /1ª PESSOA/);
   assert.match(pickup, /OnComponentBeginOverlap/);
   assert.match(input, /ActionName="CommandClick"/);
   assert.match(input, /ActionName="ClassAbilityAlt"/);
