@@ -2,9 +2,9 @@
 
 Esta pasta contém o projeto executável do cliente 3D do **VAMPIRE — DARK WORLD**, desenvolvido com Godot Engine 4.8.
 
-## Playtest 0.2.0
+## Visual Alpha 0.3.0
 
-Versão experimental `0.2.0-playtest.1`. O preset versionado `export_presets.cfg` gera Windows Desktop x86_64. A pipeline valida Node, importação Godot, câmeras, gameplay, boot, ENet local e exportação; o pacote inclui guia, avisos de terceiros e SHA-256.
+Versão experimental `0.3.0-visual-alpha.1`. O preset versionado `export_presets.cfg` gera Windows Desktop x86_64. A pipeline valida Node, importação Godot, câmeras, gameplay, boot, ENet local e exportação; o pacote inclui guia, avisos de terceiros e SHA-256.
 
 ## Conteúdo jogável incluído
 
