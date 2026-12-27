@@ -862,7 +862,7 @@ bool AVDWCharacter::SaveCharacter(const FString& SlotName, int32 UserIndex)
         SlotName.Contains(TEXT("/")) || SlotName.Contains(TEXT("\\")) || SlotName.Contains(TEXT("..")) ||
         UserIndex < 0 || CharacterName.Len() < 2 || CharacterName.Len() > 24 ||
         CharacterName != CharacterName.TrimStartAndEnd() ||
-        CharacterName.Contains(TEXT("\\n")) || CharacterName.Contains(TEXT("\\r")) ||
+        CharacterName.Contains(TEXT("\n")) || CharacterName.Contains(TEXT("\r")) ||
         static_cast<uint8>(CharacterClass) > static_cast<uint8>(EVDWCharacterClass::Werewolf) ||
         !FMath::IsFinite(Health) || !FMath::IsFinite(MaxHealth) ||
         !FMath::IsFinite(Resource) || !FMath::IsFinite(MaxResource) ||
