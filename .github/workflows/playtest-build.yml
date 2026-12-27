@@ -101,6 +101,9 @@ jobs:
       VAMPIRE_EXPECTED_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
       VAMPIRE_EXPECTED_BRANCH: ${{ github.head_ref || github.ref_name }}
     steps:
+      - name: Checkout the exact revision used for this build
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
       - name: Download the Windows build from this run
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
@@ -132,7 +135,10 @@ jobs:
           if ($manifest["platform"] -ne "Windows x86_64") { throw "Artifact is not a Windows x86_64 build." }
           if ($manifest["source_commit"] -ne $env:VAMPIRE_EXPECTED_SOURCE_COMMIT) { throw "Source commit does not match this workflow event." }
           if ($manifest["branch"] -ne $env:VAMPIRE_EXPECTED_BRANCH) { throw "Branch provenance does not match this workflow event." }
-          if ($manifest["tree"] -notmatch "^[0-9a-f]{40}$") { throw "Missing or invalid Git tree hash." }
+          $expectedBuildCommit = (git rev-parse HEAD).Trim()
+          $expectedTree = (git rev-parse "HEAD^{tree}").Trim()
+          if ($manifest["commit"] -ne $expectedBuildCommit) { throw "Build commit does not match the checked-out revision." }
+          if ($manifest["tree"] -ne $expectedTree) { throw "Build tree does not match the checked-out revision." }
 
           foreach ($line in Get-Content -LiteralPath (Join-Path $payloadDir "SHA256SUMS.txt")) {
             if ($line -notmatch "^([0-9a-fA-F]{64})\s+(.+)$") { throw "Invalid checksum entry: $line" }
