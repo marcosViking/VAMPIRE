@@ -293,7 +293,6 @@ func _run() -> void:
 	main_scene.queue_free()
 	await process_frame
 	quit(0)
-	quit(0)
 
 
 func _spawn_enemy(position: Vector3) -> Node3D:
