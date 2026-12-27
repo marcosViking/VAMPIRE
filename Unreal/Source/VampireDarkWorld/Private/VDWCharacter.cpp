@@ -42,9 +42,13 @@ AVDWCharacter::AVDWCharacter()
     IsometricCamera->OrthoWidth = 2200.0f;
     IsometricCamera->bAutoActivate = true;
 
+    FirstPersonPivot = CreateDefaultSubobject<USceneComponent>(TEXT("FirstPersonPivot"));
+    FirstPersonPivot->SetupAttachment(GetRootComponent());
+    FirstPersonPivot->SetRelativeLocation(FVector(0.0f, 0.0f, 66.0f));
+
     FirstPersonCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FirstPersonCamera"));
-    FirstPersonCamera->SetupAttachment(GetRootComponent());
-    FirstPersonCamera->SetRelativeLocation(FVector(0.0f, 0.0f, 66.0f));
+    FirstPersonCamera->SetupAttachment(FirstPersonPivot);
+    FirstPersonCamera->SetRelativeLocation(FVector::ZeroVector);
     FirstPersonCamera->SetRelativeRotation(FRotator::ZeroRotator);
     FirstPersonCamera->FieldOfView = 88.0f;
     FirstPersonCamera->bAutoActivate = false;
@@ -119,7 +123,7 @@ void AVDWCharacter::SetCameraMode(EVDWCameraMode NewMode)
     FirstPersonCamera->SetActive(bUseFirstPerson);
     GetMesh()->SetOwnerNoSee(bUseFirstPerson);
 
-    bUseControllerRotationPitch = bUseFirstPerson;
+    bUseControllerRotationPitch = false;
     bUseControllerRotationYaw = bUseFirstPerson;
     GetCharacterMovement()->bOrientRotationToMovement = !bUseFirstPerson;
 
@@ -687,7 +691,7 @@ void AVDWCharacter::Turn(float Value)
 {
     if (bIsAlive && CameraMode == EVDWCameraMode::FirstPerson && !FMath::IsNearlyZero(Value))
     {
-        AddControllerYawInput(Value);
+        AddControllerYawInput(Value * MouseSensitivity);
     }
 }
 
@@ -695,7 +699,8 @@ void AVDWCharacter::LookUp(float Value)
 {
     if (bIsAlive && CameraMode == EVDWCameraMode::FirstPerson && !FMath::IsNearlyZero(Value))
     {
-        AddControllerPitchInput(Value);
+        LookPitch = FMath::Clamp(LookPitch + Value * MouseSensitivity, -85.0f, 85.0f);
+        FirstPersonPivot->SetRelativeRotation(FRotator(LookPitch, 0.0f, 0.0f));
     }
 }
 
