@@ -4,9 +4,34 @@ const ARCHETYPE_HUMAN: StringName = &"human"
 const ARCHETYPE_VAMPIRE: StringName = &"vampire"
 const ARCHETYPE_WEREWOLF: StringName = &"werewolf"
 
+var _animated_limbs: Dictionary = {}
+var _gait_clock: float = 0.0
+var _animation_intensity: float = 0.0
+
 
 func _ready() -> void:
 	_rebuild()
+
+
+func set_animation_speed(speed: float) -> void:
+	_animation_intensity = clampf(speed / 5.0, 0.0, 1.0) if is_finite(speed) else 0.0
+
+
+func _process(delta: float) -> void:
+	if _animated_limbs.is_empty():
+		return
+	_gait_clock += delta * lerpf(3.0, 11.0, _animation_intensity)
+	for limb_variant in _animated_limbs.keys():
+		var limb := limb_variant as MeshInstance3D
+		if not is_instance_valid(limb):
+			continue
+		var details: Dictionary = _animated_limbs[limb_variant]
+		var base_rotation: Vector3 = details.base_rotation
+		var phase: float = float(details.phase)
+		var amplitude: float = float(details.amplitude) * _animation_intensity
+		var animated_rotation := base_rotation
+		animated_rotation.x += sin(_gait_clock + phase) * amplitude
+		limb.rotation = animated_rotation
 
 
 func set_archetype(value: StringName) -> void:
@@ -23,6 +48,7 @@ var archetype: StringName = ARCHETYPE_HUMAN
 
 
 func _rebuild() -> void:
+	_animated_limbs.clear()
 	for child in get_children():
 		remove_child(child)
 		child.free()
@@ -161,6 +187,12 @@ func _add_mesh(
 	instance.rotation = rotation
 	instance.material_override = _make_material(color)
 	add_child(instance)
+	if part_name.contains("Arm") or part_name.contains("Leg"):
+		_animated_limbs[instance] = {
+			"base_rotation": rotation,
+			"phase": PI if part_name.ends_with("Right") else 0.0,
+			"amplitude": 0.22 if part_name.contains("Arm") else 0.38
+		}
 	return instance
 
 
