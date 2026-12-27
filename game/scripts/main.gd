@@ -14,6 +14,7 @@ var _resource_bar: ProgressBar
 var _experience_bar: ProgressBar
 var _character_sheet: PanelContainer
 var _sheet_label: Label
+var _name_input: LineEdit
 var _enemies_defeated: int = 0
 var mission_completed: bool = false
 
@@ -195,6 +196,16 @@ func _build_hud() -> void:
 	sheet_box.add_theme_constant_override("separation", 8)
 	_character_sheet.add_child(sheet_box)
 	sheet_box.add_child(_make_label("FICHA DO PERSONAGEM", 17, Color(0.95, 0.88, 0.78, 1.0)))
+	_name_input = LineEdit.new()
+	_name_input.placeholder_text = "Nome do personagem (2 a 24 caracteres)"
+	_name_input.max_length = 24
+	_name_input.text = String(_player.get("character_name"))
+	_name_input.text_submitted.connect(_apply_character_name)
+	sheet_box.add_child(_name_input)
+	var apply_name_button := Button.new()
+	apply_name_button.text = "Aplicar nome"
+	apply_name_button.pressed.connect(func() -> void: _apply_character_name(_name_input.text))
+	sheet_box.add_child(apply_name_button)
 	_sheet_label = _make_label("", 14, Color(0.84, 0.86, 0.91, 1.0))
 	_sheet_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_sheet_label.custom_minimum_size = Vector2(295.0, 220.0)
@@ -244,7 +255,7 @@ func _update_hud() -> void:
 	var max_resource_value: float = float(sheet.max_resource)
 	var class_name_value: String = String(sheet.get("class_name", "Desconhecida"))
 
-	_status_label.text = "VAMPIRE — DARK WORLD  |  %s  |  Nível %d" % [class_name_value, int(sheet.level)]
+	_status_label.text = "VAMPIRE — DARK WORLD  |  %s  |  %s  |  Nível %d" % [String(sheet.character_name), class_name_value, int(sheet.level)]
 	_health_bar.max_value = max_health_value
 	_health_bar.value = health_value
 	_resource_bar.max_value = max_resource_value
@@ -260,12 +271,12 @@ func _update_hud() -> void:
 
 	if _character_sheet.visible:
 		_sheet_label.text = (
-			"Classe: %s\nNível: %d\nXP: %d/100\n\n"
+			"Nome: %s\nClasse: %s\nNível: %d\nXP: %d/100\n\n"
 			+ "FOR %d    AGI %d\nEND %d    INT %d\n\n"
 			+ "Vida: %.0f / %.0f\n%s: %.0f / %.0f\n"
 			+ "Dano corpo a corpo: %.0f\nHabilidade: %s"
 		) % [
-			class_name_value, int(sheet.level), int(sheet.experience),
+			String(sheet.character_name), class_name_value, int(sheet.level), int(sheet.experience),
 			int(sheet.strength), int(sheet.agility), int(sheet.endurance), int(sheet.intelligence),
 			health_value, max_health_value, String(sheet.resource_name),
 			resource_value, max_resource_value, float(sheet.melee_damage), String(sheet.ability_name)
@@ -293,6 +304,15 @@ func _toggle_character_sheet() -> void:
 func _show_message(message: String) -> void:
 	if is_instance_valid(_feedback_label):
 		_feedback_label.text = message
+
+
+func _apply_character_name(value: String) -> void:
+	if is_instance_valid(_player) and bool(_player.call("set_character_name", value)):
+		if is_instance_valid(_name_input):
+			_name_input.text = String(_player.get("character_name"))
+		_show_message("Nome do personagem atualizado.")
+	else:
+		_show_message("Use um nome entre 2 e 24 caracteres, sem controles.")
 
 
 func _save_character() -> void:
