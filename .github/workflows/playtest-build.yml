@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 30
     env:
       VAMPIRE_PLAYTEST_VERSION: 0.2.0-playtest.1
+      VAMPIRE_BUILD_BRANCH: ${{ github.head_ref || github.ref_name }}
+      VAMPIRE_BUILD_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - name: Checkout exact revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
