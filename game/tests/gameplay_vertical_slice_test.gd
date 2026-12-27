@@ -143,6 +143,16 @@ func _run() -> void:
 	player.call("gain_experience", 120)
 	if not _expect(int(player.get("level")) >= 2, "Ganhar 100 XP deve avançar o nível."):
 		return
+	var level_damage_target := _spawn_enemy(Vector3(0.0, 0.0, -1.4))
+	var level_damage_before := float(level_damage_target.get("health"))
+	var displayed_melee_damage := float(player.call("get_character_sheet").melee_damage)
+	if not _expect(bool(player.call("attack_nearby")), "Ataque básico deve permanecer disponível após subir de nível."):
+		return
+	await process_frame
+	var applied_melee_damage := level_damage_before - float(level_damage_target.get("health"))
+	if not _expect(is_equal_approx(applied_melee_damage, displayed_melee_damage), "Dano da ficha deve corresponder ao dano real após subir de nível."):
+		return
+	await _clear_enemies()
 	var save_path := "user://playtest-0.2-character.cfg"
 	if not _expect(bool(player.call("save_character", save_path)), "Salvar personagem deve retornar sucesso."):
 		return
