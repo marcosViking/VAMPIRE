@@ -11,7 +11,7 @@ test("visão do produto e roadmap identificam Unreal 5.9 como engine oficial e G
 
   assert.match(vision, /Unreal Engine 5\.9/);
   assert.doesNotMatch(vision, /engine ainda não foi escolhida/i);
-  assert.match(roadmap, /Protótipo legado.*Godot 4\\.8/i);
+  assert.match(roadmap, /Protótipo legado.*Godot 4[.]8/i);
   assert.match(adr, /Status:\*\* Aceita/i);
 });
 
