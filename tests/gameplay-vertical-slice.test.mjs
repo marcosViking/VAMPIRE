@@ -43,7 +43,8 @@ test("player owns shared health, resource, combat, class abilities, progression 
   assert.match(save, /display_name/);
   assert.match(save, /SAVE_VERSION: int = 2/);
   assert.match(save, /func _is_number\(/);
-  assert.match(save, /typeof\(health_value\) \!= TYPE_FLOAT/);
+  assert.match(save, /_is_number\(health_value\)/);
+  assert.match(save, /_is_number\(resource_value\)/);
   const main = await read("game/scripts/main.gd");
   assert.match(main, /_name_input\.text = String\(_player\.get\("character_name"\)\)/);
 });
