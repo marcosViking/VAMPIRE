@@ -147,3 +147,28 @@ test("repository clearly distinguishes Unreal bootstrap from legacy Godot protot
   assert.match(nativeBuildWorkflow, /Compile Editor target/);
   assert.match(nativeBuildWorkflow, /Compile Game target/);
 });
+
+
+test("prototype bootstrap preserves authored maps and their PlayerStart", async () => {
+  const gameMode = await read("Unreal/Source/VampireDarkWorld/Private/VDWGameMode.cpp");
+  assert.match(gameMode, /GetAllActorsOfClass\(World, APlayerStart::StaticClass\(\), ExistingStarts\)/);
+  assert.match(gameMode, /if \(!ExistingStarts\.IsEmpty\(\)\)[\s\S]*?return;/);
+  assert.doesNotMatch(gameMode, /ExistingStart->Destroy\(\)/);
+});
+
+test("prototype pickups refresh their visual after selecting the pickup type", async () => {
+  const gameMode = await read("Unreal/Source/VampireDarkWorld/Private/VDWGameMode.cpp");
+  assert.match(gameMode, /HealthPickup->SetPickupType\(EVDWPickupType::HealthPotion\)/);
+  assert.match(gameMode, /ResourcePickup->SetPickupType\(EVDWPickupType::ResourcePotion\)/);
+  assert.doesNotMatch(gameMode, /HealthPickup->PickupType\s*=/);
+  assert.doesNotMatch(gameMode, /ResourcePickup->PickupType\s*=/);
+});
+
+test("gothic HUD is anchored at the bottom and separates XP from action slots", async () => {
+  const hud = await read("Unreal/Source/VampireDarkWorld/Private/VDWHUD.cpp");
+  assert.match(hud, /const float DockY = ScreenH - 142\.0f/);
+  assert.match(hud, /const float XPY = DockY \+ 111\.0f/);
+  assert.match(hud, /TEXT\("F"\), TEXT\("Q"\), TEXT\("4"\), TEXT\("5"\)/);
+  assert.match(hud, /3ª PESSOA ISOMÉTRICA/);
+  assert.match(hud, /1ª PESSOA \/ FPS/);
+});
