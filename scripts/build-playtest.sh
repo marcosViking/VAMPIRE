@@ -3,7 +3,9 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BUILD_COMMIT="$(git -C "$ROOT_DIR" rev-parse HEAD)"
-BUILD_BRANCH="${GITHUB_REF_NAME:-$(git -C "$ROOT_DIR" branch --show-current)}"
+BUILD_SOURCE_COMMIT="${VAMPIRE_BUILD_SOURCE_COMMIT:-$BUILD_COMMIT}"
+BUILD_TREE="$(git -C "$ROOT_DIR" rev-parse 'HEAD^{tree}')"
+BUILD_BRANCH="${VAMPIRE_BUILD_BRANCH:-${GITHUB_REF_NAME:-$(git -C "$ROOT_DIR" branch --show-current)}}"
 GODOT_BIN="${GODOT_BIN:-godot}"
 PLAYTEST_VERSION="${VAMPIRE_PLAYTEST_VERSION:-0.2.0-playtest.1}"
 OUTPUT_DIR="${1:-$ROOT_DIR/dist}"
@@ -36,6 +38,8 @@ GODOT_VERSION="$("$GODOT_BIN" --version)"
   printf 'platform=Windows x86_64\n'
   printf 'build_type=debug\n'
   printf 'commit=%s\n' "$BUILD_COMMIT"
+  printf 'source_commit=%s\n' "$BUILD_SOURCE_COMMIT"
+  printf 'tree=%s\n' "$BUILD_TREE"
   printf 'branch=%s\n' "${BUILD_BRANCH:-detached}"
   printf 'built_at_utc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   printf 'signed=false\n'
@@ -95,6 +99,8 @@ cp "$ROOT_DIR/THIRD_PARTY_NOTICES/GODOT_COPYRIGHT.txt" "$SERVER_DIR/GODOT_COPYRI
   printf 'platform=Linux x86_64\n'
   printf 'build_type=dedicated-server-smoke\n'
   printf 'commit=%s\n' "$BUILD_COMMIT"
+  printf 'source_commit=%s\n' "$BUILD_SOURCE_COMMIT"
+  printf 'tree=%s\n' "$BUILD_TREE"
   printf 'built_at_utc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   printf 'purpose=ENet transport and two-client authority smoke only\n'
   printf 'production_multiplayer=false\n'
