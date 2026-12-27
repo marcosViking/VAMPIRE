@@ -4,11 +4,13 @@ on:
   push:
     branches:
       - feat/vertical-slice-0.2.0
+      - main
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     branches:
       - release/playtest-0.1.0
       - feat/vertical-slice-0.2.0
+      - main
   workflow_dispatch:
 
 permissions:
@@ -64,6 +66,8 @@ jobs:
 
       - name: Run dual-camera, class and movement smoke test
         run: godot --headless --path game --script res://tests/dual_camera_smoke_test.gd
+      - name: Run visual presentation smoke test
+        run: godot --headless --path game --script res://tests/visual_presentation_test.gd
 
       - name: Run gameplay vertical slice smoke test
         run: godot --headless --path game --script res://tests/gameplay_vertical_slice_test.gd
