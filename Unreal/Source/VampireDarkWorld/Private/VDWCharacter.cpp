@@ -11,6 +11,10 @@
 #include "Kismet/GameplayStatics.h"
 #include "Math/RotationMatrix.h"
 #include "Components/SceneComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Materials/MaterialInterface.h"
+#include "UObject/ConstructorHelpers.h"
 #include "CollisionQueryParams.h"
 #include "CollisionShape.h"
 #include "Engine/OverlapResult.h"
@@ -21,6 +25,51 @@
 AVDWCharacter::AVDWCharacter()
 {
     PrimaryActorTick.bCanEverTick = true;
+
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> BodyMeshAsset(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> HeadMeshAsset(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> CloakMeshAsset(TEXT("/Engine/BasicShapes/Cube.Cube"));
+    static ConstructorHelpers::FObjectFinder<UMaterialInterface> ShapeMaterial(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
+
+    BodyVisual = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("PlayerBodyVisual"));
+    BodyVisual->SetupAttachment(GetRootComponent());
+    BodyVisual->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    BodyVisual->SetCanEverAffectNavigation(false);
+    if (BodyMeshAsset.Succeeded())
+    {
+        BodyVisual->SetStaticMesh(BodyMeshAsset.Object);
+        BodyVisual->SetRelativeLocation(FVector(0.0f, 0.0f, -14.0f));
+        BodyVisual->SetRelativeScale3D(FVector(0.58f, 0.58f, 0.90f));
+    }
+
+    HeadVisual = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("PlayerHeadVisual"));
+    HeadVisual->SetupAttachment(GetRootComponent());
+    HeadVisual->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    HeadVisual->SetCanEverAffectNavigation(false);
+    if (HeadMeshAsset.Succeeded())
+    {
+        HeadVisual->SetStaticMesh(HeadMeshAsset.Object);
+        HeadVisual->SetRelativeLocation(FVector(0.0f, 0.0f, 62.0f));
+        HeadVisual->SetRelativeScale3D(FVector(0.36f, 0.36f, 0.44f));
+    }
+
+    CloakVisual = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("PlayerCloakVisual"));
+    CloakVisual->SetupAttachment(GetRootComponent());
+    CloakVisual->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    CloakVisual->SetCanEverAffectNavigation(false);
+    if (CloakMeshAsset.Succeeded())
+    {
+        CloakVisual->SetStaticMesh(CloakMeshAsset.Object);
+        CloakVisual->SetRelativeLocation(FVector(-18.0f, 0.0f, -20.0f));
+        CloakVisual->SetRelativeScale3D(FVector(0.28f, 0.72f, 0.82f));
+    }
+
+    if (ShapeMaterial.Succeeded())
+    {
+        BodyVisual->SetMaterial(0, ShapeMaterial.Object);
+        HeadVisual->SetMaterial(0, ShapeMaterial.Object);
+        CloakVisual->SetMaterial(0, ShapeMaterial.Object);
+    }
 
     bUseControllerRotationPitch = false;
     bUseControllerRotationYaw = false;
@@ -68,6 +117,7 @@ void AVDWCharacter::BeginPlay()
     BP_OnHealthChanged(Health, MaxHealth);
     BP_OnResourceChanged(Resource, MaxResource, ResourceName);
     BP_OnExperienceChanged(Experience, Level);
+    UpdateClassVisuals();
 }
 
 void AVDWCharacter::Tick(float DeltaSeconds)
@@ -80,6 +130,55 @@ void AVDWCharacter::Tick(float DeltaSeconds)
     if (!bIsAlive)
     {
         return;
+    }
+
+    if (CameraMode == EVDWCameraMode::Isometric)
+    {
+        if (AVDWEnemyCharacter* Target = CommandTarget.Get())
+        {
+            if (Target->IsDead())
+            {
+                CommandTarget.Reset();
+            }
+            else
+            {
+                FVector ToTarget = Target->GetActorLocation() - GetActorLocation();
+                ToTarget.Z = 0.0f;
+                const float Distance = ToTarget.Size();
+                const FVector Direction = ToTarget.GetSafeNormal();
+                if (Distance <= ActiveProfile.MeleeRange + 55.0f)
+                {
+                    if (!Direction.IsNearlyZero())
+                    {
+                        SetActorRotation(FMath::RInterpTo(GetActorRotation(), Direction.Rotation(), DeltaSeconds, 14.0f));
+                    }
+                    if (AttackCooldownRemaining <= 0.0f &&
+                        FVector::DotProduct(GetActorForwardVector(), Direction) >= 0.65f)
+                    {
+                        ApplyDamageToEnemy(Target, GetCurrentMeleeDamage());
+                        AttackCooldownRemaining = ActiveProfile.MeleeCooldown;
+                        BP_OnCombatMessage(NSLOCTEXT("VAMPIRE", "CommandAttack", "Ataque no alvo selecionado."));
+                    }
+                }
+                else if (!Direction.IsNearlyZero())
+                {
+                    AddMovementInput(Direction, 1.0f);
+                }
+            }
+        }
+        else if (bHasMoveDestination)
+        {
+            FVector ToDestination = MoveDestination - GetActorLocation();
+            ToDestination.Z = 0.0f;
+            if (ToDestination.SizeSquared() <= FMath::Square(95.0f))
+            {
+                bHasMoveDestination = false;
+            }
+            else
+            {
+                AddMovementInput(ToDestination.GetSafeNormal(), 1.0f);
+            }
+        }
     }
 
     if (bIsFeralForm)
@@ -108,8 +207,14 @@ void AVDWCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
     PlayerInputComponent->BindAxis(TEXT("MoveRight"), this, &AVDWCharacter::MoveRight);
     PlayerInputComponent->BindAxis(TEXT("Turn"), this, &AVDWCharacter::Turn);
     PlayerInputComponent->BindAxis(TEXT("LookUp"), this, &AVDWCharacter::LookUp);
+    PlayerInputComponent->BindAxis(TEXT("CameraZoom"), this, &AVDWCharacter::ZoomCamera);
 
     PlayerInputComponent->BindAction(TEXT("Jump"), IE_Pressed, this, &AVDWCharacter::HandleJumpPressed);
+    PlayerInputComponent->BindAction(TEXT("CommandClick"), IE_Pressed, this, &AVDWCharacter::IssueCommandAtCursor);
+    PlayerInputComponent->BindAction(TEXT("UseHealthPotion"), IE_Pressed, this, &AVDWCharacter::RequestUseHealthPotion);
+    PlayerInputComponent->BindAction(TEXT("UseResourcePotion"), IE_Pressed, this, &AVDWCharacter::RequestUseResourcePotion);
+    PlayerInputComponent->BindAction(TEXT("SaveGame"), IE_Pressed, this, &AVDWCharacter::RequestSaveGame);
+    PlayerInputComponent->BindAction(TEXT("LoadGame"), IE_Pressed, this, &AVDWCharacter::RequestLoadGame);
     PlayerInputComponent->BindAction(TEXT("ToggleCamera"), IE_Pressed, this, &AVDWCharacter::ToggleCamera);
     PlayerInputComponent->BindAction(TEXT("SelectHuman"), IE_Pressed, this, &AVDWCharacter::SelectHuman);
     PlayerInputComponent->BindAction(TEXT("SelectVampire"), IE_Pressed, this, &AVDWCharacter::SelectVampire);
@@ -125,7 +230,13 @@ void AVDWCharacter::SetCameraMode(EVDWCameraMode NewMode)
 
     IsometricCamera->SetActive(!bUseFirstPerson);
     FirstPersonCamera->SetActive(bUseFirstPerson);
-    GetMesh()->SetOwnerNoSee(bUseFirstPerson);
+    if (GetMesh())
+    {
+        GetMesh()->SetOwnerNoSee(bUseFirstPerson);
+    }
+    BodyVisual->SetOwnerNoSee(bUseFirstPerson);
+    HeadVisual->SetOwnerNoSee(bUseFirstPerson);
+    CloakVisual->SetOwnerNoSee(bUseFirstPerson);
 
     bUseControllerRotationPitch = false;
     bUseControllerRotationYaw = bUseFirstPerson;
@@ -278,6 +389,7 @@ void AVDWCharacter::SetCharacterClass(EVDWCharacterClass NewClass)
 
     CharacterClass = NewClass;
     ApplyClassProfile(false, true);
+    UpdateClassVisuals();
     bIsFeralForm = false;
     FeralTimeRemaining = 0.0f;
     GetCharacterMovement()->MaxWalkSpeed = 420.0f;
@@ -579,6 +691,8 @@ bool AVDWCharacter::SaveCharacter(const FString& SlotName, int32 UserIndex)
     SaveData->Experience = Experience;
     SaveData->Health = Health;
     SaveData->Resource = Resource;
+    SaveData->HealthPotions = HealthPotions;
+    SaveData->ResourcePotions = ResourcePotions;
     SaveData->CharacterLocation = GetActorLocation();
 
     return UGameplayStatics::SaveGameToSlot(SaveData, SlotName, UserIndex);
@@ -601,6 +715,8 @@ bool AVDWCharacter::LoadCharacter(const FString& SlotName, int32 UserIndex)
         SaveData->CharacterName.Len() < 2 || SaveData->CharacterName.Len() > 24 ||
         SaveData->Level < 1 || SaveData->Level > 99 ||
         SaveData->Experience < 0 || SaveData->Experience > 99 ||
+        SaveData->HealthPotions < 0 || SaveData->HealthPotions > 20 ||
+        SaveData->ResourcePotions < 0 || SaveData->ResourcePotions > 20 ||
         !FMath::IsFinite(SaveData->Health) || !FMath::IsFinite(SaveData->Resource) ||
         SaveData->Health < 0.0f || SaveData->Resource < 0.0f ||
         !FMath::IsFinite(SaveData->CharacterLocation.X) ||
@@ -626,6 +742,8 @@ bool AVDWCharacter::LoadCharacter(const FString& SlotName, int32 UserIndex)
 
     Health = FMath::Clamp(SaveData->Health, 0.0f, MaxHealth);
     Resource = FMath::Clamp(SaveData->Resource, 0.0f, MaxResource);
+    HealthPotions = SaveData->HealthPotions;
+    ResourcePotions = SaveData->ResourcePotions;
     bIsAlive = Health > 0.0f;
     bIsFeralForm = false;
     FeralTimeRemaining = 0.0f;
@@ -679,6 +797,8 @@ void AVDWCharacter::MoveForward(float Value)
         return;
     }
 
+    CommandTarget.Reset();
+    bHasMoveDestination = false;
     const float ControlYaw = CameraMode == EVDWCameraMode::Isometric
         ? IsometricBoom->GetComponentRotation().Yaw
         : (Controller ? Controller->GetControlRotation().Yaw : GetActorRotation().Yaw);
@@ -692,6 +812,8 @@ void AVDWCharacter::MoveRight(float Value)
         return;
     }
 
+    CommandTarget.Reset();
+    bHasMoveDestination = false;
     const float ControlYaw = CameraMode == EVDWCameraMode::Isometric
         ? IsometricBoom->GetComponentRotation().Yaw
         : (Controller ? Controller->GetControlRotation().Yaw : GetActorRotation().Yaw);
@@ -753,4 +875,155 @@ void AVDWCharacter::RequestBasicAttack()
 void AVDWCharacter::RequestClassAbility()
 {
     ActivateClassAbility();
+}
+
+void AVDWCharacter::IssueCommandAtCursor()
+{
+    if (!bIsAlive || CameraMode != EVDWCameraMode::Isometric)
+    {
+        return;
+    }
+
+    APlayerController* PlayerController = Cast<APlayerController>(GetController());
+    if (!PlayerController)
+    {
+        return;
+    }
+
+    FHitResult Hit;
+    if (!PlayerController->GetHitResultUnderCursor(ECC_Visibility, false, Hit) || !Hit.bBlockingHit)
+    {
+        return;
+    }
+
+    if (AVDWEnemyCharacter* Enemy = Cast<AVDWEnemyCharacter>(Hit.GetActor()))
+    {
+        if (!Enemy->IsDead())
+        {
+            CommandTarget = Enemy;
+            bHasMoveDestination = false;
+            return;
+        }
+    }
+
+    CommandTarget.Reset();
+    MoveDestination = Hit.ImpactPoint;
+    MoveDestination.Z = GetActorLocation().Z;
+    bHasMoveDestination = true;
+}
+
+void AVDWCharacter::UseHealthPotion()
+{
+    if (!bIsAlive || HealthPotions <= 0 || Health >= MaxHealth)
+    {
+        return;
+    }
+
+    --HealthPotions;
+    Health = FMath::Min(MaxHealth, Health + 45.0f);
+    BP_OnHealthChanged(Health, MaxHealth);
+    BP_OnCombatMessage(NSLOCTEXT("VAMPIRE", "HealthPotionUsed", "Poção de vida consumida."));
+}
+
+void AVDWCharacter::UseResourcePotion()
+{
+    if (!bIsAlive || ResourcePotions <= 0 || Resource >= MaxResource)
+    {
+        return;
+    }
+
+    --ResourcePotions;
+    Resource = FMath::Min(MaxResource, Resource + 40.0f);
+    BP_OnResourceChanged(Resource, MaxResource, ResourceName);
+    BP_OnCombatMessage(NSLOCTEXT("VAMPIRE", "ResourcePotionUsed", "Poção de recurso consumida."));
+}
+
+void AVDWCharacter::AddHealthPotion(int32 Quantity)
+{
+    if (Quantity <= 0)
+    {
+        return;
+    }
+    HealthPotions = FMath::Clamp(HealthPotions + Quantity, 0, 20);
+    BP_OnCombatMessage(NSLOCTEXT("VAMPIRE", "HealthPotionPicked", "Poção de vida recolhida."));
+}
+
+void AVDWCharacter::AddResourcePotion(int32 Quantity)
+{
+    if (Quantity <= 0)
+    {
+        return;
+    }
+    ResourcePotions = FMath::Clamp(ResourcePotions + Quantity, 0, 20);
+    BP_OnCombatMessage(NSLOCTEXT("VAMPIRE", "ResourcePotionPicked", "Poção de recurso recolhida."));
+}
+
+void AVDWCharacter::RequestUseHealthPotion()
+{
+    UseHealthPotion();
+}
+
+void AVDWCharacter::RequestUseResourcePotion()
+{
+    UseResourcePotion();
+}
+
+void AVDWCharacter::RequestSaveGame()
+{
+    const bool bSaved = SaveCharacter();
+    BP_OnCombatMessage(bSaved
+        ? NSLOCTEXT("VAMPIRE", "GameSaved", "Personagem salvo.")
+        : NSLOCTEXT("VAMPIRE", "GameSaveFailed", "Não foi possível salvar o personagem."));
+}
+
+void AVDWCharacter::RequestLoadGame()
+{
+    const bool bLoaded = LoadCharacter();
+    BP_OnCombatMessage(bLoaded
+        ? NSLOCTEXT("VAMPIRE", "GameLoaded", "Personagem carregado.")
+        : NSLOCTEXT("VAMPIRE", "GameLoadFailed", "Nenhum salvamento válido foi encontrado."));
+}
+
+void AVDWCharacter::ZoomCamera(float Value)
+{
+    if (CameraMode != EVDWCameraMode::Isometric || FMath::IsNearlyZero(Value))
+    {
+        return;
+    }
+
+    IsometricCamera->OrthoWidth = FMath::Clamp(
+        IsometricCamera->OrthoWidth - Value * 140.0f, 1450.0f, 3300.0f);
+}
+
+void AVDWCharacter::UpdateClassVisuals()
+{
+    FLinearColor BodyColor(0.11f, 0.045f, 0.04f, 1.0f);
+    FLinearColor HeadColor(0.62f, 0.50f, 0.42f, 1.0f);
+    FLinearColor CloakColor(0.055f, 0.018f, 0.025f, 1.0f);
+
+    if (CharacterClass == EVDWCharacterClass::Vampire)
+    {
+        BodyColor = FLinearColor(0.22f, 0.025f, 0.055f, 1.0f);
+        HeadColor = FLinearColor(0.72f, 0.68f, 0.64f, 1.0f);
+        CloakColor = FLinearColor(0.08f, 0.012f, 0.025f, 1.0f);
+    }
+    else if (CharacterClass == EVDWCharacterClass::Werewolf)
+    {
+        BodyColor = FLinearColor(0.30f, 0.20f, 0.10f, 1.0f);
+        HeadColor = FLinearColor(0.40f, 0.34f, 0.26f, 1.0f);
+        CloakColor = FLinearColor(0.12f, 0.07f, 0.035f, 1.0f);
+    }
+
+    if (UMaterialInstanceDynamic* Material = BodyVisual->CreateAndSetMaterialInstanceDynamic(0))
+    {
+        Material->SetVectorParameterValue(TEXT("Color"), BodyColor);
+    }
+    if (UMaterialInstanceDynamic* Material = HeadVisual->CreateAndSetMaterialInstanceDynamic(0))
+    {
+        Material->SetVectorParameterValue(TEXT("Color"), HeadColor);
+    }
+    if (UMaterialInstanceDynamic* Material = CloakVisual->CreateAndSetMaterialInstanceDynamic(0))
+    {
+        Material->SetVectorParameterValue(TEXT("Color"), CloakColor);
+    }
 }
