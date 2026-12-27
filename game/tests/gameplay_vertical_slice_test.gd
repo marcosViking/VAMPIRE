@@ -185,9 +185,9 @@ func _run() -> void:
 	if not _expect(int(player.get("experience")) == 99, "XP no nível máximo deve ser limitado a 99 e permanecer compatível com o schema."):
 		return
 	var sheet: Dictionary = player.call("get_character_sheet")
-	if not _expect(is_equal_approx(float(sheet.melee_damage), float(player.get("_profile").melee_damage) + 196.0), "Ficha deve exibir o mesmo dano base escalado que o combate usa."):
+	if not _expect(is_equal_approx(float(sheet["melee_damage"]), float(player.call("_get_melee_damage"))), "Ficha deve exibir o mesmo dano calculado pelo combate."):
 		return
-	if not _expect(bool(player.call("save_character", save_path)), "Save no nível máximo deve continuar válido.")
+	if not _expect(bool(player.call("save_character", save_path)), "Save no nível máximo deve continuar válido."):
 		return
 
 	player.call("take_damage", 100000.0)
