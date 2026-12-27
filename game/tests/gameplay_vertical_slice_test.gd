@@ -32,6 +32,7 @@ func _run() -> void:
 	await process_frame
 	if not _expect(melee_target.health < initial_melee_health, "Ataque básico precisa aplicar dano ao inimigo próximo."):
 		return
+	await _clear_enemies()
 
 	player.call("set_character_class", &"human")
 	var human_target := _spawn_enemy(Vector3(0.0, 0.0, -8.0))
@@ -43,6 +44,7 @@ func _run() -> void:
 		return
 	if not _expect(player.get("resource") < human_resource, "Disparo Tático deve consumir Foco."):
 		return
+	await _clear_enemies()
 
 	player.call("set_character_class", &"vampire")
 	player.set("health", 45.0)
@@ -57,6 +59,7 @@ func _run() -> void:
 		return
 	if not _expect(player.get("resource") < vampire_resource, "Toque Predatório deve consumir Sangue."):
 		return
+	await _clear_enemies()
 
 	player.call("set_character_class", &"werewolf")
 	var werewolf_target := _spawn_enemy(Vector3(2.0, 0.0, -2.0))
@@ -66,6 +69,14 @@ func _run() -> void:
 	if not _expect(werewolf_target.health < werewolf_initial, "Ruptura Feral deve atingir alvos em área."):
 		return
 	if not _expect(player.get("is_feral_form"), "Ruptura Feral deve ativar a forma feral temporária."):
+		return
+	await _clear_enemies()
+	var reward_enemy := _spawn_enemy(Vector3(0.0, 0.0, -2.0))
+	await process_frame
+	var xp_before_kill: int = int(player.get("experience"))
+	reward_enemy.call("take_damage", 1000.0, player)
+	await process_frame
+	if not _expect(int(player.get("experience")) == xp_before_kill + 25, "Derrotar um inimigo deve conceder XP exatamente uma vez."):
 		return
 
 	var saved_xp: int = int(player.get("experience"))
@@ -97,6 +108,13 @@ func _spawn_enemy(position: Vector3) -> Node:
 	root.add_child(enemy)
 	enemy.global_position = position
 	return enemy
+
+
+func _clear_enemies() -> void:
+	for enemy in get_nodes_in_group("enemies"):
+		if is_instance_valid(enemy):
+			enemy.queue_free()
+	await process_frame
 
 
 func _expect(condition: bool, message: String) -> bool:
