@@ -59,6 +59,12 @@ assert(characterHeader.includes("IsometricCamera") && characterHeader.includes("
 assert(characterSource.includes("ProjectionMode = ECameraProjectionMode::Orthographic"), "Isometric camera must use orthographic projection.");
 assert(characterSource.includes("FirstPersonCamera->FieldOfView"), "First-person camera must use perspective FOV.");
 assert(characterSource.includes("IsometricCamera->SetActive(!bUseFirstPerson)") && characterSource.includes("FirstPersonCamera->SetActive(bUseFirstPerson)"), "Camera switching must activate only one camera.");
+for (const viewPart of ["FirstPersonLeftArm", "FirstPersonLeftHand", "FirstPersonMagicOrb", "FirstPersonMagicLight", "FirstPersonRightArm", "FirstPersonRightHand", "FirstPersonSwordBlade", "FirstPersonSwordGuard", "FirstPersonSwordGrip"]) {
+  assert(characterHeader.includes(viewPart) && characterSource.includes(viewPart), `First-person presentation component missing: ${viewPart}`);
+}
+assert(characterSource.includes("FindEnemyInView") && characterSource.includes("LineTraceSingleByChannel") && characterSource.includes("FirstPersonCamera->GetForwardVector"), "First-person attacks must aim from the active camera.");
+assert(characterSource.includes("UpdateFirstPersonPresentation") && characterSource.includes("FirstPersonAbilityPulseRemaining"), "First-person weapon sway and ability pulse are required.");
+
 for (const contract of ["PerformBasicAttack", "ActivateClassAbility", "BuildProfile", "GainExperience", "SaveCharacter", "LoadCharacter", "TakeDamage", "FindEnemiesInRadius"]) {
   assert(characterHeader.includes(contract) || characterSource.includes(contract), `Player gameplay contract missing: ${contract}`);
 }
@@ -81,6 +87,7 @@ assert(enemySource.includes("AttackCooldownRemaining") && enemySource.includes("
 const gameMode = await read("Unreal/Source/VampireDarkWorld/Private/VDWGameMode.cpp");
 assert(gameMode.includes("DefaultPawnClass = AVDWCharacter::StaticClass()"), "GameMode must use the shared dual-camera character.");
 assert(gameMode.includes("BuildPrototypeArena") && gameMode.includes("SpawnActor<AVDWEnemyCharacter>") && gameMode.includes("AVDWHUD::StaticClass()"), "A playable arena, enemies and HUD must be configured.");
+assert(gameMode.includes("CathedralGlow") && gameMode.includes("MoonFill") && gameMode.includes("SetVolumetricFog"), "Gothic first-person lighting and fog are required.");
 
 const renderer = await read("Unreal/Config/DefaultEngine.ini");
 for (const setting of ["r.DynamicGlobalIlluminationMethod=1", "r.ReflectionMethod=1", "r.Nanite.ProjectEnabled=True", "r.Shadow.Virtual.Enable=1"]) {
@@ -95,6 +102,7 @@ for (const action of ["MoveForward", "MoveRight", "ToggleCamera", "SelectHuman",
 const hudHeader = await read("Unreal/Source/VampireDarkWorld/Public/VDWHUD.h");
 const hudSource = await read("Unreal/Source/VampireDarkWorld/Private/VDWHUD.cpp");
 assert(hudHeader.includes("AVDWHUD") && hudSource.includes("DrawHUD") && hudSource.includes("DrawStatusBar"), "Playable HUD contract is missing.");
+assert(hudSource.includes("1ª PESSOA") && hudSource.includes("CenterX"), "First-person reticle and mode label are required.");
 
 const pickupHeader = await read("Unreal/Source/VampireDarkWorld/Public/VDWWorldPickup.h");
 const pickupSource = await read("Unreal/Source/VampireDarkWorld/Private/VDWWorldPickup.cpp");
