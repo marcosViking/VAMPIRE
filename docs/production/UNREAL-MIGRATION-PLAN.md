@@ -6,7 +6,7 @@ Substituir o protótipo Godot por uma fatia vertical Unreal com direção visual
 
 ## Estado atual — 27/12/2026
 
-<badge>Port inicial em código-fonte; build Unreal pendente</badge>
+**Status: port inicial em código-fonte; build Unreal pendente.**
 
 ### Estrutura e runtime C++
 
