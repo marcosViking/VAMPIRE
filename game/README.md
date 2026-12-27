@@ -4,7 +4,7 @@ Esta pasta contém o cliente 3D do **VAMPIRE — DARK WORLD**, desenvolvido com 
 
 ## Visual Alpha 0.3.0
 
-Versão experimental \`0.3.0-visual-alpha.1\`. O preset \`export_presets.cfg\` produz Windows Desktop x86_64. A pipeline valida importação Godot, câmera, gameplay, campanha, boot, ENet local, exportação, manifesto, checksums e execução headless do binário exportado em Windows.
+Versão experimental `0.3.0-visual-alpha.1`. O preset `export_presets.cfg` produz Windows Desktop x86_64. A pipeline valida importação Godot, câmera, gameplay, campanha, boot, ENet local, exportação, manifesto, checksums e execução headless do binário exportado em Windows.
 
 ## Conteúdo visual e jogável
 
