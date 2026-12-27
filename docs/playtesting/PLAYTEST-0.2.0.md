@@ -96,7 +96,7 @@ chmod +x ./VAMPIRE-DARK-WORLD-0.2.0-playtest.1-Dedicated-Server-Linux.x86_64
 ./VAMPIRE-DARK-WORLD-0.2.0-playtest.1-Dedicated-Server-Linux.x86_64 --headless -- --port=24817
 ```
 
-O binário escuta em todas as interfaces e expõe somente o harness de teste de transporte. Não o exponha à Internet nem o trate como servidor de jogo de produção. Para encerrar, use Ctrl+C.
+O binário escuta somente em `127.0.0.1` (loopback) e expõe somente o harness de teste de transporte. Ele não aceita conexões remotas e não deve ser modificado para escutar em interfaces públicas; não é servidor de jogo de produção. Para encerrar, use Ctrl+C.
 
 ## Feedback
 
