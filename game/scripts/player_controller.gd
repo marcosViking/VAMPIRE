@@ -186,7 +186,7 @@ func set_character_class(selected_class: StringName) -> bool:
 	_feral_time_left = 0.0
 	_ability_cooldown_left = 0.0
 	character_class_changed.emit(character_class)
-	status_message.emit("Classe alterada: %s." % String(_profile.class_name))
+	status_message.emit("Classe alterada: %s." % String(_profile.get("class_name", "Desconhecida")))
 	return true
 
 
