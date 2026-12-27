@@ -42,7 +42,7 @@ Esta entrega adiciona uma arena de combate original inspirada no fluxo de ação
 - Três perfis de classe e habilidades já presentes: Disparo Tático, Toque Predatório e Ruptura Feral.
 - Poções de vida/recurso, recolhimento por contato e drops probabilísticos dos inimigos.
 - HUD Canvas com vida, recurso, nível, XP, poções, alvo e objetivos; a primeira pessoa adiciona retículo central e instruções próprias.
-- Arena com portal/catedral gótica de blockout, luzes quentes de tochas, luz vermelha no vitral, preenchimento azulado superior e fog volumétrico.
+- Arena com portal/catedral gótica de blockout, lua de geometria provisória, luzes quentes de tochas, luz vermelha no vitral, preenchimento azulado superior, bloom/vinheta e fog volumétrico.
 - Save/load de posição, personagem, progressão e quantidade de poções.
 
 Os salvamentos anteriores ao inventário (schema v1) são carregados com 3 poções de vida e 2 de recurso; os novos salvamentos usam schema v2 e gravam as quantidades atuais.
