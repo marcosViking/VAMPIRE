@@ -1,0 +1,13 @@
+VAMPIRE — DARK WORLD uses Unreal Engine 5.9.
+
+Unreal Engine is proprietary technology licensed by Epic Games under the applicable Unreal Engine End User License Agreement (EULA). It is not distributed under the MIT license. This repository does not include Unreal Engine source code or binaries.
+
+Official licensing information:
+https://www.unrealengine.com/license
+
+Unreal Engine 5.9 EULA update (effective 10 December 2026):
+https://www.unrealengine.com/news/whats-changing-in-the-unreal-engine-eula-with-5-9
+
+Standard game royalties may apply above the applicable lifetime gross-revenue threshold. Review the EULA, current licensing options, third-party asset licenses and distribution obligations before release.
+
+The game's original code and assets are separate from Epic's engine technology. Do not relicense, package or distribute Epic-owned engine code/assets under the project's license.
