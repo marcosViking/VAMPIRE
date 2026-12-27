@@ -4,6 +4,17 @@
 
 Esta entrega adiciona uma arena de combate original inspirada no fluxo de ação isométrico de ARPGs clássicos: clicar para deslocar/selecionar um inimigo, aproximar-se, atacar, usar habilidades, recolher poções e ganhar experiência. Não reproduz mapas, personagens, arte, áudio ou textos de Diablo II.
 
+## Direção visual oficial e HUD
+
+A identidade visual de jogo passa a ter duas perspectivas sobre o mesmo personagem e a mesma sessão:
+
+- **Primeira pessoa (FPS):** enquadramento de combate na altura dos olhos, inspirado na leitura de um FPS tático: mãos e equipamento no primeiro plano, mira central, mouse para olhar e combate direcionado pelo centro da câmera.
+- **Terceira pessoa isométrica (ARPG):** câmera elevada/ortográfica, personagem inteiro legível, movimentação por clique e combate com leitura de arena inspirada em ARPGs clássicos.
+- **HUD inferior persistente:** dock gótico na borda inferior nas duas câmeras, com vida à esquerda, habilidades no centro, recurso à direita e XP na base. Poções ficam identificadas nos atalhos 4 e 5. Radar, objetivo e alvo permanecem em áreas superiores para não competir com a barra de ação.
+- **Unidade de jogo:** alternar com V muda apenas a câmera e a apresentação; personagem, posição, atributos, inimigos, recursos, cooldowns e progresso permanecem compartilhados.
+
+A referência é uma direção de arte original de fantasia gótica. Não copiar interface, ícones, mapas, personagens, modelos, animações ou outros assets protegidos de jogos existentes. O HUD atual é um layout funcional em Canvas C++; slots e visuais ainda precisam de arte final e migração para UMG.
+
 ## Como executar no Unreal Engine 5.9
 
 1. Abra o projeto `Unreal/VampireDarkWorld.uproject`.
