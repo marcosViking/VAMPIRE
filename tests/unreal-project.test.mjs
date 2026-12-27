@@ -42,6 +42,35 @@ test("the C++ player implements all three class profiles, combat and versioned p
   assert.match(save, /CurrentSchemaVersion = 2/);
 });
 
+test("first-person mode renders arms, blade, blood magic and camera-aimed combat", async () => {
+  const header = await read("Unreal/Source/VampireDarkWorld/Public/VDWCharacter.h");
+  const source = await read("Unreal/Source/VampireDarkWorld/Private/VDWCharacter.cpp");
+  const hud = await read("Unreal/Source/VampireDarkWorld/Private/VDWHUD.cpp");
+  for (const viewPart of [
+    "FirstPersonLeftArm", "FirstPersonLeftHand", "FirstPersonMagicOrb",
+    "FirstPersonMagicLight", "FirstPersonRightArm", "FirstPersonRightHand",
+    "FirstPersonSwordBlade", "FirstPersonSwordGuard", "FirstPersonSwordGrip"
+  ]) {
+    assert.ok(header.includes(viewPart), `first-person view model part missing: ${viewPart}`);
+  }
+  assert.match(source, /FindEnemyInView/);
+  assert.match(source, /LineTraceSingleByChannel/);
+  assert.match(source, /FirstPersonAbilityPulseRemaining/);
+  assert.match(source, /UpdateFirstPersonPresentation/);
+  assert.match(source, /FirstPersonCamera->GetForwardVector/);
+  assert.match(hud, /1ª PESSOA/);
+  assert.match(hud, /CenterX/);
+});
+
+test("gothic first-person arena lighting and set dressing are configured", async () => {
+  const gameMode = await read("Unreal/Source/VampireDarkWorld/Private/VDWGameMode.cpp");
+  assert.match(gameMode, /CathedralGlow/);
+  assert.match(gameMode, /MoonFill/);
+  assert.match(gameMode, /SpawnTorch/);
+  assert.match(gameMode, /SetVolumetricFog/);
+  assert.match(gameMode, /rose-window|rose/i);
+});
+
 test("enemy C++ class chases, attacks, dies once and awards XP", async () => {
   const header = await read("Unreal/Source/VampireDarkWorld/Public/VDWEnemyCharacter.h");
   const source = await read("Unreal/Source/VampireDarkWorld/Private/VDWEnemyCharacter.cpp");
