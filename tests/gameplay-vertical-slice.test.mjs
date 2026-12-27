@@ -56,6 +56,9 @@ test("each class exposes a distinct original active ability and resource", async
     assert.match(profile, term);
   }
   assert.match(controller, /is_feral_form/);
+  const meleeCalculation = controller.slice(controller.indexOf("func _get_melee_damage"), controller.indexOf("func get_character_sheet"));
+  assert.match(meleeCalculation, /feral_damage_multiplier/);
+  assert.match(controller, /var damage: float = _get_melee_damage\(\)/);
   assert.match(profile, /Foco/);
   assert.match(profile, /Sangue/);
   assert.match(profile, /Fúria/);
