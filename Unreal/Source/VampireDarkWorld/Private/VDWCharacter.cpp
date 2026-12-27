@@ -7,6 +7,8 @@
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "InputCoreTypes.h"
+#include "Math/RotationMatrix.h"
+#include "Components/InputComponent.h"
 
 AVDWCharacter::AVDWCharacter()
 {
@@ -79,6 +81,7 @@ void AVDWCharacter::SetCameraMode(EVDWCameraMode NewMode)
     FirstPersonCamera->SetActive(bUseFirstPerson);
     GetMesh()->SetOwnerNoSee(bUseFirstPerson);
 
+    bUseControllerRotationPitch = bUseFirstPerson;
     bUseControllerRotationYaw = bUseFirstPerson;
     GetCharacterMovement()->bOrientRotationToMovement = !bUseFirstPerson;
 
