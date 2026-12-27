@@ -247,14 +247,14 @@ void AVDWGameMode::BuildPrototypeArena()
         AVDWWorldPickup::StaticClass(), FVector(-240.0f, -160.0f, 80.0f), FRotator::ZeroRotator);
     if (HealthPickup)
     {
-        HealthPickup->PickupType = EVDWPickupType::HealthPotion;
+        HealthPickup->SetPickupType(EVDWPickupType::HealthPotion);
     }
 
     AVDWWorldPickup* ResourcePickup = World->SpawnActor<AVDWWorldPickup>(
         AVDWWorldPickup::StaticClass(), FVector(240.0f, -160.0f, 80.0f), FRotator::ZeroRotator);
     if (ResourcePickup)
     {
-        ResourcePickup->PickupType = EVDWPickupType::ResourcePotion;
+        ResourcePickup->SetPickupType(EVDWPickupType::ResourcePotion);
     }
 }
 
