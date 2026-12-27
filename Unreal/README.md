@@ -52,7 +52,7 @@ A referência é uma direção de arte original de fantasia gótica. Não copiar
 - Clique para mover/selecionar alvo, perseguição automática e ataque ao aproximar.
 - Três perfis de classe e habilidades já presentes: Disparo Tático, Toque Predatório e Ruptura Feral.
 - Poções de vida/recurso, recolhimento por contato e drops probabilísticos dos inimigos.
-- HUD Canvas com vida, recurso, nível, XP, poções, alvo e objetivos; a primeira pessoa adiciona retículo central e instruções próprias.
+- HUD Canvas inferior compartilhado pelas duas câmeras, com vida à esquerda, habilidades/atalhos ao centro, recurso à direita e XP em linha própria na base; poções usam os atalhos 4/5. A primeira pessoa adiciona retículo central.
 - Arena com portal/catedral gótica de blockout, lua de geometria provisória, luzes quentes de tochas, luz vermelha no vitral, preenchimento azulado superior, bloom/vinheta e fog volumétrico.
 - Save/load de posição, personagem, progressão e quantidade de poções.
 
@@ -64,7 +64,7 @@ Os salvamentos anteriores ao inventário (schema v1) são carregados com 3 poç�
 - O cenário e o equipamento em primeira pessoa usam primitivas básicas do Unreal, não o kit artístico final de Santa Bruma. As marcas no piso são placeholders coloridos, não poças PBR com reflexos reais.
 - A perseguição e o clique-para-mover funcionam apenas em espaço aberto; não há NavMesh, desvio inteligente de obstáculos ou pathfinding ainda.
 - Inimigos usam proxies estáticos e não têm skeletal mesh, rig, animações ou comportamento tático.
-- HUD usa Canvas C++ como interface funcional inicial; não é ainda o HUD UMG de produção.
+- HUD inferior usa Canvas C++ como interface funcional inicial; a migração para UMG e os ícones/arte final dos slots continuam pendentes.
 - Não há inventário/equipamentos, árvore de habilidades, campanha, diálogos, multiplayer ou menus completos.
 - A primeira pessoa agora tem viewmodel geométrico e aiming por trace, mas ainda não tem mãos esqueléticas, animação de espada, ataque de magia em Niagara, câmera de impacto, áudio ou armas finais.
 - Esta mudança ainda precisa de compilação UHT/UBT com UE 5.9 e validação visual/runtime. A CI de Node valida contratos de fonte, não substitui a build da Unreal.
