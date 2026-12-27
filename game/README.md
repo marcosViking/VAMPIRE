@@ -1,35 +1,36 @@
 # Cliente legado — Godot Engine 4.8
 
-<aside>
-Esta pasta preserva o protótipo Godot usado antes da decisão de migração para Unreal Engine 5.9. **Não é mais o runtime oficial nem recebe novas funcionalidades.**
-</aside>
+> **Protótipo histórico.** A engine oficial do VAMPIRE — DARK WORLD é Unreal Engine 5.9. Esta pasta preserva o código Godot 4.8 como referência temporária para os sistemas de personagem, combate, campanha e persistência implementados antes da migração. Não é o runtime oficial e não recebe novas funcionalidades.
 
-## Conteúdo legado preservado
+## Conteúdo legado preservado no repositório
 
-O protótipo 0.2.0/Visual Alpha 0.3.0 contém:
-- uma entidade `CharacterBody3D` com câmera isométrica e primeira pessoa;
-- perfis de Humano, Vampiro e Lobisomem;
-- combate local, habilidades iniciais, inimigos, missão e progressão;
-- HUD, ficha e save/load local;
-- campanha greybox de cinco regiões e quinze missões;
-- reconstrução procedural da Cidade Velha de Santa Bruma;
-- smoke tests de câmera, apresentação, gameplay e rede ENet local.
+- Uma entidade `CharacterBody3D` e duas câmeras: isométrica e primeira pessoa.
+- Perfis de Humano, Vampiro e Lobisomem.
+- Ataque básico e habilidade inicial por classe.
+- Sentinelas com perseguição/ataque simples, vida, morte e XP.
+- Missão de eliminação, atributos, recurso, progressão e save/load local.
+- Catálogo greybox de cinco regiões e quinze missões, ainda sem arte final.
+- Harness ENet local para smoke test de transporte, sem multiplayer de produção.
 
-Esses arquivos servem como referência para portar comportamento, regras e dados. Não copiar a arquitetura Godot literalmente para Unreal.
+## Executar a referência legada
 
-## Executar somente a referência legada
+Requer Godot 4.8.0 stable.
 
-Requer Godot **4.8.0 stable**.
+```bash
+godot --editor --path game
+godot --path game
+```
 
-    godot --editor --path game
-    godot --path game
+Controles do protótipo: WASD mover; Espaço pular; V alternar câmera; 1/2/3 selecionar classe de teste; F atacar; Q habilidade; C ficha; F5 salvar; F9 carregar.
 
-No protótipo legado, a troca de classe preserva a proporção atual de vida e recurso, mantém os cooldowns ativos e conserva nível/XP. Isso é comportamento do protótipo, não a especificação final de troca de classe.\n\nControles legados: WASD mover; Espaço pular; V alternar câmera; 1/2/3 selecionar classe de teste; F atacar; Q habilidade; C ficha; F5 salvar; F9 carregar.
+A troca de classe preserva a proporção atual de vida/recurso, mantém cooldowns ativos e conserva nível/XP. Isso é comportamento do protótipo, não especificação final da nova versão.
 
-## Estado e limitações
+## Limites
 
-- As malhas são majoritariamente procedurais e não representam arte final.
-- O cliente não é multiplayer de produção.
-- Build/export e screenshot neste diretório são evidência do protótipo Godot, não da versão Unreal.
-- Os testes Godot podem continuar como regressão de referência enquanto a paridade Unreal é implementada.
-- Esta pasta só será removida após a fatia vertical Unreal passar os gates de migração, gameplay e revisão visual.
+- As malhas e mapas são principalmente greybox/procedurais, não arte final.
+- Não há modelos/rigs/animações/VFX/áudio de produção.
+- A IA é simples e não usa navegação avançada.
+- O multiplayer continua sendo apenas um harness local.
+- Build/export/screenshot Godot são evidências do protótipo antigo, não da versão Unreal.
+- Não copiar a arquitetura Nodes/GDScript literalmente: portar comportamento e dados para o modelo C++/Blueprint.
+- Esta pasta só será removida quando a versão Unreal passar os gates de paridade, compilação e homologação.
