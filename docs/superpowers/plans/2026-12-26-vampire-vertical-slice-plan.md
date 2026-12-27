@@ -88,8 +88,9 @@
 - [x] Update project docs with implemented scope and explicit remaining external/production gates.
 - [x] Add Playtest 0.2.0 guide and set project version to `0.2.0-playtest.1`.
 - [x] Update build script/pipeline to make version configurable and export 0.2.0 ZIP from this branch.
-- [x] Run CI: validation, 31 Node tests, Godot import, camera/gait smoke, gameplay/AI/HUD/mission/save regressions, boot and two-client ENet.
+- [x] Run CI: validation, 32 Node tests, Godot import, camera/gait smoke, gameplay/AI/HUD/mission/save regressions, boot and two-client ENet.
 - [x] Run the exported Windows executable on a native Windows runner: checksum/provenance verification, exported camera test, exported gameplay test and main-scene boot.
+- [x] Verify both uploaded packages locally against their embedded SHA-256 manifests and confirm that both manifests share commit `a1434bc9e6e13adc347e80ee9316c7d70398a837` and tree `a6e01c8cc1b97a6b500ffe2e7cbf94542de1e427`.
 - [x] Inspect both package contents, Windows PE32+ x86-64 and Linux ELF x86-64, both embedded SHA256SUMS manifests, and both BUILD-INFO commit values.
 - [x] Update this plan with verified evidence and leave PR Draft; do not merge.
 
