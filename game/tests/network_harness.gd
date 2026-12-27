@@ -5,6 +5,7 @@ signal test_finished(success: bool, details: String)
 const SERVER_PEER_ID: int = 1
 const MAX_CLIENTS: int = 4
 const EXPECTED_CLIENTS: int = 2
+const ENET_CHANNELS: int = 2
 const TEST_STEP_DISTANCE: float = 0.5
 const WATCHDOG_SECONDS: float = 12.0
 const MAX_VERTICAL_INPUT: float = 0.0001
@@ -37,14 +38,14 @@ func start(role: String, address: String, port: int) -> int:
 
 	if _role == "server":
 		peer.set_bind_ip(address if not address.is_empty() else "0.0.0.0")
-		error = peer.create_server(port, MAX_CLIENTS)
+		error = peer.create_server(port, MAX_CLIENTS, ENET_CHANNELS)
 		if error != OK:
 			_finish(false, "SERVER_ERROR: create_server retornou %s." % error)
 			return error
 		multiplayer.multiplayer_peer = peer
 		print("NETWORK_SERVER_READY port=%d" % port)
 	elif _role == "client":
-		error = peer.create_client(address, port)
+		error = peer.create_client(address, port, ENET_CHANNELS)
 		if error != OK:
 			_finish(false, "CLIENT_ERROR: create_client retornou %s." % error)
 			return error
@@ -117,11 +118,13 @@ func request_move(direction: Vector3, request_id: int) -> void:
 	if absf(direction.y) > MAX_VERTICAL_INPUT:
 		_server_rejected_vertical_direction[sender_id] = true
 		print("NETWORK_SERVER_REJECTED_VERTICAL_DIRECTION peer=%d" % sender_id)
+		_try_finish_server_after_replication()
 		return
 
 	if direction.length_squared() > 1.0001:
 		_server_rejected_oversized_direction[sender_id] = true
 		print("NETWORK_SERVER_REJECTED_OVERSIZED_DIRECTION peer=%d" % sender_id)
+		_try_finish_server_after_replication()
 		return
 
 	if direction.length_squared() < 0.0001:
