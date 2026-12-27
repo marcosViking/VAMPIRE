@@ -17,7 +17,7 @@ A decisão editorial não representa licença, parceria ou afiliação oficial. 
 | PR #1 — Narrativa e conteúdo | Base documental, classes, ficha original e governança de conteúdo. |
 | PR #2 — Câmeras Godot | Implementação histórica substituída pela ADR-0001; código permanece como referência. |
 | PR #4 — Fatia vertical Godot 0.2.0 | Combate, habilidades, inimigos, missão, HUD, progressão e save/load do protótipo legado. |
-| PR #8 — Visual Godot 0.3.0 | Reconstrução procedural arquivada; não é arte final nem alvo de release. |
+| PR #8 — Visual Godot 0.3.0 | Proposta visual não integrada em `main` e não incluída nesta migração limpa; substituída pela direção de arte Unreal. |
 | PR #9 — Migração Unreal 5.9 | Bootstrap C++ e primeira passagem de gameplay portados; compilação e runtime ainda pendentes. |
 
 ## Estado da migração Unreal
