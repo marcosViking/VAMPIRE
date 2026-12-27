@@ -17,7 +17,7 @@ func _ready() -> void:
 	get_tree().root.add_child(harness, true)
 	harness.connect("test_finished", Callable(self, "_on_smoke_finished"))
 
-	var error: int = harness.call("start", "server", "0.0.0.0", port)
+	var error: int = harness.call("start", "server", "127.0.0.1", port)
 	if error != OK:
 		get_tree().quit(1)
 		return
