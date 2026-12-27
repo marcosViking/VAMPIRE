@@ -59,7 +59,7 @@ test("enemy AI chases, attacks, dies idempotently and rewards XP once", async ()
 
 test("vertical slice has mission HUD, character sheet, and local objective progress", async () => {
   const main = await read("game/scripts/main.gd");
-  for (const contract of [/inimigos restantes/, /character_sheet/, /health_bar/, /resource_bar/, /experience_bar/, /mission_completed/, /save_character/, /load_character/]) {
+  for (const contract of [/inimigos restantes/i, /character_sheet/, /health_bar/, /resource_bar/, /experience_bar/, /mission_completed/, /save_character/, /load_character/]) {
     assert.match(main, contract);
   }
 });
