@@ -17,7 +17,11 @@ const requiredFiles = [
   "Unreal/Source/VampireDarkWorld/Private/VDWCharacterSaveGame.cpp",
   "Unreal/Config/DefaultEngine.ini",
   "Unreal/Config/DefaultInput.ini",
-  "Unreal/Content/README.md"
+  "Unreal/Content/README.md",
+  "Unreal/Source/VampireDarkWorld/Public/VDWHUD.h",
+  "Unreal/Source/VampireDarkWorld/Private/VDWHUD.cpp",
+  "Unreal/Source/VampireDarkWorld/Public/VDWWorldPickup.h",
+  "Unreal/Source/VampireDarkWorld/Private/VDWWorldPickup.cpp"
 ];
 
 async function read(path) {
@@ -59,6 +63,9 @@ for (const contract of ["PerformBasicAttack", "ActivateClassAbility", "BuildProf
   assert(characterHeader.includes(contract) || characterSource.includes(contract), `Player gameplay contract missing: ${contract}`);
 }
 assert(characterSource.includes("FirstPersonPivot") && characterHeader.includes("FirstPersonPivot"), "First-person pitch must be isolated to a camera pivot.");
+assert(characterSource.includes("GetHitResultUnderCursor") && characterSource.includes("MoveDestination") && characterSource.includes("CommandTarget"), "Isometric point-and-click commands are required.");
+assert(characterSource.includes("UseHealthPotion") && characterSource.includes("UseResourcePotion") && characterSource.includes("HealthPotions"), "Quick-use potion inventory is required.");
+assert(characterSource.includes("virtual void PossessedBy(AController* NewController) override;"), "Cursor input must be initialized after player possession.");
 assert(characterSource.includes("Toque Predatório") && characterSource.includes("Disparo Tático") && characterSource.includes("Ruptura Feral"), "Class ability names are missing.");
 assert(characterSource.includes("SaveGameToSlot") && characterSource.includes("LoadGameFromSlot"), "Local save/load implementation is missing.");
 assert(characterSource.includes("SchemaVersion") && characterSource.includes("CharacterClassId"), "Save schema validation and class mapping are missing.");
@@ -73,6 +80,7 @@ assert(enemySource.includes("AttackCooldownRemaining") && enemySource.includes("
 
 const gameMode = await read("Unreal/Source/VampireDarkWorld/Private/VDWGameMode.cpp");
 assert(gameMode.includes("DefaultPawnClass = AVDWCharacter::StaticClass()"), "GameMode must use the shared dual-camera character.");
+assert(gameMode.includes("BuildPrototypeArena") && gameMode.includes("SpawnActor<AVDWEnemyCharacter>") && gameMode.includes("AVDWHUD::StaticClass()"), "A playable arena, enemies and HUD must be configured.");
 
 const renderer = await read("Unreal/Config/DefaultEngine.ini");
 for (const setting of ["r.DynamicGlobalIlluminationMethod=1", "r.ReflectionMethod=1", "r.Nanite.ProjectEnabled=True", "r.Shadow.Virtual.Enable=1"]) {
@@ -80,9 +88,18 @@ for (const setting of ["r.DynamicGlobalIlluminationMethod=1", "r.ReflectionMetho
 }
 
 const input = await read("Unreal/Config/DefaultInput.ini");
-for (const action of ["MoveForward", "MoveRight", "ToggleCamera", "SelectHuman", "SelectVampire", "SelectWerewolf", "BasicAttack", "ClassAbility"]) {
+for (const action of ["MoveForward", "MoveRight", "ToggleCamera", "SelectHuman", "SelectVampire", "SelectWerewolf", "BasicAttack", "ClassAbility", "CommandClick", "ClassAbilityAlt", "UseHealthPotion", "UseResourcePotion", "SaveGame", "LoadGame", "CameraZoom"]) {
   assert(input.includes(`ActionName="${action}"`) || input.includes(`AxisName="${action}"`), `Input mapping missing: ${action}`);
 }
+
+const hudHeader = await read("Unreal/Source/VampireDarkWorld/Public/VDWHUD.h");
+const hudSource = await read("Unreal/Source/VampireDarkWorld/Private/VDWHUD.cpp");
+assert(hudHeader.includes("AVDWHUD") && hudSource.includes("DrawHUD") && hudSource.includes("DrawStatusBar"), "Playable HUD contract is missing.");
+
+const pickupHeader = await read("Unreal/Source/VampireDarkWorld/Public/VDWWorldPickup.h");
+const pickupSource = await read("Unreal/Source/VampireDarkWorld/Private/VDWWorldPickup.cpp");
+assert(pickupHeader.includes("EVDWPickupType") && pickupSource.includes("OnComponentBeginOverlap"), "Collectable pickup actor is missing.");
+assert(pickupSource.includes("AddHealthPotion") && pickupSource.includes("AddResourcePotion"), "Potion pickup effects are missing.");
 
 const adr = await read("docs/decisions/ADR-0001-engine-selection.md");
 assert(/Unreal Engine 5\.9 passa a ser a engine oficial/i.test(adr), "ADR-0001 does not designate Unreal Engine 5.9 as official.");
