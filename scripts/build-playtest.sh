@@ -7,7 +7,7 @@ BUILD_SOURCE_COMMIT="${VAMPIRE_BUILD_SOURCE_COMMIT:-$BUILD_COMMIT}"
 BUILD_TREE="$(git -C "$ROOT_DIR" rev-parse 'HEAD^{tree}')"
 BUILD_BRANCH="${VAMPIRE_BUILD_BRANCH:-${GITHUB_REF_NAME:-$(git -C "$ROOT_DIR" branch --show-current)}}"
 GODOT_BIN="${GODOT_BIN:-godot}"
-PLAYTEST_VERSION="${VAMPIRE_PLAYTEST_VERSION:-0.2.0-playtest.1}"
+PLAYTEST_VERSION="${VAMPIRE_PLAYTEST_VERSION:-0.3.0-visual-alpha.1}"
 OUTPUT_DIR="${1:-$ROOT_DIR/dist}"
 
 mkdir -p "$OUTPUT_DIR"
@@ -25,7 +25,7 @@ fi
 "$GODOT_BIN" --headless --path "$ROOT_DIR/game" --export-debug "Windows Desktop" "$BINARY_PATH"
 test -s "$BINARY_PATH"
 
-cp "$ROOT_DIR/docs/playtesting/PLAYTEST-0.2.0.md" "$OUTPUT_DIR/README-PLAYTEST.txt"
+cp "$ROOT_DIR/docs/playtesting/PLAYTEST-0.3.0.md" "$OUTPUT_DIR/README-PLAYTEST.txt"
 cp "$ROOT_DIR/docs/playtesting/THIRD-PARTY-NOTICES.md" "$OUTPUT_DIR/THIRD-PARTY-NOTICES.txt"
 cp "$ROOT_DIR/THIRD_PARTY_NOTICES/GODOT_LICENSE.txt" "$OUTPUT_DIR/GODOT_LICENSE.txt"
 cp "$ROOT_DIR/THIRD_PARTY_NOTICES/GODOT_COPYRIGHT.txt" "$OUTPUT_DIR/GODOT_COPYRIGHT.txt"
@@ -88,7 +88,7 @@ chmod +x "$SERVER_BINARY"
 # Verifica o executável Linux exportado, não apenas o harness executado pelo editor.
 bash "$ROOT_DIR/scripts/run_dedicated_server_smoke.sh" "$SERVER_BINARY"
 
-cp "$ROOT_DIR/docs/playtesting/PLAYTEST-0.2.0.md" "$SERVER_DIR/README-PLAYTEST.txt"
+cp "$ROOT_DIR/docs/playtesting/PLAYTEST-0.3.0.md" "$SERVER_DIR/README-PLAYTEST.txt"
 cp "$ROOT_DIR/docs/playtesting/THIRD-PARTY-NOTICES.md" "$SERVER_DIR/THIRD-PARTY-NOTICES.txt"
 cp "$ROOT_DIR/THIRD_PARTY_NOTICES/GODOT_LICENSE.txt" "$SERVER_DIR/GODOT_LICENSE.txt"
 cp "$ROOT_DIR/THIRD_PARTY_NOTICES/GODOT_COPYRIGHT.txt" "$SERVER_DIR/GODOT_COPYRIGHT.txt"
