@@ -217,7 +217,7 @@ func _build_hud() -> void:
 	top_box.add_theme_constant_override("separation", 4)
 	top_panel.add_child(top_box)
 
-	_status_label = _make_label("VAMPIRE — DARK WORLD | PLAYTEST 0.2.0", 19, Color(0.96, 0.93, 0.9, 1.0))
+	_status_label = _make_label("VAMPIRE — DARK WORLD | VISUAL ALPHA 0.3.0", 19, Color(0.96, 0.93, 0.9, 1.0))
 	top_box.add_child(_status_label)
 
 	var level_label := _make_label("Nível, classe e perspectiva aparecem aqui.", 14, Color(0.78, 0.81, 0.88, 1.0))
