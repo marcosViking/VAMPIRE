@@ -16,27 +16,27 @@ A decisão V5/conteúdo original não representa licença, parceria ou afiliaç�
 
 | PR | Diretoria / escopo | Entrega principal |
 |---|---|---|
-| **PR 01** | Narrativa e Conteúdo | Base documental, três classes, ficha original em formato Storyteller, decisão editorial V5 para domínio Vampiro e governança de conteúdo original. |
-| **PR 02** | Arte e Tecnologia Visual | Direção visual documentada, Godot 4.8 e protótipo inicial de duas câmeras com silhuetas temporárias das três classes. |
-| **PR 03** | Engenharia e Gameplay | Arquitetura do jogo, contratos de domínio, criação funcional da ficha, fundação do projeto Godot e runtime. |
-| PR 04 | Personagem jogável | Controle, locomoção, animação, colisão e interação. |
-| PR 05 | Personagens e criaturas | Modelos, rigs, animações e comportamentos visuais. |
-| PR 06 | Mundo e cenários | Ambientes, exploração, iluminação, navegação e conteúdo espacial. |
-| PR 07 | Combate | Resolução em tempo real, armas humanas, defesa, dano, alvo e feedback. |
-| PR 08 | Sistemas sobrenaturais | Poderes vampíricos adaptados e sistema original de Lobisomens, conforme decisões e direitos. |
-| PR 09 | Inteligência artificial | NPCs, percepção, decisões, memória e comportamento. |
-| PR 10 | Missões e interação | Objetivos, diálogos, escolhas e consequências. |
-| PR 11 | Interface | HUD, menus, ficha e experiência de criação. |
-| PR 12 | Progressão | Experiência, melhorias, especializações e desbloqueios. |
-| PR 13 | Áudio | Música, efeitos, voz e ambiência. |
-| PR 14 | Save e persistência | Salvamento, carregamento, versões e recuperação. |
-| PR 15 | Multiplayer | Sessões, sincronização e autoridade de servidor. |
-| PR 16 | Qualidade e desempenho | Testes, profiling, otimização e compatibilidade. |
-| PR 17 | Build e publicação | Pipeline, distribuição, release e operação. |
+| **PR 01** | Narrativa e Conteúdo | Base documental, três classes, ficha original e governança de conteúdo original. |
+| **PR 02** | Arte e Tecnologia Visual | Direção visual documentada, Godot 4.8 e protótipo de duas câmeras com silhuetas temporárias. |
+| **PR 03** | Engenharia e Gameplay | Perfil das classes, combate, inimigo/IA inicial, missão de arena, HUD, progressão e save/load local (fatia 0.2.0 em validação). |
+| PR 04 | Personagem jogável | Movimento, controle, animação, colisão, interação e assets finais. |
+| PR 05 | Personagens e criaturas | Modelos, rigs, animações e comportamento avançado. |
+| PR 06 | Mundo e cenários | Ambientes, exploração, iluminação, navegação e mapas. |
+| PR 07 | Combate | Expansão do combate, defesa, dano por tipo, alvos e feedback. |
+| PR 08 | Sistemas sobrenaturais | Expansão de poderes vampíricos e sistema original de Lobisomens. |
+| PR 09 | Inteligência artificial | NPCs, percepção, decisões, memória, navegação e comportamento tático. |
+| PR 10 | Missões e interação | Objetivos, diálogos, escolhas e consequências narrativas. |
+| PR 11 | Interface | Criador completo de ficha, menus, HUD e UX final. |
+| PR 12 | Progressão | Experiência, melhorias, especializações, itens e desbloqueios. |
+| PR 13 | Áudio | Música, efeitos, voz e ambiência original/licenciada. |
+| PR 14 | Save e persistência | Migrações, backup, slots, recuperação e persistência online. |
+| PR 15 | Multiplayer | Sessões, sincronização, servidores dedicados e autoridade. |
+| PR 16 | Qualidade e desempenho | Testes, profiling, otimização e compatibilidade real. |
+| PR 17 | Build e publicação | Pipeline, distribuição, assinatura, release e operação. |
 
 ## Fase 0 — Fundação
-- [x] Estrutura inicial do repositório, documentação, templates e CI mínima.
-- [ ] Revisão independente do diff e CI verde no HEAD exato.
+- [x] Estrutura inicial, documentação, templates e CI mínima.
+- [ ] Revisão independente dos diffs e CI verde nos HEADs finais.
 - [ ] Homologação e autorização explícita para merge.
 
 ## Fase 1 — Definição do produto
@@ -46,40 +46,62 @@ A decisão V5/conteúdo original não representa licença, parceria ou afiliaç�
 - [ ] Inventariar a fonte primária V5 efetivamente consultada, versão/errata e localizadores.
 - [ ] Avaliar direitos de marcas, cenário e elementos identificadores antes de distribuição.
 - [ ] Homologar a Bíblia Narrativa, ficha e catálogos originais.
-- [ ] Fechar direção visual inicial para classes e transformações.
-- [x] Selecionar Godot Engine 4.8 e registrar decisão aprovada na ADR-0001.
-- [ ] Definir plataformas, requisitos mínimos e orçamento de desempenho.
-- [x] Implementar e validar tecnicamente as duas perspectivas em protótipo Godot no mesmo personagem.
-- [x] Criar silhuetas procedurais placeholder para as três classes e validar alternância automatizada.
-- [ ] Homologar visualmente enquadramento, legibilidade, animações e controles nas duas perspectivas.
+- [ ] Fechar direção visual final para classes, personagens e transformações.
+- [x] Selecionar Godot Engine 4.8 e registrar decisão aprovada.
+- [ ] Definir plataformas, requisitos mínimos e orçamento de desempenho em hardware.
+- [x] Implementar e testar tecnicamente as duas perspectivas no mesmo personagem.
+- [x] Criar silhuetas procedurais placeholder para as três classes.
+- [ ] Homologar visualmente enquadramento, legibilidade, animações e controles.
 
-## Protótipo técnico Godot 4.8 — PR 02
+## Protótipo técnico Godot 4.8
+- [x] Projeto Godot 4.8 e importação headless reproduzível.
+- [x] Uma entidade com câmera isométrica e primeira pessoa.
+- [x] Alternância e movimento básico.
+- [x] CI de importação, câmeras, movimento, boot e ENet local.
+- [ ] Inspeção visual em ambiente gráfico e homologação de controles.
+- [ ] Benchmark Mobile versus Compatibility no hardware-alvo.
 
-- [x] Versionar projeto Godot 4.8 e fixar a versão de validação.
-- [x] Implementar uma entidade CharacterBody3D com câmera isométrica ortogonal e câmera em primeira pessoa.
-- [x] Implementar alternância de perspectiva e movimento básico sem duplicar o personagem.
-- [x] Adicionar smoke test headless e inicialização da cena ao CI; o workflow valida o SHA exato de cada atualização e seu estado atual deve ser consultado nos checks da PR.
-- [ ] Fazer inspeção visual em ambiente gráfico e homologar enquadramento/controles.
-- [ ] Benchmark Mobile versus Compatibility em hardware-alvo.
+## Fatia vertical 0.2.0
 
-## Fase 2 — Arquitetura e fatia vertical
+- [x] Perfis de Humano, Vampiro e Lobisomem com atributos e recurso.
+- [x] Ataque básico com alcance e cooldown.
+- [x] Uma habilidade original com custo por classe.
+- [x] Inimigo inicial com perseguição, ataque e morte.
+- [x] Missão curta de arena com três alvos.
+- [x] XP, nível e recompensa por conclusão.
+- [x] HUD e painel de ficha com status/atributos.
+- [x] Save/load local com schema e validação.
+- [ ] CI completa no HEAD final incluindo smoke de gameplay.
+- [ ] Export Windows 0.2.0, manifesto e SHA-256 verificados.
+- [ ] Teste manual em Windows físico.
 
-- [x] Estrutura versionada do projeto Godot 4.8 e importação headless reproduzível em CI.
-- [ ] Pipeline de export/build distribuível e templates de exportação homologados.
-- [ ] Contratos de domínio independentes de engine para personagem, atributos, habilidades, poderes e recursos.
-- [ ] Criação funcional de uma ficha completa de cada classe.
-- [ ] Uma área representativa com movimento, colisões e interação.
-- [ ] Primeiro inimigo/NPC e combate em tempo real.
-- [ ] Arsenal humano, primeiro poder vampírico adaptado e primeiro poder de Lobisomem original.
-- [ ] Provar a leitura/controle nas duas perspectivas, sem duplicar estado.
-- [ ] UI mínima, salvamento e recuperação de progresso.
-- [x] Prova inicial ENet cliente-servidor em processos Godot headless, com rejeição de entrada inválida e replicação de estado autoritativo.
-- [ ] Exportação de servidor dedicado, múltiplos clientes, reconexão, perda de pacotes e persistência multiplayer.
+## Fase 2 — Expansão da fatia vertical
+
+- [ ] Criador completo de ficha para cada classe e validação editorial.
+- [ ] Inventário, armas/equipamentos e itens.
+- [ ] Combate expandido: bloqueio, esquiva, dano por tipo, alvos, feedback e balanceamento.
+- [ ] Poderes adicionais, progressão e transformação avançada.
+- [ ] IA com navegação, percepção, estados e tática.
+- [ ] Uma área representativa com interação, NPCs, diálogos e consequências.
+- [ ] Missões narrativas, escolhas, objetivos e recompensas.
+- [ ] Modelos, rigs, animações, roupas, VFX e áudio finais.
+- [ ] Save slots, backup e migração de schema.
+- [ ] Servidor dedicado, múltiplos clientes, autenticação, reconexão, persistência e segurança de sessão.
+- [ ] Benchmark Mobile versus Compatibility na mesma máquina/cena e em hardware-alvo.
 
 ## Fase 3 — Produção
 
-Expandir conteúdo, mapas, personagens, clãs/facções próprias, poderes e sistemas após a fatia vertical cumprir critérios de qualidade e os gates de direitos aplicáveis. O planejamento de cinco mapas permanece sujeito a validação e entrega independente.
+Expandir conteúdo, mapas, personagens, facções originais, poderes e sistemas depois de a fatia vertical passar pelos critérios de qualidade e gates de direitos. Os cinco mapas planejados continuam sujeitos a escopo, produção e validação individuais.
+
+## Gates externos que não podem ser marcados como concluídos por código
+
+- Fonte primária V5, edição/errata e localizadores efetivamente usados.
+- Avaliação qualificada e autorização para marcas, cenário e elementos de terceiros quando necessárias.
+- Homologação editorial da bíblia/ficha/conteúdo original.
+- Assinatura de binário e distribuição pública.
+- Homologação manual em hardware, benchmark e acessibilidade.
+- Revisão independente e autorização explícita para merge.
 
 ## Regra de avanço
 
-Uma fase só é concluída com evidência verificável, critérios de aceite atendidos e decisão registrada. Documentação e protótipos não devem ser reportados como funcionalidades de jogo implementadas.
+Uma fase só é concluída com evidência verificável, critérios de aceite atendidos e decisão registrada. Documentação e protótipos não devem ser reportados como funcionalidades de produção.
