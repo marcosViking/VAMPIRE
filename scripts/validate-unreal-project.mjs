@@ -87,7 +87,7 @@ assert(enemySource.includes("AttackCooldownRemaining") && enemySource.includes("
 const gameMode = await read("Unreal/Source/VampireDarkWorld/Private/VDWGameMode.cpp");
 assert(gameMode.includes("DefaultPawnClass = AVDWCharacter::StaticClass()"), "GameMode must use the shared dual-camera character.");
 assert(gameMode.includes("BuildPrototypeArena") && gameMode.includes("SpawnActor<AVDWEnemyCharacter>") && gameMode.includes("AVDWHUD::StaticClass()"), "A playable arena, enemies and HUD must be configured.");
-assert(gameMode.includes("CathedralGlow") && gameMode.includes("MoonFill") && gameMode.includes("SetVolumetricFog"), "Gothic first-person lighting and fog are required.");
+assert(gameMode.includes("CathedralGlow") && gameMode.includes("MoonFill") && gameMode.includes("MoonDiscGlow") && gameMode.includes("SetVolumetricFog"), "Gothic first-person lighting, moon focal point and fog are required.");
 
 const renderer = await read("Unreal/Config/DefaultEngine.ini");
 for (const setting of ["r.DynamicGlobalIlluminationMethod=1", "r.ReflectionMethod=1", "r.Nanite.ProjectEnabled=True", "r.Shadow.Virtual.Enable=1"]) {
