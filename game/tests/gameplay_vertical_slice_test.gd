@@ -177,10 +177,15 @@ func _run() -> void:
 	if not _expect(not bool(SAVE_SYSTEM.save_character("user://invalid-numeric.cfg", invalid_numeric_payload)), "Save deve rejeitar valor numérico armazenado como texto."):
 		return
 
-	player.set("level", 99)
+	player.set("level", 98)
 	player.set("experience", 90)
 	player.call("gain_experience", 500)
-	if not _expect(int(player.get("experience")) < 100, "XP no nível máximo deve permanecer compatível com o schema.")
+	if not _expect(int(player.get("level")) == 99, "Progressão deve alcançar o nível máximo."):
+		return
+	if not _expect(int(player.get("experience")) == 99, "XP no nível máximo deve ser limitado a 99 e permanecer compatível com o schema."):
+		return
+	var sheet: Dictionary = player.call("get_character_sheet")
+	if not _expect(is_equal_approx(float(sheet.melee_damage), float(player.get("_profile").melee_damage) + 196.0), "Ficha deve exibir o mesmo dano base escalado que o combate usa."):
 		return
 	if not _expect(bool(player.call("save_character", save_path)), "Save no nível máximo deve continuar válido.")
 		return
