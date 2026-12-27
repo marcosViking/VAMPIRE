@@ -81,6 +81,9 @@ test("o protótipo possui silhuetas distintas e alternáveis para as três class
   assert.match(scene, /res:\/\/scripts\/character_visual\.gd/);
   assert.match(smoke, /VampireCoatLeft/);
   assert.match(smoke, /WerewolfMuzzle/);
+  assert.match(visual, /set_animation_speed/);
+  assert.match(visual, /_animated_limbs/);
+  assert.match(smoke, /balanço procedural/);
 });
 
 test("PR 02 define um marco de protótipo sem marcar entregas finais como concluídas", async () => {
