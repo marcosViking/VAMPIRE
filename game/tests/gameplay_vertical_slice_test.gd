@@ -3,6 +3,7 @@ extends SceneTree
 const PROFILE_SCRIPT: Script = preload("res://scripts/character_profile.gd")
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player.tscn")
 const ENEMY_SCENE: PackedScene = preload("res://scenes/enemy.tscn")
+const MAIN_SCENE: PackedScene = preload("res://scenes/main.tscn")
 const SAVE_SYSTEM = preload("res://scripts/save_system.gd")
 
 
@@ -226,7 +227,63 @@ func _run() -> void:
 	if not _expect(not bool(player.call("activate_class_ability")), "Jogador morto não pode usar habilidade."):
 		return
 
-	print("PASS: perfil de classe, combate, habilidades, inimigo, XP, progressão e save/load.")
+	player.queue_free()
+	await process_frame
+
+	var main_scene := MAIN_SCENE.instantiate() as Node3D
+	if not _expect(main_scene != null, "A cena principal precisa instanciar."):
+		return
+	root.add_child(main_scene)
+	await process_frame
+
+	var main_player := main_scene.get("_player") as CharacterBody3D
+	var status_label := main_scene.get("_status_label") as Label
+	var health_bar := main_scene.get("_health_bar") as ProgressBar
+	var resource_bar := main_scene.get("_resource_bar") as ProgressBar
+	if not _expect(main_player != null, "A cena principal deve criar o personagem jogável."):
+		return
+	main_scene.call("_update_hud")
+	if not _expect(status_label.text.contains("Sobrevivente"), "HUD deve exibir o nome atual do personagem."):
+		return
+	if not _expect(is_equal_approx(health_bar.value, float(main_player.get("health"))), "Barra de vida deve refletir o estado real do jogador."):
+		return
+	if not _expect(is_equal_approx(resource_bar.value, float(main_player.get("resource"))), "Barra de recurso deve refletir o estado real do jogador."):
+		return
+
+	main_scene.call("_toggle_character_sheet")
+	var sheet_label := main_scene.get("_sheet_label") as Label
+	if not _expect(sheet_label.text.contains("Nome: Sobrevivente"), "Ficha deve exibir o nome real do personagem."):
+		return
+	if not _expect(sheet_label.text.contains("Dano corpo a corpo"), "Ficha deve exibir o dano derivado."):
+		return
+
+	main_scene.call("_apply_character_name", "Mara Vesper")
+	main_scene.call("_save_character")
+	main_scene.call("_apply_character_name", "Outro Nome")
+	main_scene.call("_load_character")
+	var name_input := main_scene.get("_name_input") as LineEdit
+	if not _expect(name_input.text == "Mara Vesper", "Carregar save deve atualizar o campo de nome da interface."):
+		return
+
+	var main_xp_before := int(main_player.get("experience"))
+	var mission_enemies := get_nodes_in_group("enemies")
+	if not _expect(mission_enemies.size() == 3, "A missão deve criar três Sentinelas Corrompidas."):
+		return
+	for mission_enemy in mission_enemies:
+		mission_enemy.call("take_damage", 1000.0, main_player)
+	await process_frame
+	if not _expect(bool(main_scene.get("mission_completed")), "Derrotar os três alvos deve concluir a missão."):
+		return
+	if not _expect(int(main_player.get("experience")) == main_xp_before + 125, "A missão deve conceder 25 XP por alvo e 50 XP de conclusão."):
+		return
+	var objective_label := main_scene.get("_objective_label") as Label
+	if not _expect(objective_label.text.contains("MISSÃO CONCLUÍDA"), "HUD deve refletir a conclusão da missão."):
+		return
+
+	print("PASS: gameplay, IA, ficha/HUD, missão, progressão, persistência e save/load.")
+	main_scene.queue_free()
+	await process_frame
+	quit(0)
 	quit(0)
 
 
