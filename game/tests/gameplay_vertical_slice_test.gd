@@ -27,7 +27,7 @@ func _run() -> void:
 	await process_frame
 
 	var melee_target := _spawn_enemy(Vector3(0.0, 0.0, -1.4))
-	var initial_melee_health: float = melee_target.health
+	var initial_melee_health: float = float(melee_target.get("health"))
 	player.call("attack_nearby")
 	await process_frame
 	if not _expect(melee_target.health < initial_melee_health, "Ataque básico precisa aplicar dano ao inimigo próximo."):
@@ -36,7 +36,7 @@ func _run() -> void:
 
 	player.call("set_character_class", &"human")
 	var human_target := _spawn_enemy(Vector3(0.0, 0.0, -8.0))
-	var human_initial: float = human_target.health
+	var human_initial: float = float(human_target.get("health"))
 	var human_resource: float = player.get("resource")
 	player.call("activate_class_ability")
 	await process_frame
@@ -49,7 +49,7 @@ func _run() -> void:
 	player.call("set_character_class", &"vampire")
 	player.set("health", 45.0)
 	var vampire_target := _spawn_enemy(Vector3(0.0, 0.0, -2.5))
-	var vampire_initial: float = vampire_target.health
+	var vampire_initial: float = float(vampire_target.get("health"))
 	var vampire_resource: float = player.get("resource")
 	player.call("activate_class_ability")
 	await process_frame
@@ -63,7 +63,7 @@ func _run() -> void:
 
 	player.call("set_character_class", &"werewolf")
 	var werewolf_target := _spawn_enemy(Vector3(2.0, 0.0, -2.0))
-	var werewolf_initial: float = werewolf_target.health
+	var werewolf_initial: float = float(werewolf_target.get("health"))
 	player.call("activate_class_ability")
 	await process_frame
 	if not _expect(werewolf_target.health < werewolf_initial, "Ruptura Feral deve atingir alvos em área."):
@@ -103,8 +103,8 @@ func _run() -> void:
 	quit(0)
 
 
-func _spawn_enemy(position: Vector3) -> Node:
-	var enemy := ENEMY_SCENE.instantiate()
+func _spawn_enemy(position: Vector3) -> Node3D:
+	var enemy := ENEMY_SCENE.instantiate() as Node3D
 	root.add_child(enemy)
 	enemy.global_position = position
 	return enemy
