@@ -8,8 +8,8 @@ test("Visual Alpha 0.3.0 is explicitly versioned as the gothic visual reconstruc
   const project = await read("game/project.godot");
   const guide = await read("docs/playtesting/PLAYTEST-0.3.0.md");
 
-  assert.match(project, /config\/name="VAMPIRE — DARK WORLD \| Playtest 0\.2\.0"/);
-  assert.match(project, /config\/version="0\.2\.0"/);
+  assert.match(project, /config\/name="VAMPIRE — DARK WORLD \\| Visual Alpha 0\\.3\\.0"/);
+  assert.match(project, /config\/version="0\\.3\\.0"/);
   assert.match(project, /config\/features=PackedStringArray\("4\.8"\)/);
   assert.match(guide, /build experimental/i);
   assert.match(guide, /combate/i);
@@ -39,7 +39,7 @@ test("Windows export preset is tracked, x86_64 and does not carry export credent
 test("build script exports the chosen version, notices, manifest and checksums", async () => {
   const script = await read("scripts/build-playtest.sh");
 
-  assert.match(script, /VAMPIRE_PLAYTEST_VERSION:-0\.2\.0-playtest\.1/);
+  assert.match(script, /VAMPIRE_PLAYTEST_VERSION:-0\\.3\\.0-visual-alpha\\.1/);
   assert.match(script, /--export-debug "Windows Desktop"/);
   assert.match(script, /PLAYTEST-0\.2\.0\.md/);
   assert.match(script, /GODOT_LICENSE\.txt/);
@@ -63,7 +63,7 @@ test("playtest workflow runs gameplay and visual validation and uploads retained
 
   assert.match(workflow, /feat\/vertical-slice-0\.2\.0/);
   assert.match(workflow, /release\/playtest-0\.1\.0/);
-  assert.match(workflow, /VAMPIRE_PLAYTEST_VERSION: 0\.2\.0-playtest\.1/);
+  assert.match(workflow, /VAMPIRE_PLAYTEST_VERSION: 0\\.3\\.0-visual-alpha\\.1/);
   assert.match(workflow, /npm run validate/);
   assert.match(workflow, /npm test/);
   assert.match(workflow, /godot --headless --editor --path game --quit/);
