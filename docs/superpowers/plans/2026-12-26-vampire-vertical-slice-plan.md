@@ -49,45 +49,45 @@
 
 ## Task 1 — Regression contract (RED)
 
-- [ ] Add `tests/gameplay-vertical-slice.test.mjs` asserting required modules/scenes, key methods, class skill names, save schema, objective/HUD and CI invocation.
-- [ ] Add `game/tests/gameplay_vertical_slice_test.gd` asserting actual class defaults, melee damage, Human ranged ability, Vampire heal/ability cost, Werewolf AoE/feral state, enemy death/XP, and save/load.
-- [ ] Add gameplay test invocation to CI workflows.
+- [x] Add `tests/gameplay-vertical-slice.test.mjs` asserting required modules/scenes, key methods, class skill names, save schema, objective/HUD and CI invocation.
+- [x] Add `game/tests/gameplay_vertical_slice_test.gd` asserting actual class defaults, melee damage, Human ranged ability, Vampire heal/ability cost, Werewolf AoE/feral state, enemy death/XP, and save/load.
+- [x] Add gameplay test invocation to CI workflows.
 - [ ] Run `npm test` and confirm expected failures are caused by absent gameplay modules/contracts.
 
 ## Task 2 — Class profile and save system
 
-- [ ] Implement typed class defaults and derived attributes in `character_profile.gd`.
-- [ ] Implement versioned ConfigFile save/load, directory creation and payload/range validation in `save_system.gd`.
+- [x] Implement typed class defaults and derived attributes in `character_profile.gd`.
+- [x] Implement versioned ConfigFile save/load, directory creation and payload/range validation in `save_system.gd`.
 - [ ] Run focused Node and Godot tests; invalid schema/class/range must be rejected.
 
 ## Task 3 — Enemy controller and scene
 
-- [ ] Implement procedural enemy mesh, collision, group membership, pursuit, attack cooldown and death signal.
-- [ ] Ensure damage is finite/positive, death is idempotent, and XP is granted exactly once to the attacker.
-- [ ] Add one enemy scene and run a deterministic headless test for damage/death/reward.
+- [x] Implement procedural enemy mesh, collision, group membership, pursuit, attack cooldown and death signal.
+- [x] Ensure damage is finite/positive, death is idempotent, and XP is granted exactly once to the attacker.
+- [x] Add one enemy scene and deterministic headless assertions for damage/death/reward (CI pending).
 
 ## Task 4 — Player combat and class skills
 
-- [ ] Add health/resource state, class profile, regen, cooldown and death state to the existing Player.
-- [ ] Implement front-cone melee attack with cooldown and damage.
-- [ ] Implement Human Disparo Tático, Vampire Toque Predatório, Werewolf Ruptura Feral and temporary damage buff.
-- [ ] Implement XP/level thresholds and clamp health/resources on level-up.
-- [ ] Test insufficient resources, cooldown, invalid class, no target, dead player, and no double rewards.
+- [x] Add health/resource state, class profile, regen, cooldown and death state to the existing Player.
+- [x] Implement front-cone melee attack with cooldown and damage.
+- [x] Implement Human Disparo Tático, Vampire Toque Predatório, Werewolf Ruptura Feral and temporary damage buff.
+- [x] Implement XP/level thresholds and clamp health/resources on level-up.
+- [ ] Test insufficient resources, cooldown, invalid class, no target, dead player, and no double rewards in full regression CI.
 
 ## Task 5 — Mission, HUD and character sheet
 
-- [ ] Spawn three sentinels and make their deaths update mission state.
-- [ ] Display HP, class resource, level/XP, enemies remaining and ability feedback.
-- [ ] Add a toggleable character sheet with class name, attributes, derived stats and resource.
-- [ ] Add key mappings for F attack, Q ability, C sheet, F5 save, F9 load and keep existing V/1/2/3 controls.
-- [ ] Verify HUD reads actual gameplay state and both cameras remain the same player.
+- [x] Spawn three sentinels and make their deaths update mission state.
+- [x] Display HP, class resource, level/XP, enemies remaining and ability feedback.
+- [x] Add a toggleable character sheet with class name, attributes, derived stats and resource.
+- [x] Add key mappings for F attack, Q ability, C sheet, F5 save, F9 load and keep existing V/1/2/3 controls.
+- [ ] Verify HUD reads actual gameplay state and both cameras remain the same player in the new Godot integration smoke.
 
 ## Task 6 — CI, documentation and Playtest 0.2.0
 
-- [ ] Update repository validator and Node tests for new assets/scripts.
-- [ ] Update project docs with implemented scope and explicit remaining external/production gates.
-- [ ] Add Playtest 0.2.0 guide and set project version to `0.2.0-playtest.1`.
-- [ ] Update build script/pipeline to make version configurable and export 0.2.0 ZIP from this branch.
+- [x] Update repository validator and Node tests for new assets/scripts.
+- [x] Update project docs with implemented scope and explicit remaining external/production gates.
+- [x] Add Playtest 0.2.0 guide and set project version to `0.2.0-playtest.1`.
+- [x] Update build script/pipeline to make version configurable and export 0.2.0 ZIP from this branch.
 - [ ] Run the entire CI: validate, all Node tests, Godot import, camera smoke, gameplay smoke, boot, ENet and Windows export.
 - [ ] Inspect artifact contents, PE architecture and all SHA-256 checksums.
 - [ ] Update this plan with verified evidence and leave PR Draft; do not merge.
@@ -98,3 +98,11 @@
 - Playtest ZIP artifact available with guide and notices.
 - PR diff and checks independently reviewed.
 - Hardware/manual test, benchmark, rights review, final assets, and production multiplayer remain open until evidence exists.
+
+
+## Execução — estado atual
+
+- TDD RED observado na execução Playtest Build #8 no commit `d07980693baa711acb22d2d799c05cb7ce0a19d7`: os 6 novos testes de contrato falharam pelos módulos/recursos ainda ausentes; 23 testes existentes passaram.
+- Módulos de perfil, save versionado, inimigo/IA, cena de inimigo, Player, missão/HUD/ficha, testes e guia 0.2.0 foram adicionados à branch.
+- **Ainda não declarar GREEN:** a CI precisa compilar/executar os scripts GDScript e exportar o pacote no HEAD final. Corrigir todos os erros de parser/runtime antes de marcar este plano completo.
+- Gates externos (teste Windows físico, revisão independente, direitos/licenças, assets finais, benchmark e multiplayer de produção) continuam abertos.
