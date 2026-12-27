@@ -27,7 +27,6 @@ void AVDWGameMode::SpawnDynamicHDRSky()
         return;
     }
 
-    // Complete only missing parts: custom levels may already contain some sky actors.
     if (!UGameplayStatics::GetActorOfClass(World, ASkyAtmosphere::StaticClass()))
     {
         World->SpawnActor<ASkyAtmosphere>(
@@ -37,42 +36,48 @@ void AVDWGameMode::SpawnDynamicHDRSky()
         );
     }
 
-    if (!UGameplayStatics::GetActorOfClass(World, ADirectionalLight::StaticClass()))
+    ADirectionalLight* Sun = Cast<ADirectionalLight>(
+        UGameplayStatics::GetActorOfClass(World, ADirectionalLight::StaticClass())
+    );
+    if (!Sun)
     {
-        ADirectionalLight* Sun = World->SpawnActor<ADirectionalLight>(
+        Sun = World->SpawnActor<ADirectionalLight>(
             ADirectionalLight::StaticClass(),
             FVector::ZeroVector,
             FRotator(-35.0f, -25.0f, 0.0f)
         );
-
-        if (Sun)
-        {
-            UDirectionalLightComponent* SunComponent = Sun->GetLightComponent();
-            SunComponent->SetMobility(EComponentMobility::Movable);
-            SunComponent->bAtmosphereSunLight = true;
-            SunComponent->AtmosphereSunLightIndex = 0;
-            SunComponent->SetIntensity(100000.0f);
-            SunComponent->SetUseTemperature(true);
-            SunComponent->SetTemperature(5500.0f);
-        }
     }
 
-    if (!UGameplayStatics::GetActorOfClass(World, ASkyLight::StaticClass()))
+    if (Sun)
     {
-        ASkyLight* Sky = World->SpawnActor<ASkyLight>(
+        UDirectionalLightComponent* SunComponent = Sun->GetLightComponent();
+        SunComponent->SetMobility(EComponentMobility::Movable);
+        SunComponent->bAtmosphereSunLight = true;
+        SunComponent->AtmosphereSunLightIndex = 0;
+        SunComponent->SetIntensity(100000.0f);
+        SunComponent->SetUseTemperature(true);
+        SunComponent->SetTemperature(5500.0f);
+    }
+
+    ASkyLight* Sky = Cast<ASkyLight>(
+        UGameplayStatics::GetActorOfClass(World, ASkyLight::StaticClass())
+    );
+    if (!Sky)
+    {
+        Sky = World->SpawnActor<ASkyLight>(
             ASkyLight::StaticClass(),
             FVector::ZeroVector,
             FRotator::ZeroRotator
         );
+    }
 
-        if (Sky)
-        {
-            USkyLightComponent* SkyComponent = Sky->GetLightComponent();
-            SkyComponent->SetMobility(EComponentMobility::Movable);
-            SkyComponent->SourceType = ESkyLightSourceType::SLS_CapturedScene;
-            SkyComponent->bRealTimeCapture = true;
-            SkyComponent->SetIntensity(1.0f);
-            SkyComponent->RecaptureSky();
-        }
+    if (Sky)
+    {
+        USkyLightComponent* SkyComponent = Sky->GetLightComponent();
+        SkyComponent->SetMobility(EComponentMobility::Movable);
+        SkyComponent->SourceType = ESkyLightSourceType::SLS_CapturedScene;
+        SkyComponent->bRealTimeCapture = true;
+        SkyComponent->SetIntensity(1.0f);
+        SkyComponent->RecaptureSky();
     }
 }
