@@ -2,6 +2,12 @@
 
 Esta pasta contém o primeiro projeto executável do cliente 3D do **VAMPIRE — DARK WORLD**, desenvolvido com **Godot Engine 4.8**, conforme ADR-0001.
 
+## Playtest 0.1.0
+
+Versão experimental identificada em `project.godot` como `0.1.0-playtest.1`. O preset versionado em `export_presets.cfg` gera uma build Windows Desktop x86_64. A pipeline instala os templates oficiais da mesma versão da engine, importa o projeto, executa os smoke tests e publica um artefato temporário com hash SHA-256 e avisos de terceiros.
+
+A exportação e o guia estão documentados em [docs/playtesting/PLAYTEST-0.1.0.md](../docs/playtesting/PLAYTEST-0.1.0.md). O preset é seguro para versionamento; não adicione credenciais, chaves de criptografia ou certificados a ele.
+
 ## Baseline narrativa e conteúdo
 
 V5 é referência editorial interna somente para pesquisa e consistência do domínio Vampiro. A escolha não concede licença, afiliação oficial ou autorização de reprodução. As regras de ação em tempo real, os dados, a interface e os assets do jogo devem ser originais. Humanos e Lobisomens terão sistemas próprios do VAMPIRE; este protótipo não implementa regras de nenhuma edição nem mecânicas de classe.
