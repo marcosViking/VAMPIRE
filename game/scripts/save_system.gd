@@ -1,7 +1,7 @@
 extends RefCounted
 class_name VampireSaveSystem
 
-const SAVE_VERSION: int = 1
+const SAVE_VERSION: int = 2
 const PROFILE_SCRIPT = preload("res://scripts/character_profile.gd")
 
 
@@ -15,6 +15,7 @@ static func save_character(file_path: String, payload: Dictionary) -> bool:
 
 	var config := ConfigFile.new()
 	config.set_value("meta", "schema_version", SAVE_VERSION)
+	config.set_value("character", "display_name", String(payload.display_name))
 	config.set_value("character", "class_id", String(payload.character_class))
 	config.set_value("character", "level", int(payload.level))
 	config.set_value("character", "experience", int(payload.experience))
@@ -32,6 +33,7 @@ static func load_character(file_path: String) -> Dictionary:
 		return {}
 
 	var payload := {
+		"display_name": config.get_value("character", "display_name", ""),
 		"character_class": StringName(config.get_value("character", "class_id", "")),
 		"level": config.get_value("character", "level", 0),
 		"experience": config.get_value("character", "experience", -1),
@@ -48,6 +50,17 @@ static func _is_valid_payload(payload: Dictionary) -> bool:
 	var selected_class := StringName(payload.get("character_class", ""))
 	if not PROFILE_SCRIPT.is_valid_class(selected_class):
 		return false
+
+	var name_value: Variant = payload.get("display_name", "")
+	if typeof(name_value) != TYPE_STRING:
+		return false
+	var display_name := String(name_value).strip_edges()
+	if display_name.length() < 2 or display_name.length() > 24:
+		return false
+	for index in range(display_name.length()):
+		var codepoint := display_name.unicode_at(index)
+		if codepoint < 32 or codepoint == 127:
+			return false
 
 	var level_value: Variant = payload.get("level", 0)
 	var experience_value: Variant = payload.get("experience", -1)
