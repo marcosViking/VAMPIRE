@@ -73,12 +73,15 @@ func _run() -> void:
 
 	var animated_arm := visual_root.get_node("HumanArmLeft") as MeshInstance3D
 	var resting_rotation := animated_arm.rotation.x
+	var player_physics_was_enabled := player.is_physics_processing()
+	player.set_physics_process(false)
 	visual_root.call("set_animation_speed", 5.0)
 	for _frame in range(12):
 		await process_frame
 	if not _expect(absf(animated_arm.rotation.x - resting_rotation) > 0.01, "As silhuetas devem ter balanço procedural de membros ao mover."):
 		return
 	visual_root.call("set_animation_speed", 0.0)
+	player.set_physics_process(player_physics_was_enabled)
 
 	var pivot := player.get_node("IsometricPivot") as Node3D
 	var fixed_camera_yaw := pivot.global_rotation.y
