@@ -1,3 +1,5 @@
+name: Godot Legacy Prototype Screenshot
+
 on:
   workflow_dispatch:
 
@@ -10,7 +12,7 @@ concurrency:
 
 jobs:
   capture:
-    name: Render real Godot gameplay frame
+    name: Render legacy Godot prototype frame
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
