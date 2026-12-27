@@ -54,16 +54,31 @@ func _run() -> void:
 		return
 	var human_target := _spawn_enemy(Vector3(0.0, 0.0, -8.0))
 	var human_initial: float = float(human_target.get("health"))
-	var human_resource: float = player.get("resource")
-	player.call("activate_class_ability")
+	var human_resource: float = float(player.get("resource"))
+	if not _expect(bool(player.call("activate_class_ability")), "Disparo Tático deve ser ativado quando há alvo e Foco."):
+		return
 	await process_frame
 	if not _expect(human_target.health < human_initial, "Disparo Tático deve atingir um alvo distante."):
 		return
-	if not _expect(player.get("resource") < human_resource, "Disparo Tático deve consumir Foco."):
+	if not _expect(float(player.get("resource")) < human_resource, "Disparo Tático deve consumir Foco."):
 		return
 	await _clear_enemies()
 
+	player.set("health", 57.5)
+	player.set("resource", 40.0)
+	var human_health_ratio := float(player.get("health")) / float(player.get("max_health"))
+	var human_resource_ratio := float(player.get("resource")) / float(player.get("max_resource"))
 	player.call("set_character_class", &"vampire")
+	if not _expect(is_equal_approx(float(player.get("health")) / float(player.get("max_health")), human_health_ratio), "Trocar classe não pode restaurar vida."):
+		return
+	if not _expect(is_equal_approx(float(player.get("resource")) / float(player.get("max_resource")), human_resource_ratio), "Trocar classe deve preservar a proporção do recurso."):
+		return
+	var vampire_resource_during_cooldown := float(player.get("resource"))
+	if not _expect(not bool(player.call("activate_class_ability")), "Trocar classe não pode zerar o cooldown anterior."):
+		return
+	if not _expect(is_equal_approx(float(player.get("resource")), vampire_resource_during_cooldown), "Cooldown deve impedir consumo de recurso."):
+		return
+	await create_timer(3.1).timeout
 	player.set("health", 45.0)
 	var vampire_target := _spawn_enemy(Vector3(0.0, 0.0, -2.5))
 	var vampire_initial: float = float(vampire_target.get("health"))
@@ -74,7 +89,7 @@ func _run() -> void:
 		return
 	if not _expect(player.get("health") > 45.0, "Toque Predatório deve recuperar vida."):
 		return
-	if not _expect(player.get("resource") < vampire_resource, "Toque Predatório deve consumir Sangue."):
+	if not _expect(float(player.get("resource")) < vampire_resource, "Toque Predatório deve consumir Sangue."):
 		return
 	var vampire_resource_after_first: float = float(player.get("resource"))
 	if not _expect(not bool(player.call("activate_class_ability")), "Cooldown deve impedir Toque Predatório imediato."):
@@ -83,7 +98,19 @@ func _run() -> void:
 		return
 	await _clear_enemies()
 
+	var vampire_health_ratio := float(player.get("health")) / float(player.get("max_health"))
+	var vampire_resource_ratio := float(player.get("resource")) / float(player.get("max_resource"))
 	player.call("set_character_class", &"werewolf")
+	if not _expect(is_equal_approx(float(player.get("health")) / float(player.get("max_health")), vampire_health_ratio), "Troca para Lobisomem não pode restaurar vida."):
+		return
+	if not _expect(is_equal_approx(float(player.get("resource")) / float(player.get("max_resource")), vampire_resource_ratio), "Troca para Lobisomem deve preservar recurso."):
+		return
+	var werewolf_resource_during_cooldown := float(player.get("resource"))
+	if not _expect(not bool(player.call("activate_class_ability")), "Troca de classe não pode zerar cooldown do Vampiro."):
+		return
+	if not _expect(is_equal_approx(float(player.get("resource")), werewolf_resource_during_cooldown), "Cooldown do Vampiro deve impedir consumo imediato."):
+		return
+	await create_timer(4.25).timeout
 	var werewolf_target := _spawn_enemy(Vector3(2.0, 0.0, -2.0))
 	var werewolf_initial: float = float(werewolf_target.get("health"))
 	player.call("activate_class_ability")
@@ -142,6 +169,20 @@ func _run() -> void:
 	if not _expect(invalid_schema.save("user://invalid-schema.cfg") == OK, "Fixture de schema inválido deve ser gravada."):
 		return
 	if not _expect(SAVE_SYSTEM.load_character("user://invalid-schema.cfg").is_empty(), "Load deve rejeitar versão de schema desconhecida."):
+		return
+
+	var invalid_numeric_payload := invalid_payload.duplicate(true)
+	invalid_numeric_payload["character_class"] = &"human"
+	invalid_numeric_payload["health"] = "10"
+	if not _expect(not bool(SAVE_SYSTEM.save_character("user://invalid-numeric.cfg", invalid_numeric_payload)), "Save deve rejeitar valor numérico armazenado como texto."):
+		return
+
+	player.set("level", 99)
+	player.set("experience", 90)
+	player.call("gain_experience", 500)
+	if not _expect(int(player.get("experience")) < 100, "XP no nível máximo deve permanecer compatível com o schema.")
+		return
+	if not _expect(bool(player.call("save_character", save_path)), "Save no nível máximo deve continuar válido.")
 		return
 
 	player.call("take_damage", 100000.0)
