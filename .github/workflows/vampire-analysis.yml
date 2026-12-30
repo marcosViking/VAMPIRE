@@ -69,6 +69,8 @@ jobs:
     if: needs.detect-unreal.outputs.has_unreal == 'true' && vars.VAMPIRE_UNREAL_RUNNER_ENABLED == 'true'
     runs-on: [self-hosted, Windows, X64, unreal-5.9]
     timeout-minutes: 60
+    env:
+      UNREAL_ENGINE_5_9_ROOT: ${{ vars.UNREAL_ENGINE_5_9_ROOT }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Verify Unreal Engine 5.9 installation
