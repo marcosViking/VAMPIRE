@@ -1,0 +1,95 @@
+name: VAMPIRE Engineering Analysis
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vampire-analysis-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository-analysis:
+    name: Repository analysis and foundation tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Analyze repository
+        run: node scripts/analyze-repository.mjs
+      - name: Existing repository validation
+        run: npm run validate
+      - name: Existing automated tests
+        run: npm test
+
+  detect-unreal:
+    name: Detect Unreal native build requirement
+    runs-on: ubuntu-latest
+    outputs:
+      has_unreal: ${{ steps.detect.outputs.has_unreal }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - id: detect
+        shell: bash
+        run: |
+          if find . -type f -name '*.uproject' -not -path './.git/*' -print -quit | grep -q .; then
+            echo "has_unreal=true" >> "$GITHUB_OUTPUT"
+            echo "Unreal project detected: native UE 5.9 build is mandatory."
+          else
+            echo "has_unreal=false" >> "$GITHUB_OUTPUT"
+            echo "No Unreal project in this revision; native UE build is not applicable."
+          fi
+
+  unreal-runner-required:
+    name: Block when Unreal runner is not configured
+    needs: detect-unreal
+    if: needs.detect-unreal.outputs.has_unreal == 'true' && vars.VAMPIRE_UNREAL_RUNNER_ENABLED != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report missing native build evidence
+        run: |
+          echo "::error::Unreal project detected, but VAMPIRE_UNREAL_RUNNER_ENABLED is not true. Configure an authorized Windows runner with Unreal Engine 5.9. Static checks cannot replace UHT/UBT."
+          exit 1
+
+  unreal-native-build:
+    name: Unreal Engine 5.9 native build
+    needs: detect-unreal
+    if: needs.detect-unreal.outputs.has_unreal == 'true' && vars.VAMPIRE_UNREAL_RUNNER_ENABLED == 'true'
+    runs-on: [self-hosted, Windows, X64, unreal-5.9]
+    timeout-minutes: 60
+    env:
+      UNREAL_ENGINE_5_9_ROOT: ${{ vars.UNREAL_ENGINE_5_9_ROOT }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Verify Unreal Engine 5.9 installation
+        shell: powershell
+        run: |
+          if (-not $env:UNREAL_ENGINE_5_9_ROOT) { throw "UNREAL_ENGINE_5_9_ROOT is not configured." }
+          $build = Join-Path $env:UNREAL_ENGINE_5_9_ROOT "Engine\Build\BatchFiles\Build.bat"
+          if (-not (Test-Path $build)) { throw "UnrealBuildTool entrypoint not found: $build" }
+          $project = Get-ChildItem -Path $env:GITHUB_WORKSPACE -Filter *.uproject -Recurse | Select-Object -First 1
+          if (-not $project) { throw "No .uproject file found." }
+          "VAMPIRE_PROJECT_FILE=$($project.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "VAMPIRE_UBT=$build" | Out-File -FilePath $env:GITHUB_ENV -Append
+      - name: Build Editor target (UHT + UBT)
+        shell: powershell
+        run: |
+          & $env:VAMPIRE_UBT VampireDarkWorldEditor Win64 Development "$env:VAMPIRE_PROJECT_FILE" -WaitMutex -NoHotReloadFromIDE
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build Game target
+        shell: powershell
+        run: |
+          & $env:VAMPIRE_UBT VampireDarkWorld Win64 Development "$env:VAMPIRE_PROJECT_FILE" -WaitMutex -NoHotReloadFromIDE
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
